@@ -1,0 +1,8 @@
+.settings .regional { display: grid; gap: 12px; }
+.regional .between { gap: 12px; flex-wrap: wrap; }
+.settings .regional p { margin: 0; font-size: .9em; line-height: 1.6; }
+.regions-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(168px, 1fr)); gap: 10px; }
+.regions-grid label { display: flex; align-items: center; gap: 8px; cursor: pointer; }
+.regions-grid input { accent-color: var(--primary); width: 17px; height: 17px; }
+.regional select, .repeat-line select { padding: 6px 10px; max-width: 100%; }
+.settings .languages, .settings .languages .seg { flex-wrap: wrap; }

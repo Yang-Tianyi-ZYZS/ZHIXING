@@ -587,7 +587,7 @@ impl Database {
         if let Some(in_today) = patch.in_today {
             self.set_today(task_id, in_today)?;
         }
-        if force_reminder || old_reminder != remind_at || before != (progress == 100) {
+        if force_reminder || old_reminder != remind_at || advance != current.advance || before != (progress == 100) {
             self.sync_reminder(task_id)?;
         } else {
             self.conn.execute(

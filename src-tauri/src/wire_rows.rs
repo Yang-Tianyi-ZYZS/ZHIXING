@@ -228,8 +228,8 @@ pub fn apply(d: &Database, key: &str, f: &Fields) -> AppResult<()> {
                     source = None;
                 }
             }
-            let reschedule:bool=d.conn.query_row("SELECT NOT EXISTS(SELECT 1 FROM tasks WHERE id=?1 AND remind_at IS ?2 AND (completed_at IS NULL)=?3 AND (deleted_at IS NULL)=?4)",
-          params![id,alert,completed.is_none(),t.deleted.is_none()],|r|r.get(0))?;
+            let reschedule:bool=d.conn.query_row("SELECT NOT EXISTS(SELECT 1 FROM tasks WHERE id=?1 AND remind_at IS ?2 AND (completed_at IS NULL)=?3 AND (deleted_at IS NULL)=?4 AND advance=?5)",
+          params![id,alert,completed.is_none(),t.deleted.is_none(),advance],|r|r.get(0))?;
             d.conn.execute("INSERT INTO tasks(id,title,list_id,importance,description,notes,sort_order,progress,progress_before_complete,completed_at,created_at,updated_at,deleted_at,
         plan_start,plan_end,plan_from,plan_until,due_date,due_time,remind_at,advance,repeat_rule,previous_id,removed_from)
         VALUES(?1,?2,?3,?4,?5,?6,?7,?8,?9,?10,?11,?12,?13,?14,?15,?16,?17,?18,?19,?20,?21,?22,?23,?24)

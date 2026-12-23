@@ -40,13 +40,19 @@ fn default_mode() -> String {
     "system".into()
 }
 
+impl DevicePrefs {
+    pub fn ui_language(&self) -> &str {
+        if self.language == "system" { crate::regional::language() } else { &self.language }
+    }
+}
+
 impl Default for DevicePrefs {
     fn default() -> Self {
         Self {
             close_hint_acknowledged: false,
             theme: default_theme(),
             mode: default_mode(),
-            language: "zh".into(),
+            language: "system".into(),
             hide_notification_titles: true,
         }
     }
@@ -582,22 +588,8 @@ impl Database {
     }
 
     fn ensure_workspace(&mut self) -> AppResult<()> {
-        let existing_tz: Option<String> = self
-            .conn
-            .query_row("SELECT value FROM meta WHERE key = 'timezone'", [], |row| {
-                row.get(0)
-            })
-            .optional()?;
-        let timezone = if let Some(tz) = existing_tz {
-            tz
-        } else {
-            let tz = iana_time_zone::get_timezone().unwrap_or_else(|_| "UTC".into());
-            self.conn.execute(
-                "INSERT INTO meta(key, value) VALUES ('timezone', ?1)",
-                params![tz],
-            )?;
-            tz
-        };
+        let timezone = iana_time_zone::get_timezone().unwrap_or_else(|_| "Local".into());
+        self.rebase_pending(&timezone)?;
 
         let existing_inbox: Option<String> = self
             .conn

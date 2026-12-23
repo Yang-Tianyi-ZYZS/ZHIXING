@@ -5,21 +5,15 @@ import { tr } from "./locale";
 import { Dot, I, IconBtn } from "./ui";
 import "./calendar-picker.css";
 
-export function CalendarPicker({ manage }: { manage: (target: CalendarTarget) => void }) {
-  const { calendars, change, persistent, custom, busy, save, failed, retry } = useCalendars();
+export function CalendarPicker({ manage, settings }: { settings: () => void; manage: (target: CalendarTarget) => void }) {
+  const { custom, busy, save, failed, retry } = useCalendars();
   const [saveError, report] = useState("");
   const [open, setOpen] = useState(false);
   const button = useRef<HTMLButtonElement>(null);
   const panel = useRef<HTMLDivElement>(null);
   const id = useId();
-  const choices = [
-    ["cn", tr("中国大陆放假调休"), "var(--danger)"],
-    ["jp", tr("日本祝日"), "var(--violet)"],
-    ["festival", tr("中国节日"), "var(--orange)"],
-    ["term", tr("二十四节气"), "var(--green)"],
-  ] as const;
-  const count = choices.filter(([key]) => calendars[key]).length + custom.filter(c => c.visible).length;
-  const total = choices.length + custom.length;
+  const count = custom.filter(c => c.visible).length;
+  const total = custom.length;
   const title = tr("显示日历");
   function close() {
     setOpen(false);
@@ -32,7 +26,6 @@ export function CalendarPicker({ manage }: { manage: (target: CalendarTarget) =>
   }
   async function selectAll(visible: boolean) {
     if (custom.some(c => c.visible !== visible) && !await setVisible(custom.map(c => ({...c, visible})))) return;
-    change({ cn: visible, jp: visible, festival: visible, term: visible });
   }
   useLayoutEffect(() => {
     if (!open) return;
@@ -56,7 +49,7 @@ export function CalendarPicker({ manage }: { manage: (target: CalendarTarget) =>
       close();
     };
     position();
-    popup.querySelector("input")?.focus({ preventScroll: true });
+    popup.querySelector<HTMLElement>("input, .cp-manage")?.focus({ preventScroll: true });
     const observer = new ResizeObserver(position);
     observer.observe(popup);
     observer.observe(trigger);
@@ -91,14 +84,14 @@ export function CalendarPicker({ manage }: { manage: (target: CalendarTarget) =>
           if (e.key === "ArrowDown") {
             e.preventDefault();
             setOpen(true);
-            panel.current?.querySelector("input")?.focus();
+            panel.current?.querySelector<HTMLElement>("input, .cp-manage")?.focus();
           }
         }}
       >
         <I name="Layers3" size={16} />
         <span className="clip cp-title">{title}</span>
         <span className="clip cp-short">{tr("日历")}</span>
-        <b>{count}/{total}</b>
+        {total > 0 && <b>{count}/{total}</b>}
         <I name={open ? "ChevronUp" : "ChevronDown"} size={14} />
       </button>
       {open && (
@@ -107,17 +100,9 @@ export function CalendarPicker({ manage }: { manage: (target: CalendarTarget) =>
             <strong>{title}</strong>
             <IconBtn label={tr("关闭")} name="X" size={15} onClick={close} />
           </header>
-          {choices.map(([key, label, color]) => (
-            <label key={key}>
-              <input
-                type="checkbox"
-                checked={calendars[key]}
-                onChange={(e) => change({ [key]: e.currentTarget.checked })}
-              />
-              <span>{label}</span>
-              <Dot color={color} />
-            </label>
-          ))}
+          <button className="cp-manage" onClick={() => { close(); settings(); }}>
+            <I name="Settings2" size={16} />{tr("节假日与地区")}<I name="ChevronRight" size={15} />
+          </button>
           {custom.length > 0 && <div className="cp-personal">
             <small>{tr("我的日历")}</small>
             {custom.map(c => <label key={c.id}>
@@ -127,7 +112,7 @@ export function CalendarPicker({ manage }: { manage: (target: CalendarTarget) =>
               <Dot color={c.color} />
             </label>)}
           </div>}
-          <footer>
+          {total > 0 && <footer>
             <button type="button" aria-disabled={count === total || busy}
               onClick={() => !busy && count !== total && selectAll(true)}>
               <I name="Eye" size={15} />{tr("全部显示")}
@@ -135,13 +120,12 @@ export function CalendarPicker({ manage }: { manage: (target: CalendarTarget) =>
             <button type="button" aria-disabled={!count || busy} onClick={() => !busy && count && selectAll(false)}>
               <I name="EyeOff" size={15} />{tr("全部隐藏")}
             </button>
-          </footer>
+          </footer>}
           {failed ? <button className="cp-manage" onClick={retry}>{tr("日历读取失败，点击重试")}</button> :
             <button className="cp-manage" disabled={busy} onClick={() => { close(); manage({screen:"list"}); }}>
               <I name="Settings2" size={16} />{tr("日历管理")}<I name="ChevronRight" size={15} />
             </button>}
           {saveError && <small role="alert">{saveError}</small>}
-          {!persistent && <small role="status">{tr("未能保存，下次打开时需重新选择。")}</small>}
         </div>
       )}
     </div>

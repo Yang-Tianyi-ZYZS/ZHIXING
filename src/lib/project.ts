@@ -1,7 +1,7 @@
 import type { TaskRow, StepItem, ListItem } from "../api";
-import { date, days, deadlineDate, iso, mean, move, overdue, week } from "./dates";
+import { date, days, deadlineDate, iso, mean, move, overdue, mondayOf } from "./dates";
 import { defaultWarningDays } from "./projectWarnings";
-export const nextMonday = (s = iso()) => move(week(s), 7);
+export const nextMonday = (s = iso()) => move(mondayOf(s), 7);
 // 'line' is an insertion boundary measured in the original list.
 export function moveProject(ids: string[], id: string, line: number) {
   const from = ids.indexOf(id);

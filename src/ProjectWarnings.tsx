@@ -1,3 +1,4 @@
+import { displayTime } from "./lib/regional";
 import { useMemo, useState } from "react";
 import { compareDeadline } from "./lib/dates";
 import type { projectsWithRange } from "./lib/project";
@@ -81,7 +82,7 @@ export function ProjectWarnings({ items, warning, change, open }: {
           <VirtualList items={rows} estimatedHeight={61} renderItem={t => (
             <button className="warning-task" title={t.title} onClick={() => open(t.id)}>
               <span><b>{t.title}</b><small className="clip" title={t.listName}>{t.listName}</small></span>
-              <time>{t.dueDate}{t.dueTime && " " + t.dueTime}</time>
+              <time>{t.dueDate}{t.dueTime && " " + displayTime(t.dueTime)}</time>
               <I name="ChevronRight" size={16} />
             </button>
           )} />

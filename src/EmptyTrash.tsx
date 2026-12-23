@@ -87,7 +87,7 @@ export function EmptyTrashDialog({workspace, focus, focusOnly = false, close, cl
             ? "没有可移除的专注标题。" : "没有可处理的专注记录。")}</small>}
           <small>{tr("修改资料库前会自动备份。操作会同步，已有备份和同步历史仍可能保留原文。")}</small>
           {mode !== "keep" && <small className="synctip">
-            {tr("请先将所有设备升级到 1.0.0-rc.2 或更高版本。未从其他设备接收的记录不在本次处理范围内。")}
+            {tr("请先将所有设备升级到 1.0.0 或更高版本。未从其他设备接收的记录不在本次处理范围内。")}
           </small>}
         </>
       )}

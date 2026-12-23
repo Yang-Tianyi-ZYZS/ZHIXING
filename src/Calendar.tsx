@@ -1,3 +1,4 @@
+import { displayTime } from "./lib/regional";
 import { tr } from "./locale";
 import { lazy, Suspense, useEffect, useState, type CSSProperties } from "react";
 import type { ListItem, TaskRow, TaskPatch } from "./api";
@@ -39,6 +40,7 @@ export function eventsForWeek(tasks: TaskRow[], first: string) {
   return entries;
 }
 type Props = {
+  settings: () => void;
   tasks: TaskRow[];
   lists: ListItem[];
   open: (id: string) => void;
@@ -46,7 +48,7 @@ type Props = {
   toggle: (t: TaskRow) => void;
   add: (s: string, listId?: string) => void;
 };
-export function Calendar({ tasks, lists, open, patch, toggle, add }: Props) {
+export function Calendar({ settings, tasks, lists, open, patch, toggle, add }: Props) {
   const now = iso();
   const [day, select] = useState(now),
     [weekly, setWeek] = useState(false);
@@ -129,7 +131,7 @@ export function Calendar({ tasks, lists, open, patch, toggle, add }: Props) {
               </option>
             ))}
           </select>
-          <CalendarPicker manage={manage} />
+          <CalendarPicker manage={manage} settings={settings} />
           <label className="flex">
             <input type="checkbox" checked={showDone} onChange={(e) => show(e.target.checked)} />
             {tr("显示已完成")}
@@ -178,6 +180,7 @@ export function Calendar({ tasks, lists, open, patch, toggle, add }: Props) {
                       aria-label={mark ? s + " · " + mark.title : s}
                       title={mark?.title}
                       data-kind={mark?.kind}
+                      data-weekend={[0, 6].includes(date(s).getDay()) || undefined}
                       onClick={() => select(s)}
                       onDoubleClick={() => add(s, filter)}
                       className={
@@ -284,7 +287,7 @@ export function Calendar({ tasks, lists, open, patch, toggle, add }: Props) {
                           <I name="Bell" size={12} />
                         ) : null}
                         <span className="clip">
-                          {weekly && when && <b>{when}</b>}
+                          {weekly && when && <b>{displayTime(when)}</b>}
                           {t.title}
                         </span>
                       </button>
@@ -301,14 +304,14 @@ export function Calendar({ tasks, lists, open, patch, toggle, add }: Props) {
               <small>{tr("有具体时刻的日程、提醒和截止时间会列在这里。")}</small>
             )}
             {clockTimes.map((at) => (
-              <div key={at} className="clockrow">
+              <div key={displayTime(at)} className="clockrow">
                 {slots.map((events, i) => (
                   <div
                     key={i}
                     className={move(first, i) === day ? "chosen" : ""}
                     onClick={() => select(move(first, i))}
                   >
-                    {i === 0 && <time>{at}</time>}
+                    {i === 0 && <time>{displayTime(at)}</time>}
                     {events
                       .filter((e) => e.at === at)
                       .map(({ t, kind }) => (
@@ -322,7 +325,7 @@ export function Calendar({ tasks, lists, open, patch, toggle, add }: Props) {
                           onClick={() => open(t.id)}
                         >
                           <b>
-                            {at} · {kind}
+                            {displayTime(at)} · {kind}
                           </b>
                           <span>{t.title}</span>
                         </button>
@@ -385,8 +388,8 @@ export function Calendar({ tasks, lists, open, patch, toggle, add }: Props) {
               <small>
                 <I name="CalendarDays" size={15} />
                 {short(t.planStart)}
-                {t.planEnd && t.planEnd !== t.planStart ? " – " + short(t.planEnd) : ""} {t.planFrom}
-                {t.planUntil ? " – " + t.planUntil : ""}
+                {t.planEnd && t.planEnd !== t.planStart ? " – " + short(t.planEnd) : ""} {displayTime(t.planFrom)}
+                {t.planUntil ? " – " + displayTime(t.planUntil) : ""}
               </small>
             )}
             {!t.repeatRule && t.dueDate && (
@@ -398,13 +401,13 @@ export function Calendar({ tasks, lists, open, patch, toggle, add }: Props) {
                 }
               >
                 <I name="Diamond" size={14} />
-                {short(t.dueDate)} {t.dueTime} {tr("截止")}
+                {short(t.dueDate)} {displayTime(t.dueTime)} {tr("截止")}
               </small>
             )}
             {t.remindAt && (
               <small className="green">
                 <I name="Bell" size={15} />
-                {short(t.remindAt)} {t.remindAt.slice(11)} {tr("提醒")}
+                {short(t.remindAt)} {displayTime(t.remindAt.slice(11))} {tr("提醒")}
               </small>
             )}
             {t.progress > 0 && (

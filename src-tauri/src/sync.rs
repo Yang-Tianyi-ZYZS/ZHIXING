@@ -1267,8 +1267,7 @@ fn browse(hwnd: isize) -> windows::core::Result<Option<String>> {
             )?;
             match crate::db::load_device_prefs()
                 .unwrap_or_default()
-                .language
-                .as_str()
+                .ui_language()
             {
                 "en" => dialog.SetTitle(w!("Choose a sync folder for Zhixing"))?,
                 "ja" => dialog.SetTitle(w!("知行の同期フォルダーを選択"))?,

@@ -1,3 +1,4 @@
+import { displayTime } from "./lib/regional";
 import { tr } from "./locale";
 import { createContext, createElement, useContext, useEffect, useRef, useState, type CSSProperties, type MouseEventHandler, type ReactNode } from "react";
 import data from "./assets/icons.json";
@@ -283,7 +284,7 @@ export function TaskLine({
               {t.planEnd && t.planEnd !== t.planStart
                 ? " – " + pretty(t.planEnd)
                 : t.planFrom
-                  ? " " + t.planFrom
+                  ? " " + displayTime(t.planFrom)
                   : ""}
             </span>
           )}
@@ -296,13 +297,13 @@ export function TaskLine({
           {deadlineDate(t) && t.dueDate && (
             <span className={overdue(t) ? "danger" : t.dueDate === today ? "accent" : ""}>
               <I name="Flag" size={13} />
-              {pretty(t.dueDate)} {t.dueTime} {tr("截止")}
+              {pretty(t.dueDate)} {displayTime(t.dueTime)} {tr("截止")}
             </span>
           )}
           {t.remindAt && (
             <span>
               <I name="Bell" size={13} />
-              {t.repeatRule ? t.remindAt.slice(11, 16) + tr(" 提醒") : pretty(t.remindAt)}
+              {t.repeatRule ? displayTime(t.remindAt.slice(11, 16)) + tr(" 提醒") : pretty(t.remindAt)}
             </span>
           )}
         </span>

@@ -1,3 +1,4 @@
+import { japanHolidays } from "./japanHolidays";
 import { mainlandWorkday } from "./mainland";
 
 export type RepeatOptions = {
@@ -27,6 +28,9 @@ export function nextRepeatDate({
   }
   if (rule === "workdays-cn") {
     while (!mainlandWorkday(day)) day.setDate(day.getDate() + 1);
+  } else if (rule === "workdays-jp") {
+    const holiday = () => japanHolidays[day.getFullYear() + "-" + pad(day.getMonth()+1) + "-" + pad(day.getDate())];
+    while (day.getDay() === 0 || day.getDay() === 6 || holiday()) day.setDate(day.getDate() + 1);
   } else if (rule === "weekdays") {
     if (day.getDay() === 6) day.setDate(day.getDate() + 2);
     else if (day.getDay() === 0) day.setDate(day.getDate() + 1);

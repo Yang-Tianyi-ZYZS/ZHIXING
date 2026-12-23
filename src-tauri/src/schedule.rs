@@ -76,6 +76,31 @@ pub fn validate(
     Ok(())
 }
 
+// Reminders are wall times, not absolute instants. Pick the first occurrence
+// of a repeated minute and the first available minute after a gap.
+fn resolve_wall(
+    wall: NaiveDateTime,
+    mut lookup: impl FnMut(NaiveDateTime) -> chrono::LocalResult<chrono::DateTime<Utc>>,
+) -> AppResult<chrono::DateTime<Utc>> {
+    for minute in 0..=1440 {
+        let candidate = wall.checked_add_signed(Duration::minutes(minute)).ok_or_else(invalid)?;
+        if let Some(instant) = lookup(candidate).earliest() {
+            return Ok(instant);
+        }
+    }
+    Err(invalid())
+}
+
+fn fire_time(at: &str, advance: i64) -> AppResult<String> {
+    // Resolve the deadline first, then subtract elapsed time across DST.
+    let lead = Duration::minutes(advance.clamp(0, 525600));
+    let wall = stamp(at)?.checked_add_signed(lead).ok_or_else(invalid)?;
+    let due = resolve_wall(wall, |t| {
+        t.and_local_timezone(Local).map(|dt| dt.with_timezone(&Utc))
+    })?;
+    Ok((due - lead).to_rfc3339_opts(SecondsFormat::Millis, true))
+}
+
 fn mainland_workday(date: NaiveDate) -> bool {
     use std::{collections::HashMap, sync::LazyLock};
     static ADJUSTED: LazyLock<HashMap<NaiveDate, bool>> = LazyLock::new(|| {
@@ -105,6 +130,16 @@ fn mainland_workday(date: NaiveDate) -> bool {
 fn next_day(date: NaiveDate, rule: &str) -> AppResult<NaiveDate> {
     match rule {
         "daily" => Ok(date + Duration::days(1)),
+        "workdays-jp" => {
+            static HOLIDAYS: std::sync::LazyLock<serde_json::Value> = std::sync::LazyLock::new(||
+                serde_json::from_str(include_str!("../../src/lib/japanSchedule.json"))
+                    .expect("compiled Japan calendar"));
+            let mut next = date.succ_opt().ok_or_else(invalid)?;
+            while next.weekday().num_days_from_monday() >= 5 || HOLIDAYS.get(next.to_string()).is_some() {
+                next = next.succ_opt().ok_or_else(invalid)?;
+            }
+            Ok(next)
+        }
         "workdays-cn" => {
             let mut next = date.succ_opt().ok_or_else(invalid)?;
             while !mainland_workday(next) {
@@ -188,7 +223,7 @@ impl Database {
                  JOIN tasks t ON t.id=substr(r.kind, instr(r.kind, ':')+1)
                  WHERE r.id=?4 AND r.kind GLOB 'task:*' AND r.status IN ('missed','sent','failed')
                  AND t.completed_at IS NULL AND t.deleted_at IS NULL",
-                params![Uuid::new_v4().to_string(), fire, now_utc(), id],
+                params![format!("snooze:{}", Uuid::new_v4()), fire, now_utc(), id],
             )?;
             if added != 1 {
                 return Err(AppError::Message("提醒已变更，请刷新后重试。".into()));
@@ -217,19 +252,43 @@ impl Database {
         Ok(())
     }
 
+    // Called inside a savepoint. Do not recreate jobs or disturb sent,
+    // claimed, missed, test or elapsed-time snooze deliveries.
+    pub(crate) fn rebase_pending(&self, zone: &str) -> AppResult<()> {
+        let mut q = self.conn.prepare(
+            "SELECT j.id, t.remind_at, t.advance, j.fire_at
+             FROM reminder_jobs j JOIN tasks t ON t.id=substr(j.kind,6)
+             WHERE j.status='pending' AND j.kind GLOB 'task:*' AND j.id NOT LIKE 'snooze:%'
+             AND t.completed_at IS NULL AND t.deleted_at IS NULL AND t.remind_at IS NOT NULL
+             AND NOT (coalesce(abs((julianday(j.fire_at)-julianday(j.created_at))*86400-600)<1,0)
+               AND EXISTS(SELECT 1 FROM reminder_jobs old WHERE old.kind=j.kind
+                          AND old.status='read' AND old.created_at <= j.created_at))")?;
+        // Legacy snoozes had UUIDs but always followed a read job with a ten-minute delay.
+        let rows = q.query_map([], |row| Ok((row.get::<_,String>(0)?,row.get::<_,String>(1)?,
+            row.get::<_,i64>(2)?,row.get::<_,String>(3)?)))?
+            .collect::<rusqlite::Result<Vec<_>>>()?;
+        for (id, at, advance, previous) in rows {
+            let fire = fire_time(&at, advance)?;
+            if fire != previous {
+                self.conn.execute("UPDATE reminder_jobs SET fire_at=?1 WHERE id=?2 AND status='pending'",
+                    params![fire, id])?;
+            }
+        }
+        self.conn.execute("INSERT INTO meta(key,value) VALUES('timezone',?1)
+            ON CONFLICT(key) DO UPDATE SET value=excluded.value WHERE value<>excluded.value", [zone])?;
+        Ok(())
+    }
+
     pub fn sync_reminder(&self, id: &str) -> AppResult<()> {
         let kind = format!("task:{id}");
         self.conn.execute("UPDATE reminder_jobs SET status='cancelled' WHERE kind=?1 AND status NOT IN ('cancelled','read')",[&kind])?;
-        let (title,at):(String,Option<String>)=self.conn.query_row(
-            "SELECT title, CASE WHEN completed_at IS NULL AND deleted_at IS NULL THEN remind_at END FROM tasks WHERE id=?1",
-            [id],|r|Ok((r.get(0)?,r.get(1)?)))?;
+        let (title,at,advance):(String,Option<String>,i64)=self.conn.query_row(
+            "SELECT title, CASE WHEN completed_at IS NULL AND deleted_at IS NULL THEN remind_at END,advance FROM tasks WHERE id=?1",
+            [id],|r|Ok((r.get(0)?,r.get(1)?,r.get(2)?)))?;
         if let Some(at) = at {
-            let local = stamp(&at)?
-                .and_local_timezone(Local)
-                .earliest()
-                .ok_or_else(invalid)?;
+            let fire = fire_time(&at, advance)?;
             self.conn.execute("INSERT INTO reminder_jobs(id,kind,title,fire_at,status,created_at) VALUES(?1,?2,?3,?4,'pending',?5)",
-                params![Uuid::new_v4().to_string(),kind,title,local.with_timezone(&Utc).to_rfc3339_opts(SecondsFormat::Millis,true),now_utc()])?;
+                params![Uuid::new_v4().to_string(),kind,title,fire,now_utc()])?;
         }
         Ok(())
     }
@@ -311,6 +370,32 @@ impl Database {
 mod tests {
     use super::*;
     #[test]
+    fn japan_rule_skips_substitute_holidays_and_falls_back_to_weekdays() {
+        assert_eq!(next_day(day("2026-05-01").unwrap(),"workdays-jp").unwrap(), day("2026-05-07").unwrap());
+        assert_eq!(next_day(day("2030-01-04").unwrap(),"workdays-jp").unwrap(), day("2030-01-07").unwrap());
+    }
+
+    #[test]
+    fn repeated_hour_uses_first_instant() {
+        let wall = stamp("2026-11-01T01:30").unwrap();
+        let first = stamp("2026-11-01T05:30").unwrap().and_utc();
+        let second = first + Duration::hours(1);
+        let resolved = resolve_wall(wall, |_| chrono::LocalResult::Ambiguous(first, second)).unwrap();
+        assert_eq!(resolved, first);
+    }
+
+    #[test]
+    fn gap_moves_to_first_valid_minute() {
+        let start = stamp("2026-03-08T02:15").unwrap();
+        let valid = stamp("2026-03-08T03:00").unwrap();
+        let resolved = resolve_wall(start, |v| {
+            if v >= valid { chrono::LocalResult::Single(v.and_utc()) }
+            else { chrono::LocalResult::None }
+        }).unwrap();
+        assert_eq!(resolved.naive_utc(), valid);
+    }
+
+    #[test]
     fn snooze_only_reschedules_one_delivery_and_completion_reports_creation_once() {
         let _guard = crate::TEST_ENV.lock().unwrap_or_else(|e| e.into_inner());
         let dir = std::env::temp_dir().join(format!("zhixing-alert-{}", Uuid::new_v4()));
@@ -330,6 +415,11 @@ mod tests {
             },
         )
         .unwrap();
+        let expected = fire_time(&original, -1).unwrap();
+        db.conn.execute("UPDATE reminder_jobs SET fire_at='2000-01-01T00:00:00.000Z'", []).unwrap();
+        db.rebase_pending("test-zone").unwrap();
+        let fire:String = db.conn.query_row("SELECT fire_at FROM reminder_jobs WHERE status='pending'", [], |r|r.get(0)).unwrap();
+        assert_eq!(fire,expected);
         db.conn
             .execute("UPDATE reminder_jobs SET status='sent'", [])
             .unwrap();
@@ -337,6 +427,7 @@ mod tests {
         assert_eq!(job.task_id.as_deref(), Some(id.as_str()));
         assert_eq!(serde_json::to_value(&job).unwrap()["taskId"], id);
         db.snooze_alert(&job.id).unwrap();
+        db.rebase_pending("test-zone-2").unwrap();
         assert!(db.snooze_alert(&job.id).is_err());
         assert!(db.alerts().unwrap().is_empty());
         assert_eq!(db.get_task(&id).unwrap().remind_at, Some(original));

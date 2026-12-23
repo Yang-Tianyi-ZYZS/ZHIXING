@@ -21,7 +21,7 @@ import { Focus, MiniTimer, useFocus } from "./Focus";
 import { Summary, Alerts, Settings, ListDialog } from "./Panels";
 import logo from "./assets/Zhixing.svg";
 import { Portfolio, Archives } from "./Portfolio";
-import { tr, language, setLocale } from "./locale";
+import { tr, setLocale } from "./locale";
 import { RemoveGroup, GroupTrash, ListActions } from "./GroupActions";
 import { EmptyTrashDialog } from "./EmptyTrash";
 import { usePersonalization } from "./Personalize";
@@ -896,7 +896,7 @@ function Workspace({ data, opened, enter, publish }: {
             }}
           />
         ) : view === "calendar" ? (
-          <Calendar tasks={all} lists={lists} open={select} patch={patch} toggle={toggle} add={add} />
+          <Calendar settings={() => navigate("settings")} tasks={all} lists={lists} open={select} patch={patch} toggle={toggle} add={add} />
         ) : view === "focus" ? (
           <Focus f={f} rows={open} back={() => navigate(prev.current.view, prev.current.listId)} />
         ) : view === "settings" ? (
@@ -911,7 +911,7 @@ function Workspace({ data, opened, enter, publish }: {
             focus={f}
             hideNotificationTitles={appearance.hideNotificationTitles !== false}
             personal={personal}
-            language={language()}
+            language={appearance.language || "zh"}
             switchLanguage={async (lang) => {
               await run(async () => {
                 await api.setLanguage(lang);

@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import type { TaskPatch } from "./api";
+import { format } from "./lib/regional";
 import { tr } from "./locale";
 import { I, IconBtn } from "./ui";
 import { iso, move, week, weekday, weekName, localTime, pretty } from "./lib/dates";
@@ -181,10 +182,10 @@ type RepeatProps = {
 
 export function RepeatFields({ task, change }: RepeatProps) {
   const { rule, weekday: dow, monthDay, reminder } = repeatSettings(task);
-  const frequency = rule === "workdays-cn" ? "weekdays" : rule.split(":")[0];
+  const frequency = rule.startsWith("workdays-") ? "weekdays" : rule.split(":")[0];
   const [time, setTime] = useState(reminder);
   useEffect(() => setTime(reminder), [reminder]);
-  const monday = week(iso());
+  const firstDay = week(iso());
   function setReminder(value: string) {
     setTime(value);
     change({ reminder: value });
@@ -204,7 +205,7 @@ export function RepeatFields({ task, change }: RepeatProps) {
             key={key}
             aria-pressed={frequency === key}
             onClick={() => {
-              if (frequency !== key) change({ rule: key });
+              if (frequency !== key) change({ rule: key === "weekdays" ? format.workdays : key });
             }}
           >
             {label}
@@ -213,17 +214,21 @@ export function RepeatFields({ task, change }: RepeatProps) {
       </div>
       {frequency === "weekdays" && <>
         <label className="repeat-line">
-          {tr("按中国大陆放假调休安排")}
-          <input type="checkbox" checked={rule === "workdays-cn"}
-            onChange={e => change({rule: e.target.checked ? "workdays-cn" : "weekdays"})} />
+          {tr("工作日规则")}
+          <select value={rule} onChange={e => change({rule: e.target.value})}>
+            <option value="weekdays">{tr("周一至周五")}</option>
+            <option value="workdays-cn">{tr("中国大陆放假调休")}</option>
+            <option value="workdays-jp">{tr("日本工作日")}</option>
+          </select>
         </label>
-        <small>{tr("未勾选或超出 2025–2027 年时按周一至周五重复。")}</small>
+        <small>{tr("超出 2025–2027 年时按周一至周五重复。")}</small>
+      {rule === "workdays-jp" && <small>{tr("使用日本工作日规则前，请先将所有同步设备升级到支持此规则的版本。")}</small>}
       </>}
       {frequency === "weekly" && (
         <div className="repeat-days" role="group" aria-label={tr("每周")}>
           {Array.from({ length: 7 }, (_, i) => {
-            const day = move(monday, i);
-            const value = (i + 1) % 7;
+            const day = move(firstDay, i);
+            const value = new Date(day + "T12:00").getDay();
             return (
               <button key={value} type="button" aria-label={weekday(day)} title={weekday(day)}
                 aria-pressed={value === dow}

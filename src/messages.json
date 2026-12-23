@@ -107,9 +107,9 @@
   "Delete all focus history",
   "集中履歴をすべて削除する"
  ],
- "请先将所有设备升级到 1.0.0-rc.2 或更高版本。未从其他设备接收的记录不在本次处理范围内。": [
-  "Update every device to 1.0.0-rc.2 or later first. This only affects entries already received from other devices and local entries.",
-  "すべての端末を先に 1.0.0-rc.2 以降に更新してください。他の端末からまだ受信していない記録は対象外です。"
+ "请先将所有设备升级到 1.0.0 或更高版本。未从其他设备接收的记录不在本次处理范围内。": [
+  "Update every device to 1.0.0 or later first. This only affects entries already received from other devices and local entries.",
+  "すべての端末を先に 1.0.0 以降に更新してください。他の端末からまだ受信していない記録は対象外です。"
  ],
  "确认清除": [
   "Delete history",
@@ -3926,5 +3926,89 @@
  "请输入 0 至 365 的整数": [
   "Enter a whole number from 0 to 365.",
   "0 から 365 までの整数を入力してください。"
+ ],
+ "节假日与地区": [
+  "Holidays and region",
+  "祝日と地域"
+ ],
+ "系统地区": [
+  "System region",
+  "システムの地域"
+ ],
+ "本地时区": [
+  "Local time zone",
+  "現地のタイムゾーン"
+ ],
+ "节假日跟随系统地区": [
+  "Use system region for holidays",
+  "システムの地域に合わせて祝日を表示"
+ ],
+ "自动模式在启动时读取系统地区。单独选择节日会切换为手动模式。": [
+  "Automatic mode reads the region at startup. Choosing a calendar switches to manual mode.",
+  "自動設定では起動時に地域を確認します。個別に選ぶと手動設定に切り替わります。"
+ ],
+ "新建任务的工作日规则": [
+  "Workdays for new tasks",
+  "新規タスクの営業日設定"
+ ],
+ "工作日规则": [
+  "Workday rule",
+  "営業日のルール"
+ ],
+ "日本工作日": [
+  "Japan workdays",
+  "日本の営業日"
+ ],
+ "周一至周五": [
+  "Monday to Friday",
+  "月曜から金曜"
+ ],
+ "仅影响新选的工作日重复规则。节假日显示不改变已有任务。": [
+  "Applies when choosing a new workday rule. Holiday visibility does not change existing tasks. ",
+  "新たに営業日指定を選ぶときに適用します。祝日の表示は既存のタスクに影響しません。"
+ ],
+ "超出 2025–2027 年时按周一至周五重复。": [
+  "Outside 2025–2027, workdays are Monday to Friday.",
+  "2025～2027 年以外は月曜から金曜を営業日とします。"
+ ],
+ "每周起始日": [
+  "First day of the week",
+  "週の始まり"
+ ],
+ "时间格式": [
+  "Time format",
+  "時刻の表示形式"
+ ],
+ "星期一": [
+  "Monday",
+  "月曜日"
+ ],
+ "星期日": [
+  "Sunday",
+  "日曜日"
+ ],
+ "12 小时制": [
+  "12-hour",
+  "12 時間制"
+ ],
+ "24 小时制": [
+  "24-hour",
+  "24 時間制"
+ ],
+ "未指定": [
+  "Unspecified",
+  "未指定"
+ ],
+ "提醒跟随本地时区。夏令时跳过的时刻顺延至首个有效分钟，重复的时刻仅提醒一次。": [
+  "Reminders follow local time. When clocks change, skipped times move to the first valid minute and repeated times trigger only once.",
+  "通知は現地時刻に合わせます。夏時間で存在しない時刻は次の有効な分に繰り下げ、重複する時刻には一度だけ通知します。"
+ ],
+ "按设置的周起始日统计。以计划结束日为准，没有计划时用截止日。提前完成计入计划达成，重复任务只计实际完成。": [
+  "Weeks start on your chosen day. Tasks use their planned end date or, if unscheduled, their due date. Early completions count toward the plan. Recurring tasks count only when completed.",
+  "設定した週の開始日を基準に、予定終了日または未設定の場合は期限日で集計します。前倒しの完了も計画達成に含み、繰り返しタスクは実績のみ集計します。"
+ ],
+ "使用日本工作日规则前，请先将所有同步设备升级到支持此规则的版本。": [
+  "Before using Japan workdays, update all connected devices to a version that supports this rule.",
+  "日本の営業日を使う前に、すべての同期端末をこのルールに対応したバージョンに更新してください。"
  ]
 }

@@ -4668,7 +4668,7 @@ dependencies = [
 
 [[package]]
 name = "zhixing"
-version = "1.0.0-rc.2"
+version = "1.0.0"
 dependencies = [
  "chrono",
  "iana-time-zone",

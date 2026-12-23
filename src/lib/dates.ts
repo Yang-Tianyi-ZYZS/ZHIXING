@@ -1,3 +1,4 @@
+import { displayTime, format, sundayFirst } from "./regional";
 import { language, tr } from "../locale";
 import { nextRepeatDate } from "./recurrence";
 import type { ListItem, TaskPatch, TaskRow } from "../api";
@@ -21,7 +22,8 @@ export function month(s: string, n: number) {
   d.setMonth(d.getMonth() + n);
   return iso(d);
 }
-export const week = (s: string) => move(s, -((date(s).getDay() + 6) % 7));
+export const mondayOf = (s: string) => move(s, -((date(s).getDay() + 6) % 7));
+export const week = (s: string) => sundayFirst() ? move(s, -date(s).getDay()) : mondayOf(s);
 export const weekName = (s: string) =>
   language() === "zh"
     ? "日一二三四五六"[date(s).getDay()]
@@ -49,7 +51,7 @@ export function pretty(s: string, today = iso()) {
             ? tr("后天")
             : n > 2 && n < 7
               ? (language() === "zh" ? "周" : "") + weekName(s)
-              : md(s)) + (s.length > 10 ? " " + s.slice(11, 16) : "")
+              : md(s)) + (s.length > 10 ? " " + displayTime(s.slice(11, 16)) : "")
   );
 }
 // The recurrence anchor is also the due day of the active occurrence.
@@ -75,6 +77,7 @@ export function repeatLabel(t: { repeatRule?: string; dueDate?: string | null; p
   const anchor = t.dueDate || t.planStart || t.remindAt?.slice(0, 10);
   if (kind === "daily") return tr("每天");
   if (kind === "weekdays") return tr("工作日");
+  if (kind === "workdays-jp") return tr("日本工作日");
   if (kind === "workdays-cn") return tr("中国工作日");
   if (kind === "weekly") {
     if (!anchor) return tr("每周");
@@ -229,7 +232,7 @@ export function parseInput(
   function dayOfWeek(day: string, prefix?: string) {
     const d = move(
       week(today),
-      "一二三四五六日".indexOf(day.replace("天", "日")) + (prefix === "下下" ? 14 : prefix === "下" ? 7 : 0),
+      (sundayFirst() ? "日一二三四五六" : "一二三四五六日").indexOf(day.replace("天", "日")) + (prefix === "下下" ? 14 : prefix === "下" ? 7 : 0),
     );
     return !prefix && d < today ? move(d, 7) : d;
   }
@@ -239,7 +242,7 @@ export function parseInput(
     let d = "",
       start = "",
       end = "";
-    const recur = part.text.match(/每天|每个?(?:中国)?工作日|每月(\d{1,2})[号日]|每个?(?:周|星期|礼拜)([一二三四五六日天])/);
+    const recur = part.text.match(/每天|每个?(?:中国|日本)?工作日|每月(\d{1,2})[号日]|每个?(?:周|星期|礼拜)([一二三四五六日天])/);
     if (recur) {
       if (recur[1]) {
         const n = Number(recur[1]);
@@ -256,7 +259,7 @@ export function parseInput(
         p.repeatRule = "weekly";
         d = dayOfWeek(recur[2]);
       } else {
-        p.repeatRule = recur[0] === "每天" ? "daily" : recur[0].includes("中国") ? "workdays-cn" : "weekdays";
+        p.repeatRule = recur[0] === "每天" ? "daily" : recur[0].includes("中国") ? "workdays-cn" : recur[0].includes("日本") ? "workdays-jp" : format.workdays;
         d = nextRepeatDate({rule: p.repeatRule, now});
       }
       part.take(recur);
@@ -390,12 +393,12 @@ export function parseInput(
   if (p.planStart)
     out.tags.push(
       pretty(p.planStart, today) +
-        (p.planFrom ? " " + p.planFrom + (p.planUntil ? "–" + p.planUntil : "") : "") +
+        (p.planFrom ? " " + displayTime(p.planFrom) + (p.planUntil ? "–" + displayTime(p.planUntil) : "") : "") +
         tr(" 计划"),
     );
   if (p.dueDate && !p.repeatRule)
-    out.tags.push(pretty(p.dueDate, today) + (p.dueTime ? " " + p.dueTime : "") + tr(" 截止"));
-  if (p.remindAt) out.tags.push((p.repeatRule ? p.remindAt.slice(11) : pretty(p.remindAt, today)) + tr(" 提醒"));
+    out.tags.push(pretty(p.dueDate, today) + (p.dueTime ? " " + displayTime(p.dueTime) : "") + tr(" 截止"));
+  if (p.remindAt) out.tags.push((p.repeatRule ? displayTime(p.remindAt.slice(11)) : pretty(p.remindAt, today)) + tr(" 提醒"));
   if (!out.tags.length) return out;
   out.title = names.join("，").trim();
   if (!out.title) return fail("请填写任务名称");

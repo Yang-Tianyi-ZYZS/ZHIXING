@@ -1,6 +1,10 @@
 # 知行 · 隐私说明
 
-适用于 Windows 和 Linux 桌面版 1.0.0-rc.2。更新于 2026 年 12 月 23 日。
+适用于 Windows 和 Linux 桌面版 1.0.0。更新于 2026 年 12 月 23 日。
+
+## 地区设置
+
+知行在本机读取操作系统的显示语言、地区、时间格式、周起始日与时区，用于本地化显示和安排提醒。不通过 GPS、IP 地址或网络服务推断所在地。这些设置不作为任务字段同步。资料库及其备份可能包含时区名称。任务中明确选择的工作日规则会随任务同步。
 
 ## 默认留在本机的数据
 
@@ -23,7 +27,7 @@
 
 1. 可在应用中查看、更改或删除任务，在日历管理中导出自定义日历，在设置中备份或恢复资料库。恢复会新建本机资料库，保留原库，不自动沿用旧同步身份。
 2. 清空回收站时，可选择保留全部专注历史、移除全部专注标题或清除全部专注记录。专注历史独立记录标题，无法可靠按旧任务逐条关联。也可在「隐私与本机数据 → 管理专注记录」单独操作。移除标题后仍保留记录标识、时间、时长和完成状态，仍可能反映你的活动习惯。清除后保留防止旧记录再次出现所需的标识。
-3. 请先让所有设备升级到 1.0.0-rc.2 或更新版本并同步完成。操作涉及当前资料库，已接入同步的设备会接收变更。尚未收到的其他设备记录不在本次范围内。清理不会改写已有备份、不可变同步历史或已经排队的旧批次。若不希望原文继续传出，请先断开同步，清理各端后从处理好的单一资料库在新空目录重新建立同步。
+3. 请先让所有设备升级到 1.0.0 或更新版本并同步完成。操作涉及当前资料库，已接入同步的设备会接收变更。尚未收到的其他设备记录不在本次范围内。清理不会改写已有备份、不可变同步历史或已经排队的旧批次。若不希望原文继续传出，请先断开同步，清理各端后从处理好的单一资料库在新空目录重新建立同步。
 4. 「清理本机遗留草稿」会删除该应用存储区各资料库的未保存备注，跳过正在编辑或保存的草稿。草稿无法从备份恢复。日备份和操作前备份各保留最近 7 份，周备份保留最近 4 份，手动备份不会自动轮换。清空和恢复等操作前的备份仍可能含原文。
 5. 卸载或清空回收站不能保证彻底擦除数据。如需清理所有副本，请先确认备份需求，断开同步并完全退出，再分别检查资料库、备份、内嵌浏览器数据、导出文件、同步目录及其云端回收站和历史版本。反馈问题时请隐藏姓名、任务标题、路径等信息，避免提交原始资料库。
 
@@ -31,7 +35,9 @@
 
 # Zhixing privacy notice
 
-Windows and Linux 1.0.0-rc.2 · 23 December 2026
+Windows and Linux 1.0.0 · 23 December 2026
+
+Zhixing reads OS language, region, clock format, week start and time zone on your device. It does not use GPS or IP geolocation. Device settings stay local. The database and its backups may contain your time zone name. Workday rules saved on tasks sync with the tasks.
 
 Zhixing requires no account. It processes tasks on your device and includes no developer-operated data service, ads, usage analytics or automatic crash reporting. Tasks, notes, projects, reminders, trash, calendars and focus history reside in SQLite under the paths above. The embedded browser separately stores drafts, timers, pending sessions, backgrounds and preferences. These are outside SQLite backups. Local data, exports and backups have no additional app-level encryption. Protect your OS account and disk.
 
@@ -45,7 +51,9 @@ Use Settings to back up, restore, clear inactive local drafts or manage focus hi
 
 # 知行 プライバシーについて
 
-Windows・Linux 1.0.0-rc.2 · 2026 年 12 月 23 日
+知行は、端末上でシステムの言語、地域、時刻形式、週の開始日とタイムゾーンを参照します。GPS や IP アドレスで位置を推定しません。端末設定は同期しません。データベースとバックアップにはタイムゾーン名が含まれる場合があります。タスクごとの営業日ルールはタスクと一緒に同期されます。
+
+Windows・Linux 1.0.0 · 2026 年 12 月 23 日
 
 登録は不要です。タスクは端末内で処理され、開発者によるデータ収集サーバー、広告、利用状況の解析やクラッシュの自動報告はありません。タスク、メモ、予定、ごみ箱、カレンダー、集中記録は上記の場所の SQLite に保存されます。下書き、タイマー、保存待ちの記録、背景画像や一部の設定は内蔵ブラウザーに保存され、SQLite のバックアップには含まれません。アプリ独自の暗号化はありません。端末のアカウントやディスクを保護してください。
 

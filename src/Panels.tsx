@@ -1,3 +1,5 @@
+import { RegionalSettings } from "./RegionalSettings";
+import { displayTime } from "./lib/regional";
 import { tr } from "./locale";
 import { readPreference, setPreference, playCompletion } from "./feedback";
 import { version } from "../package.json";
@@ -109,7 +111,7 @@ export function Summary({
             <button title={t.title} onClick={() => open(t.id)}>
               <b className="clip">{t.title}</b>
               <small>
-                <time>{localTime(new Date(t.completedAt!)).slice(11)}</time>
+                <time>{displayTime(localTime(new Date(t.completedAt!)).slice(11))}</time>
                 {t.listName && <><Dot color={t.listColor} /><span className="clip">{t.listName}</span></>}
               </small>
             </button>
@@ -263,12 +265,12 @@ export function Settings({
       <div className="between languages">
         <h2>{tr("界面语言")}</h2>
         <div className="seg" role="group" aria-label={tr("界面语言")}>
-          {["中文", "English", "日本語"].map((label, i) => {
-            const lang = ["zh", "en", "ja"][i];
+          {[tr("跟随系统"), "中文", "English", "日本語"].map((label, i) => {
+            const lang = ["system", "zh", "en", "ja"][i];
             return (
               <button
                 key={lang}
-                lang={lang}
+                lang={lang === "system" ? undefined : lang}
                 aria-pressed={lang === language}
                 className={lang === language ? "current" : ""}
                 onClick={() => void switchLanguage(lang)}
@@ -279,6 +281,7 @@ export function Settings({
           })}
         </div>
       </div>
+      <RegionalSettings />
       <div className="between">
         <h2>{tr("外观")}</h2>
         <div className="seg">

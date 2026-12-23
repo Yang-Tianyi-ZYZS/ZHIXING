@@ -1,3 +1,4 @@
+import { hour12 } from "./lib/regional";
 import { useEffect, useRef, useState } from "react";
 import { listen } from "@tauri-apps/api/event";
 import * as api from "./api";
@@ -14,7 +15,7 @@ type Enter = (workspaceId: string) => void;
 function when(iso: string) {
   const date = new Date(iso);
   return Number.isNaN(+date) ? "—" : date.toLocaleString(document.documentElement.lang, {
-    year: "numeric", month: "short", day: "numeric", hour: "2-digit", minute: "2-digit", second: "2-digit",
+    hour12: hour12(), year: "numeric", month: "short", day: "numeric", hour: "2-digit", minute: "2-digit", second: "2-digit",
   });
 }
 

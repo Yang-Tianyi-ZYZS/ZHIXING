@@ -26,8 +26,9 @@ pub fn start_scheduler(app: AppHandle, db: Arc<Mutex<Database>>) -> ReminderHand
     thread::Builder::new()
         .name("zhixing-reminder".into())
         .spawn(move || {
+            let mut last_offset = None;
             loop {
-                if dispatch_due(&app, &db).is_err() {
+                if dispatch_due(&app, &db, &mut last_offset).is_err() {
                     let _ = app.emit("reminder-storage-error", ());
                 }
                 match rx.recv_timeout(Duration::from_secs(1)) {
@@ -52,11 +53,11 @@ fn poll_result<T>(result: AppResult<T>) -> Result<Option<T>, String> {
 
 fn notification_body<'a>(prefs: &crate::db::DevicePrefs, kind: &str, title: &'a str) -> &'a str {
     if kind == "test" {
-        localized(&prefs.language, "这是一条 1 分钟测试提醒。关闭窗口后，知行仍在托盘中运行。",
+        localized(prefs.ui_language(), "这是一条 1 分钟测试提醒。关闭窗口后，知行仍在托盘中运行。",
             "This is a one-minute test reminder. Zhixing stays in the system tray when the window closes.",
             "1 分後のテスト通知です。ウィンドウを閉じても、知行はトレイで動作します。")
     } else if prefs.hide_notification_titles {
-        localized(&prefs.language, "你有一条任务提醒，请打开知行查看。",
+        localized(prefs.ui_language(), "你有一条任务提醒，请打开知行查看。",
             "A task reminder is due. Open Zhixing to view it.",
             "タスクのリマインダーです。知行を開いてご確認ください。")
     } else {
@@ -64,9 +65,21 @@ fn notification_body<'a>(prefs: &crate::db::DevicePrefs, kind: &str, title: &'a 
     }
 }
 
-fn dispatch_due(app: &AppHandle, db: &Arc<Mutex<Database>>) -> Result<(), String> {
+fn dispatch_due(app: &AppHandle, db: &Arc<Mutex<Database>>, last_offset: &mut Option<i32>) -> Result<(), String> {
+    let offset = chrono::Local::now().offset().local_minus_utc();
+    let zone = iana_time_zone::get_timezone().ok();
     let due = {
-        let guard = db.lock().map_err(|_| "资料库锁定失败".to_string())?;
+        let mut guard = db.lock().map_err(|_| "资料库锁定失败".to_string())?;
+        let current = zone.unwrap_or_else(|| guard.timezone.clone());
+        if *last_offset != Some(offset) || guard.timezone != current {
+            let changed = last_offset.is_some() || guard.timezone != current;
+            if poll_result(guard.atomic(|db| db.rebase_pending(&current)))?.is_none() {
+                return Ok(());
+            }
+            guard.timezone = current;
+            *last_offset = Some(offset);
+            if changed { let _ = app.emit("app-refresh", "timezone"); }
+        }
         let Some(count) = poll_result(guard.collect_missed())? else {
             return Ok(());
         };
@@ -110,7 +123,7 @@ fn dispatch_due(app: &AppHandle, db: &Arc<Mutex<Database>>) -> Result<(), String
         let show_result = app
             .notification()
             .builder()
-            .title(localized(&prefs.language, "知行", "Zhixing", "知行"))
+            .title(localized(prefs.ui_language(), "知行", "Zhixing", "知行"))
             .body(body)
             .show();
 

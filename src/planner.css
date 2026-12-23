@@ -448,8 +448,7 @@
   left: 8px;
   font-size: 0.6875rem;
 }
-.cell:nth-child(6),
-.cell:nth-child(7) {
+.cell[data-weekend] {
   background: var(--detail);
 }
 .cell[data-kind="off"] { background: color-mix(in srgb, var(--danger) 4%, var(--content)); }

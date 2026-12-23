@@ -1,4 +1,4 @@
-知行 / Zhixing 1.0.0-rc.2 — Linux 第三方许可补充清单
+知行 / Zhixing 1.0.0 — Linux 第三方许可补充清单
 Linux third-party notices supplement
 
 本文件与 THIRD_PARTY_NOTICES.txt 配套使用。相同名称及版本的依赖沿用主清单中的许可。

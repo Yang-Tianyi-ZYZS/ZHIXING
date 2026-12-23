@@ -1,3 +1,4 @@
+import { displayTime } from "./lib/regional";
 import { tr } from "./locale";
 import { useEffect, useRef, useState } from "react";
 import { listen } from "@tauri-apps/api/event";
@@ -454,7 +455,7 @@ export function Focus({ f, rows, back }: { f: Timer; rows: TaskRow[]; back: () =
           <div className="log" key={i}>
             <b className="clip">{t.title || tr("匿名专注")}</b>
             <small>
-              {t.at.slice(11)} · {clock(t.seconds)} {t.full ? "" : tr("· 提前结束")}
+              {displayTime(t.at.slice(11))} · {clock(t.seconds)} {t.full ? "" : tr("· 提前结束")}
             </small>
           </div>
         ))}

@@ -1,3 +1,4 @@
+import { displayTime } from "./lib/regional";
 import { tr } from "./locale";
 import {
   useEffect,
@@ -313,8 +314,8 @@ export function Gantt({
   }
   const selected = focused && value(focused);
   const summaryTime = selected?.repeatRule
-    ? selected.remindAt?.slice(11, 16)
-    : selected?.dueDate && pretty(selected.dueDate) + (selected.dueTime ? " " + selected.dueTime : "");
+    ? displayTime(selected.remindAt?.slice(11, 16))
+    : selected?.dueDate && pretty(selected.dueDate) + (selected.dueTime ? " " + displayTime(selected.dueTime) : "");
   return (
     <div className="gantt" onContextMenu={context} inert={updating}>
       <div className="chartnav">
@@ -509,7 +510,7 @@ export function Gantt({
                       {t.parent && (
                         <small>
                           {t.weightLabel}%{" "}
-                          {t.planFrom && " · " + t.planFrom + (t.planUntil ? "–" + t.planUntil : "")}
+                          {t.planFrom && " · " + displayTime(t.planFrom) + (t.planUntil ? "–" + displayTime(t.planUntil) : "")}
                         </small>
                       )}
                       {late && (

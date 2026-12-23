@@ -1,7 +1,7 @@
 {
   "name": "zhixing",
   "private": true,
-  "version": "1.0.0-rc.2",
+  "version": "1.0.0",
   "author": "杨天羿 (YANG TIANYI)",
   "license": "MIT",
   "type": "module",

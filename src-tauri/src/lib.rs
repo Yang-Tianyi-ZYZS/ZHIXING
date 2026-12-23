@@ -15,6 +15,7 @@ mod paths;
 mod projects;
 mod recovery;
 mod reminder;
+mod regional;
 mod schedule;
 mod startup;
 mod steps;
@@ -394,7 +395,7 @@ fn send_test_notification(app: AppHandle) -> AppResult<()> {
 }
 
 fn system_language() -> String {
-    load_device_prefs().unwrap_or_default().language
+    load_device_prefs().unwrap_or_default().ui_language().to_owned()
 }
 
 fn localized<'a>(lang: &str, zh: &'a str, en: &'a str, ja: &'a str) -> &'a str {
@@ -437,16 +438,17 @@ fn tray_menu(app: &AppHandle, lang: &str) -> tauri::Result<Menu<tauri::Wry>> {
 
 #[tauri::command]
 fn set_language(app: AppHandle, language: String) -> AppResult<()> {
-    if !matches!(language.as_str(), "zh" | "en" | "ja") {
+    if !matches!(language.as_str(), "system" | "zh" | "en" | "ja") {
         return Err(error::AppError::Message("不支持的语言".into()));
     }
-    update_device_prefs(|prefs| prefs.language = language.clone())?;
+    let prefs = update_device_prefs(|prefs| prefs.language = language)?;
+    let language = prefs.ui_language();
     if let Some(tray) = app.tray_by_id("main-tray") {
-        tray_menu(&app, &language)
+        tray_menu(&app, language)
             .and_then(|menu| tray.set_menu(Some(menu)))
             .map_err(|e| error::AppError::Message(e.to_string()))?;
         #[cfg(windows)]
-        tray.set_tooltip(Some(tray_title(&language)))
+        tray.set_tooltip(Some(tray_title(language)))
             .map_err(|e| error::AppError::Message(e.to_string()))?;
     }
     Ok(())
@@ -633,6 +635,7 @@ pub fn run() {
             add_step,
             toggle_step,
             steps::edit_step,
+            regional::regional_defaults,
             set_language,
             delete_task,
             restore_task,

@@ -1,3 +1,4 @@
+import { hour12 } from "./lib/regional";
 import { tr } from "./locale";
 import { repeatLabel } from "./lib/dates";
 import { useState } from "react";
@@ -36,7 +37,7 @@ const time = (at: string) =>
     hour: "2-digit",
     minute: "2-digit",
     second: "2-digit",
-    hour12: false,
+    hour12: hour12(),
   });
 function valueOf(k: string, v: unknown, lists: api.ListItem[]) {
   if (k === "location" && Array.isArray(v))

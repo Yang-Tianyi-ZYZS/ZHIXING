@@ -1,3 +1,6 @@
+import { invoke } from "@tauri-apps/api/core";
+import { initRegion, type NativeRegion } from "./lib/regional";
+import { setLocale } from "./locale";
 import React from "react";
 import ReactDOM from "react-dom/client";
 import App from "./App";
@@ -21,10 +24,16 @@ document.addEventListener("keydown", (event) => {
   }
 }, true);
 
-ReactDOM.createRoot(document.getElementById("root") as HTMLElement).render(
-  <React.StrictMode>
-    <AppBoundary>
-      <App />
-    </AppBoundary>
-  </React.StrictMode>,
-);
+async function mount() {
+  const info = await invoke<NativeRegion>("regional_defaults").catch(() => undefined);
+  initRegion(info);
+  setLocale("system");
+  ReactDOM.createRoot(document.getElementById("root") as HTMLElement).render(
+    <React.StrictMode>
+      <AppBoundary>
+        <App />
+      </AppBoundary>
+    </React.StrictMode>,
+  );
+}
+void mount();

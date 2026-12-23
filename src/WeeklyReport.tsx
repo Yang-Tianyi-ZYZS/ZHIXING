@@ -92,7 +92,7 @@ export function WeeklyReport({ projects, tasks, today, open }: {
         ))}
         {!r.rows.length && <p>{tr("从第一个项目开始")}</p>}
       </div>
-      <p className="wr-note">{tr("按周一至周日统计，点击项目查看明细。以计划结束日为准，没有计划时用截止日。提前完成计入计划达成，重复任务只计实际完成。")}</p>
+      <p className="wr-note">{tr("按设置的周起始日统计。以计划结束日为准，没有计划时用截止日。提前完成计入计划达成，重复任务只计实际完成。")}</p>
       <p className="wr-note">{tr("周报按当前未归档项目中的任务及其完成时间计算，重新打开或改期后会更新。")}</p>
     </section>
   );

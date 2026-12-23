@@ -1,3 +1,4 @@
+import { displayTime } from "./lib/regional";
 import { tr } from "./locale";
 import { useEffect, useMemo, useState, useRef, type CSSProperties, type ReactNode, type FormEvent } from "react";
 import { shares } from "./lib/project";
@@ -602,7 +603,7 @@ function Step({
               {s.planStart
                 ? short(s.planStart) +
                   (s.planEnd && s.planEnd !== s.planStart ? " – " + short(s.planEnd) : "") +
-                  (s.planFrom ? " " + s.planFrom + (s.planUntil ? "–" + s.planUntil : "") : "")
+                  (s.planFrom ? " " + displayTime(s.planFrom) + (s.planUntil ? "–" + displayTime(s.planUntil) : "") : "")
                 : tr("未排期")}{" "}
               {tr("· 占比")} {+weight.toFixed(1)}%
             </small>

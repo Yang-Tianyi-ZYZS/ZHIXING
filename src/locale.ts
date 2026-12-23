@@ -1,9 +1,11 @@
+import { system } from "./lib/regional";
 import messages from "./messages.json";
 
 type Language = "zh" | "en" | "ja";
 let current: Language = "zh";
 export const language = () => current;
 export function setLocale(v: string) {
+  if (v === "system") v = system.language;
   current = v === "en" || v === "ja" ? v : "zh";
   if (typeof document !== "undefined")
     document.documentElement.lang = current === "zh" ? "zh-CN" : current;
