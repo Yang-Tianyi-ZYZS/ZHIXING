@@ -1,5 +1,6 @@
 # <img src="src-tauri/icons/128x128.png" alt="" width="42" height="42" align="absmiddle"> 知行 · Zhixing
 
+**知行合一。**
 **把今天的待办放进项目里，看清这周还有哪些事要做。**
 
 知行是一款本地优先的个人任务与项目管理工具。无需注册，离线也能录入任务、排期、专注和查看周报。支持 Windows 和 Linux，界面可切换简体中文、英文和日文。
