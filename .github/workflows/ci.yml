@@ -110,9 +110,18 @@ jobs:
             grep -Fqx "$dep" <<< "${dependencies//, /$'\n'}"
           done
           apt-get --simulate install "$PWD/$deb"
-          dpkg-deb -c "$deb" > "$RUNNER_TEMP/deb-files"
-          for file in usr/bin/zhixing LICENSE.txt PRIVACY.md lucide-LICENSE.txt THIRD_PARTY_NOTICES.txt THIRD_PARTY_LINUX.txt; do
-            grep -F "/$file" "$RUNNER_TEMP/deb-files"
+          # Check the installed tree, independent of tar's optional ./ prefix.
+          unpacked=$(mktemp -d "$RUNNER_TEMP/zhixing-deb.XXXXXXXX")
+          dpkg-deb -x "$deb" "$unpacked"
+          if [[ ! -f "$unpacked/usr/bin/zhixing" || ! -x "$unpacked/usr/bin/zhixing" || ! -s "$unpacked/usr/bin/zhixing" ]]; then
+            echo "::error::Missing, empty or non-executable /usr/bin/zhixing in $deb"
+            exit 1
+          fi
+          for file in LICENSE.txt PRIVACY.md lucide-LICENSE.txt THIRD_PARTY_NOTICES.txt THIRD_PARTY_LINUX.txt; do
+            if [[ -z "$(find "$unpacked/usr/lib" -type f -name "$file" -size +0c -print -quit)" ]]; then
+              echo "::error::Missing or empty $file under /usr/lib in $deb"
+              exit 1
+            fi
           done
 
       - name: Smoke test the packaged Linux desktop and quick entry
