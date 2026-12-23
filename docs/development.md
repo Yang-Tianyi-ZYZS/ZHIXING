@@ -58,4 +58,4 @@ TAURI_LINUX_AYATANA_APPINDICATOR=1 npm run tauri -- build --bundles deb -- --loc
 
 ## 验证范围
 
-[桌面 CI](../.github/workflows/ci.yml) 配置了 Windows 和 Ubuntu 两个构建目标。工作流生成临时测试产物，不会自动创建 GitHub Release。本次 RC.2 的本地验证记录和未覆盖场景见 [版本记录](../CHANGELOG.md)。
+[桌面 CI](../.github/workflows/ci.yml) 配置了 Windows 和 Ubuntu 两个构建目标。工作流生成临时测试产物，不会自动创建 GitHub Release。1.0.0 的验证记录和未覆盖场景见 [版本记录](../CHANGELOG.md)。

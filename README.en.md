@@ -6,18 +6,20 @@ Zhixing is an offline-first desktop task manager for Windows and Linux. No accou
 
 [简体中文](README.md) · **English** · [日本語](README.ja.md)　|　[Privacy](PRIVACY.md) · [Security](SECURITY.md)
 
-## Download 1.0.0-rc.2
+## Download 1.0.0
 
-Open the [v1.0.0-rc.2 release](https://github.com/Yang-Tianyi-ZYZS/ZHIXING/releases/tag/v1.0.0-rc.2). Under **Assets**, choose your installer and [`SHA256SUMS.txt`](https://github.com/Yang-Tianyi-ZYZS/ZHIXING/releases/download/v1.0.0-rc.2/SHA256SUMS.txt).
+Open the [v1.0.0 release](https://github.com/Yang-Tianyi-ZYZS/ZHIXING/releases/tag/v1.0.0). Under **Assets**, choose your installer and [`SHA256SUMS.txt`](https://github.com/Yang-Tianyi-ZYZS/ZHIXING/releases/download/v1.0.0/SHA256SUMS.txt).
 
 | Platform | Installer |
 | --- | --- |
-| Windows x64 | [`Zhixing_1.0.0-rc.2_x64-setup.exe`](https://github.com/Yang-Tianyi-ZYZS/ZHIXING/releases/download/v1.0.0-rc.2/Zhixing_1.0.0-rc.2_x64-setup.exe) |
-| Linux amd64 | [`zhixing_1.0.0-rc.2_amd64.deb`](https://github.com/Yang-Tianyi-ZYZS/ZHIXING/releases/download/v1.0.0-rc.2/zhixing_1.0.0-rc.2_amd64.deb) |
+| Windows x64 | [`Zhixing_1.0.0_x64-setup.exe`](https://github.com/Yang-Tianyi-ZYZS/ZHIXING/releases/download/v1.0.0/Zhixing_1.0.0_x64-setup.exe) |
+| Linux amd64 | [`zhixing_1.0.0_amd64.deb`](https://github.com/Yang-Tianyi-ZYZS/ZHIXING/releases/download/v1.0.0/zhixing_1.0.0_amd64.deb) |
 
-This is an unsigned release candidate. Compare the SHA-256 digest with the published checksum before running the installer. Checksums alone cannot establish publisher identity. Windows may display an unknown publisher warning and may need to download WebView2. The Linux package was tested in an isolated Debian 12 desktop. Testing on Ubuntu hardware is pending.
+The 1.0.0 installers are unsigned. Compare the SHA-256 digest with the published checksum before running the installer. Checksums alone cannot establish publisher identity. Windows may display an unknown publisher warning and may need to download WebView2. The Linux build targets Ubuntu 24.04. Testing on physical hardware is pending.
 
-Back up before upgrading. If you sync across devices, upgrade all of them to RC.2 or later and let sync finish before removing focus titles or clearing focus history.
+Back up before upgrading. If you sync across devices, upgrade all of them to 1.0.0 or later and let sync finish before removing focus titles or clearing focus history.
+
+Holiday calendars can follow your system region or show Chinese and Japanese holidays together. Upgrade every synced device to 1.0.0 before using Japanese workday recurrence.
 
 ## Try it
 
@@ -25,9 +27,41 @@ Back up before upgrading. If you sync across devices, upgrade all of them to RC.
 2. Split the task into steps. Use **Edit weights** to give a longer step more weight. Drag a task on the **Timeline** to change its schedule.
 3. Open **Project overview** to see deadlines and progress. Expand a project in **Weekly report** to review planned and unplanned work.
 
-![Project overview with sample deadlines and progress in the Chinese interface](docs/images/projects.png)
-
 You can also import personal calendars from XLSX, CSV or ICS, focus on a task with a timer, or press **Ctrl + K** to find text in tasks, notes and steps.
+
+## A week in Zhixing
+
+Five screenshots from the Chinese interface with sample data.
+
+### 1. Plan the day
+
+See today’s tasks alongside completion times and the focus timer.
+
+![Plan the day](docs/images/today.png)
+
+### 2. Check the calendar
+
+Select a date to see the day’s tasks and reminders next to the monthly plan.
+
+![Check the calendar](docs/images/calendar.png)
+
+### 3. Compare projects
+
+Compare five schedules and open the overdue item for the bookshop event.
+
+![Compare projects](docs/images/projects.png)
+
+### 4. Adjust the timeline
+
+Drag a bar to reschedule a task or move the progress handle. Diamonds mark deadlines.
+
+![Adjust the timeline](docs/images/timeline.png)
+
+### 5. Review the week
+
+Expand the exhibition to compare planned work with completed tasks.
+
+![Review the week](docs/images/report.png)
 
 ## Your data
 

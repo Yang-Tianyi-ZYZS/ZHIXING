@@ -6,18 +6,20 @@
 
 [简体中文](README.md) · [English](README.en.md) · **日本語**　|　[プライバシー](PRIVACY.md) · [セキュリティ](SECURITY.md)
 
-## 1.0.0-rc.2 のダウンロード
+## 1.0.0 のダウンロード
 
-[v1.0.0-rc.2 のリリースページ](https://github.com/Yang-Tianyi-ZYZS/ZHIXING/releases/tag/v1.0.0-rc.2)を開きます。 **Assets** から、お使いの環境に合うファイルと [`SHA256SUMS.txt`](https://github.com/Yang-Tianyi-ZYZS/ZHIXING/releases/download/v1.0.0-rc.2/SHA256SUMS.txt) を選んでください。
+[v1.0.0 のリリースページ](https://github.com/Yang-Tianyi-ZYZS/ZHIXING/releases/tag/v1.0.0)を開きます。 **Assets** から、お使いの環境に合うファイルと [`SHA256SUMS.txt`](https://github.com/Yang-Tianyi-ZYZS/ZHIXING/releases/download/v1.0.0/SHA256SUMS.txt) を選んでください。
 
 | 環境 | インストーラー |
 | --- | --- |
-| Windows x64 | [`Zhixing_1.0.0-rc.2_x64-setup.exe`](https://github.com/Yang-Tianyi-ZYZS/ZHIXING/releases/download/v1.0.0-rc.2/Zhixing_1.0.0-rc.2_x64-setup.exe) |
-| Linux amd64 | [`zhixing_1.0.0-rc.2_amd64.deb`](https://github.com/Yang-Tianyi-ZYZS/ZHIXING/releases/download/v1.0.0-rc.2/zhixing_1.0.0-rc.2_amd64.deb) |
+| Windows x64 | [`Zhixing_1.0.0_x64-setup.exe`](https://github.com/Yang-Tianyi-ZYZS/ZHIXING/releases/download/v1.0.0/Zhixing_1.0.0_x64-setup.exe) |
+| Linux amd64 | [`zhixing_1.0.0_amd64.deb`](https://github.com/Yang-Tianyi-ZYZS/ZHIXING/releases/download/v1.0.0/zhixing_1.0.0_amd64.deb) |
 
-今回は署名のないリリース候補版です。実行前に SHA-256 を照合してください。ハッシュ値だけでは発行元を確認できません。Windows では発行元が不明と表示される場合があります。WebView2 がない場合、インストーラーがダウンロードを試みます。Linux 版は Debian 12 の仮想環境で動作を確認しました。Ubuntu 実機での確認はこれからです。
+正式版のインストーラーには電子署名がありません。実行前に SHA-256 を照合してください。ハッシュ値だけでは発行元を確認できません。Windows では発行元が不明と表示される場合があります。WebView2 がない場合、インストーラーがダウンロードを試みます。Linux 版は Ubuntu 24.04 向けです。実機での動作は未確認です。
 
-更新前にバックアップを取ってください。複数の端末を同期している場合、集中記録のタイトル削除や記録の消去は、すべての端末を RC.2 以降に更新し、同期が完了してから行ってください。
+更新前にバックアップを取ってください。複数の端末を同期している場合、集中記録のタイトル削除や記録の消去は、すべての端末を 1.0.0 以降に更新し、同期が完了してから行ってください。
+
+祝日はシステムの地域に合わせるほか、日本と中国の両方を表示できます。日本の営業日で繰り返す場合は、同期するすべての端末を先に 1.0.0 に更新してください。
 
 ## 使い始めるには
 
@@ -25,9 +27,41 @@
 2. 作業をいくつかのステップに分け、「配分を調整」で作業量に合わせて進捗の割合を決めます。「進捗チャート」ではドラッグで日程を変更できます。
 3. 「プロジェクト概要」で期限が近いタスクを確認します。「プロジェクト週報」で各プロジェクトを開くと、予定していた作業と予定外に完了した作業を振り返れます。
 
-![プロジェクト概要で期限と進捗を確認する画面。中国語表示のサンプルデータです。](docs/images/projects.png)
-
 「集中」でタスクを選んでタイマーを使えます。個人のカレンダーには Excel、CSV、ICS ファイルを読み込めます。
+
+## 知行で過ごす一週間
+
+中国語の画面に架空のデータを表示しています。
+
+### 1. 今日の予定
+
+今日取り組むタスクと、完了した時刻を一緒に確認できます。
+
+![今日の予定](docs/images/today.png)
+
+### 2. カレンダー
+
+月表示で日付を選ぶと、その日の予定とリマインダーが右側に表示されます。
+
+![カレンダー](docs/images/calendar.png)
+
+### 3. プロジェクト概要
+
+5 件の予定を見比べ、書店イベントの期限切れタスクを確認できます。
+
+![プロジェクト概要](docs/images/projects.png)
+
+### 4. スケジュール調整
+
+バーをドラッグして日程を調整します。ひし形は期限を示します。
+
+![スケジュール調整](docs/images/timeline.png)
+
+### 5. 週の振り返り
+
+写真展の項目を開いて、今週の計画と実績を見比べます。
+
+![週の振り返り](docs/images/report.png)
 
 ## データの扱い
 
