@@ -1,0 +1,25 @@
+.project-nav { padding-block: 2px; }
+.project-nav .nav { display: flex; }
+.project-nav .nav[draggable=true] { cursor: grab; }
+.project-nav .nav.dragging { background: var(--wash); color: var(--primary); cursor: grabbing; }
+.project-nav .nav.dragging > * { opacity: .56; }
+.project-nav .nav > * { pointer-events: none; }
+.project-nav .projectIcon > svg:last-child { display: none; }
+.project-nav .nav[draggable=true]:is(:hover,.dragging) .projectIcon > svg:first-child { display: none; }
+.project-nav .nav[draggable=true]:is(:hover,.dragging) .projectIcon > svg:last-child { display: block; color: var(--primary); }
+.project-nav .nav[data-insert]::before,
+.project-nav .nav[data-insert]::after {
+  content: "";
+  position: absolute;
+  left: 5px;
+  height: 2px;
+  right: 5px;
+  top: -2px;
+  background: var(--primary);
+  border-radius: 4px;
+  pointer-events: none;
+  z-index: 2;
+}
+.project-nav .nav[data-insert]::after { width: 7px; height: 7px; transform: translateY(-2.5px); }
+.project-nav .nav[data-insert=after]::before, .project-nav .nav[data-insert=after]::after { top: 100%; }
+.collapsed .project-nav .nav .projectIcon { display: flex; }

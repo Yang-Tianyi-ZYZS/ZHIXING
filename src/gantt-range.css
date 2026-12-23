@@ -1,0 +1,148 @@
+.ganttcanvas :is(.ticks, .track) {
+  margin-left: var(--timeline-shift, 0px);
+}
+.ganttcanvas .ticks .range-mark {
+  transform: translateX(-50%);
+  border: 0;
+  white-space: nowrap;
+}
+.ganttcanvas .range-mark::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  height: 9px;
+  border-left: 1px solid var(--stroke);
+}
+.ganttcanvas .ticks .range-mark.start {
+  transform: none;
+  padding-left: 6px;
+  color: var(--text);
+}
+.ganttcanvas .ticks .range-mark.end {
+  transform: translateX(-100%);
+  padding-right: 6px;
+  color: var(--text);
+}
+.ganttcanvas .range-mark.start::after {
+  left: 0;
+}
+.ganttcanvas .range-mark.end::after {
+  right: 0;
+}
+.gantt .time-scroll .range-picker {
+  justify-self: center;
+  max-width: calc(100% - 8px);
+  min-height: 26px;
+  padding: 3px 8px;
+  border-radius: 7px;
+  gap: 6px;
+  background: var(--soft);
+  color: var(--primary);
+  font-size: 0.75rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+.range-picker span {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.gantt .time-scroll .range-fitted {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: .75em;
+  flex-wrap: wrap;
+}
+.range-fitted button {
+  color: var(--primary);
+  font-weight: 600;
+  padding: 3px 5px;
+  border-radius: 6px;
+}
+.range-fitted button:hover { background: var(--wash); }
+.gantt-range-panel .range-help { color: var(--muted); line-height: 1.5; }
+.gantt .chartnav strong { font-variant-numeric: tabular-nums; }
+.gantt .range-picker.custom {
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--primary) 38%, transparent);
+}
+.gantt .time-scroll .range-picker:is(:hover, [aria-expanded="true"]),
+.gantt-range-panel .range-presets button:hover {
+  background: var(--wash);
+}
+.gantt-range-panel {
+  position: fixed;
+  z-index: 33;
+  display: grid;
+  gap: 13px;
+  padding: 14px 17px 16px;
+  width: min(23rem, 100vw - 16px);
+  max-height: calc(100vh - 16px);
+  overflow: auto;
+  border-radius: 15px;
+  background: var(--content);
+  border: 1px solid var(--line);
+  box-shadow:
+    var(--shadow),
+    0 10px 35px #14295116;
+  color: var(--text);
+}
+.gantt-range-panel :is(header, footer, .range-presets) {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 9px;
+}
+.gantt-range-panel .range-presets {
+  justify-content: flex-start;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.gantt-range-panel .range-presets button[aria-pressed="true"] {
+  background: var(--wash);
+  box-shadow: inset 0 0 0 1px var(--primary);
+}
+:lang(en) .gantt-range-panel .range-presets {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.gantt-range-panel .range-presets button,
+.gantt-range-panel .range-reset {
+  color: var(--primary);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  padding: 6px 11px;
+  border-radius: 8px;
+  background: var(--soft);
+}
+.gantt-range-panel .range-reset {
+  background: transparent;
+  padding-inline: 0;
+}
+.gantt-range-panel .range-reset:hover {
+  text-decoration: underline;
+}
+.range-fields {
+  display: grid;
+  gap: 12px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.range-fields label {
+  display: grid;
+  gap: 6px;
+  color: var(--muted);
+  font-size: 0.8125rem;
+}
+.range-fields input {
+  width: 100%;
+  padding: 8px;
+  border: 1px solid var(--stroke);
+  border-radius: 8px;
+  background: var(--light);
+  color: var(--text);
+  font-size: 0.875rem;
+}
+.range-fields input:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px var(--wash);
+}

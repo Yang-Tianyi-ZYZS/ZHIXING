@@ -1,0 +1,66 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "知行",
+  "mainBinaryName": "Zhixing",
+  "version": "1.0.0-rc.2",
+  "identifier": "app.zhixing.desktop",
+  "build": {
+    "beforeDevCommand": "npm run dev",
+    "devUrl": "http://localhost:1420",
+    "beforeBuildCommand": "npm run build",
+    "frontendDist": "../dist"
+  },
+  "app": {
+    "windows": [
+      {
+        "label": "main",
+        "title": "知行",
+        "width": 1280,
+        "height": 820,
+        "minWidth": 900,
+        "minHeight": 600,
+        "resizable": true,
+        "dragDropEnabled": false,
+        "fullscreen": false,
+        "center": true
+      }
+    ],
+    "security": {
+      "csp": "default-src 'self'; connect-src 'self' ipc: http://ipc.localhost; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'"
+    }
+  },
+  "bundle": {
+    "publisher": "杨天羿 (YANG TIANYI)",
+    "copyright": "Copyright © 2026 杨天羿 (YANG TIANYI)",
+    "license": "MIT",
+    "active": true,
+    "targets": ["nsis"],
+    "resources": {
+      "icons/icon.ico": "Zhixing-Blue-050.ico",
+      "../LICENSE": "LICENSE.txt",
+      "../PRIVACY.md": "PRIVACY.md",
+      "../public/lucide-LICENSE.txt": "lucide-LICENSE.txt",
+      "../THIRD_PARTY_NOTICES.txt": "THIRD_PARTY_NOTICES.txt"
+    },
+    "icon": [
+      "icons/32x32.png",
+      "icons/64x64.png",
+      "icons/128x128.png",
+      "icons/128x128@2x.png",
+      "icons/icon.ico"
+    ],
+    "windows": {
+      "webviewInstallMode": {
+        "type": "downloadBootstrapper"
+      },
+      "nsis": {
+        "installerHooks": "icons/brand-hook.nsh",
+        "installMode": "currentUser",
+        "languages": ["SimpChinese", "English", "Japanese"],
+        "displayLanguageSelector": true,
+        "installerIcon": "icons/icon.ico",
+        "uninstallerIcon": "icons/icon.ico"
+      }
+    }
+  }
+}

@@ -1,0 +1,181 @@
+name: Desktop CI
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  desktop:
+    name: Test and package ${{ matrix.target }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: ubuntu-24.04
+            target: x86_64-unknown-linux-gnu
+            bundle: deb
+            installer: "*_amd64.deb"
+          - os: windows-2025
+            target: x86_64-pc-windows-msvc
+            bundle: nsis
+            installer: "*_x64-setup.exe"
+    env:
+      RUSTUP_TOOLCHAIN: "1.100.1"
+      CARGO_PROFILE_TEST_DEBUG: "0"
+      CARGO_INCREMENTAL: "0"
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: "24.24.0"
+          package-manager-cache: false
+
+      - name: Install Linux build and runtime dependencies
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            build-essential pkg-config curl wget file libssl-dev libgtk-3-dev \
+            libwebkit2gtk-4.1-dev libayatana-appindicator3-dev librsvg2-dev \
+            libxdo-dev patchelf xdg-utils zenity fontconfig \
+            xvfb xauth xdotool dbus-daemon libgl1-mesa-dri fonts-noto-cjk sqlite3
+          command -v zenity
+          command -v fc-list
+          command -v dbus-run-session
+
+      - name: Install Rust toolchain
+        run: rustup toolchain install ${{ env.RUSTUP_TOOLCHAIN }} --profile minimal --target ${{ matrix.target }} --no-self-update
+
+      - name: Install locked frontend dependencies
+        run: npm ci --no-audit --no-fund
+
+      - name: Check privacy notice and application versions
+        shell: bash
+        run: |
+          test -s PRIVACY.md
+          node --input-type=module <<'CHECK'
+          import { readFileSync } from "node:fs"
+          import assert from "node:assert/strict"
+          const json = name => JSON.parse(readFileSync(name, "utf8"))
+          const version = json("package.json").version
+          assert.equal(json("package-lock.json").packages[""].version, version)
+          assert.equal(json("src-tauri/tauri.conf.json").version, version)
+          for (const file of ["tauri.conf.json", "tauri.linux.conf.json"]) {
+            assert.equal(json("src-tauri/" + file).bundle.resources["../PRIVACY.md"], "PRIVACY.md")
+          }
+          assert.ok(readFileSync("PRIVACY.md", "utf8").includes(version))
+          CHECK
+
+      - name: Run frontend tests
+        run: npm test
+
+      - name: Check TypeScript and build frontend
+        run: npm run build
+
+      - name: Run Rust tests with an isolated data directory
+        env:
+          ZHIXING_PROFILE: test
+          ZHIXING_DATA_DIR: ${{ runner.temp }}/zhixing-test
+        run: cargo test --locked --manifest-path src-tauri/Cargo.toml --target ${{ matrix.target }} --lib -- --test-threads=1
+
+      - name: Build native installer
+        env:
+          TAURI_LINUX_AYATANA_APPINDICATOR: "1"
+        run: npm run tauri -- build --ci --target ${{ matrix.target }} --bundles ${{ matrix.bundle }} -- --locked
+
+      - name: Verify lockfiles
+        run: git diff --exit-code -- package-lock.json src-tauri/Cargo.lock
+
+      - name: Verify Debian metadata, runtime dependencies and notices
+        if: runner.os == 'Linux'
+        shell: bash
+        run: |
+          debs=(src-tauri/target/${{ matrix.target }}/release/bundle/deb/*_amd64.deb)
+          test "${#debs[@]}" -eq 1
+          deb="${debs[0]}"
+          test "$(dpkg-deb -f "$deb" Package)" = zhixing
+          test "$(dpkg-deb -f "$deb" Architecture)" = amd64
+          # Tauri adds GTK, WebKitGTK and the tray library to our explicit dependencies.
+          dependencies=$(dpkg-deb -f "$deb" Depends)
+          for dep in libwebkit2gtk-4.1-0 libgtk-3-0 libayatana-appindicator3-1 libxdo3 zenity fontconfig; do
+            grep -Fqx "$dep" <<< "${dependencies//, /$'\n'}"
+          done
+          apt-get --simulate install "$PWD/$deb"
+          dpkg-deb -c "$deb" > "$RUNNER_TEMP/deb-files"
+          for file in usr/bin/zhixing LICENSE.txt PRIVACY.md lucide-LICENSE.txt THIRD_PARTY_NOTICES.txt THIRD_PARTY_LINUX.txt; do
+            grep -F "/$file" "$RUNNER_TEMP/deb-files"
+          done
+
+      - name: Smoke test the packaged Linux desktop and quick entry
+        if: runner.os == 'Linux'
+        timeout-minutes: 2
+        shell: bash
+        env:
+          LANG: C.UTF-8
+          GDK_BACKEND: x11
+          LIBGL_ALWAYS_SOFTWARE: "1"
+          WEBKIT_DISABLE_DMABUF_RENDERER: "1"
+          ZHIXING_PROFILE: test
+        run: |
+          # Run the actual packaged executable without installing PR code as root.
+          root=$(mktemp -d "$RUNNER_TEMP/zhixing-smoke.XXXXXXXX")
+          dpkg-deb -x src-tauri/target/${{ matrix.target }}/release/bundle/deb/*_amd64.deb "$root/package"
+          export HOME="$root/home" XDG_RUNTIME_DIR="$root/run" ZHIXING_DATA_DIR="$root/profile"
+          export XDG_CONFIG_HOME="$root/config" XDG_CACHE_HOME="$root/cache" XDG_DATA_HOME="$root/data"
+          mkdir -m 700 "$HOME" "$XDG_RUNTIME_DIR"
+          cd "$root/package"
+          timeout 90s xvfb-run -a -s "-screen 0 1440x1000x24 -nolisten tcp" dbus-run-session -- bash -euo pipefail <<'SMOKE'
+          ./usr/bin/zhixing &
+          app=$!
+          trap 'kill "$app" 2>/dev/null || true; wait "$app" || true' EXIT
+          shopt -s nullglob
+          window=""
+          for attempt in {1..30}; do
+            kill -0 "$app"
+            for id in $(xdotool search --onlyvisible --pid "$app" || true); do
+              if [[ $(xdotool getwindowname "$id") == 知行 ]]; then window=$id; break; fi
+            done
+            dbs=("$ZHIXING_DATA_DIR"/profiles/*/main.sqlite3)
+            if [[ -n "$window" && ${#dbs[@]} == 1 && -s "${dbs[0]}" ]]; then break; fi
+            sleep 1
+          done
+          test -n "$window"
+          test "${#dbs[@]}" -eq 1
+          test -s "$ZHIXING_DATA_DIR/current-workspace.json"
+          # The native window can appear before the WebView has mounted React.
+          for attempt in {1..8}; do
+            sleep 2
+            kill -0 "$app"
+            xdotool windowfocus --sync "$window"
+            xdotool key --clearmodifiers ctrl+n ctrl+a
+            xdotool type --delay 40 zhixingsmoke
+            xdotool key Return
+            sleep 1
+            if [[ $(sqlite3 -readonly "${dbs[0]}" "SELECT EXISTS(SELECT 1 FROM tasks WHERE title='zhixingsmoke')") == 1 ]]; then
+              sleep 2
+              kill -0 "$app"
+              test "$(xdotool getwindowname "$window")" = 知行
+              echo "The packaged desktop saved a task in the isolated workspace."
+              exit 0
+            fi
+          done
+          echo "::error::Quick entry did not reach the isolated SQLite database."
+          exit 1
+          SMOKE
+
+      - name: Upload test installer
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: zhixing-${{ matrix.target }}-${{ matrix.bundle }}
+          path: src-tauri/target/${{ matrix.target }}/release/bundle/${{ matrix.bundle }}/${{ matrix.installer }}
+          if-no-files-found: error
+          retention-days: 7

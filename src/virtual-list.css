@@ -1,0 +1,23 @@
+/* Include the original row margins in the measured height. The list corrects
+   its anchor itself when a previously unseen title wraps onto multiple lines. */
+.virtual-list {
+  overflow-anchor: none;
+}
+.virtual-list > [data-virtual-row] {
+  display: flow-root;
+}
+.taskpage .virtual-list > [data-virtual-row] > .taskline {
+  margin-block-end: 0;
+}
+.virtual-list > [data-virtual-row]:not(:has(> .picked)) + [data-virtual-row] > .taskline:not(.picked)::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 46px;
+  right: 13px;
+  height: 1px;
+  background: var(--line);
+}
+.virtual-list > [data-virtual-row] + [data-virtual-row] > .finished-row {
+  border-top: 1px solid var(--line);
+}

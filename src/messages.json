@@ -1,0 +1,3930 @@
+{
+ "隐私与本机数据": [
+  "Privacy and local data",
+  "プライバシーとローカルデータ"
+ ],
+ "知行在本机处理任务，不收集使用统计。资料库、备份和备注草稿未由知行加密，请保护好系统账户。": [
+  "Zhixing processes tasks on this device and collects no usage statistics. Protect your system account. Zhixing does not encrypt libraries, backups or note drafts.",
+  "知行はタスクを端末内で処理し、利用統計を収集しません。ライブラリ、バックアップ、メモの下書きは知行では暗号化されません。OS のアカウントを保護してください。"
+ ],
+ "只有启用文件夹同步后，知行才会向所选目录写入同步文件。云盘客户端可能将文件上传到云端。": [
+  "Zhixing writes sync files to the selected folder only when you enable folder sync. Your cloud storage app may upload those files.",
+  "フォルダー同期を有効にした場合のみ、知行は選択したフォルダーに同期ファイルを書き込みます。クラウドストレージのアプリがこれらのファイルをアップロードすることがあります。"
+ ],
+ "在系统通知中隐藏任务标题": [
+  "Hide task titles in system notifications",
+  "システム通知でタスク名を非表示にする"
+ ],
+ "默认隐藏，仅影响本机后续通知。关闭后，锁屏、通知中心或共享屏幕可能显示任务标题。": [
+  "On by default for future notifications on this device. If turned off, task titles may appear on the lock screen, in the notification center or during screen sharing.",
+  "初期設定は非表示です。この端末の今後の通知に適用されます。オフにすると、ロック画面、通知センター、画面共有中にタスク名が表示されることがあります。"
+ ],
+ "管理专注记录": [
+  "Manage focus history",
+  "集中履歴の管理"
+ ],
+ "清理本机遗留草稿": [
+  "Clear leftover drafts",
+  "端末に残った下書きを削除"
+ ],
+ "本机遗留草稿已清理。": [
+  "Leftover drafts cleared from this device.",
+  "この端末に残った下書きを削除しました。"
+ ],
+ "部分草稿未能清理，请检查本机存储权限。": [
+  "Some drafts could not be removed. Check local storage permissions.",
+  "一部の下書きを削除できませんでした。ローカルストレージの権限を確認してください。"
+ ],
+ "已清理遗留草稿，正在编辑或保存的草稿已保留。": [
+  "Leftover drafts cleared. Drafts being edited or saved were kept.",
+  "残った下書きを削除しました。編集中または保存中の下書きは残しています。"
+ ],
+ "将删除本机所有工作区未保存的备注草稿，正在编辑或保存的除外。已保存的备注不受影响。": [
+  "This deletes unsaved note drafts across all workspaces on this device, except drafts being edited or saved. Saved notes are unaffected.",
+  "この端末のすべてのワークスペースから未保存のメモの下書きを削除します。編集中または保存中の下書きと、保存済みのメモは残ります。"
+ ],
+ "草稿无法从备份恢复。请先保存需要的内容。": [
+  "Backups cannot restore drafts. Save anything you need first.",
+  "下書きはバックアップから復元できません。必要な内容は先に保存してください。"
+ ],
+ "专注记录已更新。": [
+  "Focus history updated.",
+  "集中履歴を更新しました。"
+ ],
+ "专注记录": [
+  "Focus history",
+  "集中履歴"
+ ],
+ "匿名专注": [
+  "Anonymous focus session",
+  "匿名の集中セッション"
+ ],
+ "正在处理，请稍候。": [
+  "Please wait for the current operation to finish.",
+  "処理が完了するまでお待ちください。"
+ ],
+ "未清空资料库，部分专注缓存未能恢复。请先不要退出知行。": [
+  "The library was not cleared. Some cached focus data could not be restored. Keep Zhixing open for now.",
+  "ライブラリは消去されませんでした。一部の集中キャッシュを復元できません。知行を終了しないでください。"
+ ],
+ "保留专注记录和标题": [
+  "Keep focus history and titles",
+  "集中履歴とタイトルを残す"
+ ],
+ "本机计时和待保存记录也会移除标题。": [
+  "Titles will also be removed from the local timer and pending entries.",
+  "この端末のタイマーと保存待ちの記録からもタイトルを削除します。"
+ ],
+ "本机计时会结束，未保存的专注记录也会丢弃。": [
+  "This stops the local timer and discards unsaved focus entries.",
+  "この端末のタイマーは終了し、未保存の集中記録も破棄されます。"
+ ],
+ "当前资料库的全部专注记录": [
+  "All focus entries in this library",
+  "このライブラリのすべての集中履歴"
+ ],
+ "回收站或专注记录已变化，请刷新后重新确认。": [
+  "The trash or focus history has changed. Refresh and confirm again.",
+  "ごみ箱または集中履歴が変更されました。更新して再度確認してください。"
+ ],
+ "回收站已清空。部分本机草稿仍保留，请稍后在设置中清理。": [
+  "Trash emptied. Some local drafts remain. Clear them later in Settings.",
+  "ごみ箱を空にしました。一部の下書きが端末に残っています。後で設定から削除してください。"
+ ],
+ "将清除整个回收站和这些任务在本机的未保存备注草稿。草稿不在备份中。": [
+  "This empties the entire trash and removes unsaved local drafts for those tasks. Backups do not include drafts.",
+  "ごみ箱の中身と、対象タスクの未保存のメモの下書きをこの端末から削除します。下書きはバックアップに含まれません。"
+ ],
+ "没有可处理的专注记录。": [
+  "No focus entries to process.",
+  "処理できる集中記録がありません。"
+ ],
+ "没有可移除的专注标题。": [
+  "No focus titles to remove.",
+  "削除できる集中タイトルがありません。"
+ ],
+ "清除全部专注记录": [
+  "Delete all focus history",
+  "集中履歴をすべて削除する"
+ ],
+ "请先将所有设备升级到 1.0.0-rc.2 或更高版本。未从其他设备接收的记录不在本次处理范围内。": [
+  "Update every device to 1.0.0-rc.2 or later first. This only affects entries already received from other devices and local entries.",
+  "すべての端末を先に 1.0.0-rc.2 以降に更新してください。他の端末からまだ受信していない記録は対象外です。"
+ ],
+ "确认清除": [
+  "Delete history",
+  "履歴を削除"
+ ],
+ "确认移除标题": [
+  "Remove titles",
+  "タイトルを削除"
+ ],
+ "修改资料库前会自动备份。操作会同步，已有备份和同步历史仍可能保留原文。": [
+  "A backup is made before the library changes. Changes sync across devices. Backups and old sync files may still contain the original text.",
+  "ライブラリの変更前に自動でバックアップします。変更は同期されます。バックアップと同期履歴には元の内容が残る場合があります。"
+ ],
+ "移除全部专注标题，保留时间和时长": [
+  "Remove all focus titles and keep dates, times and durations",
+  "集中タイトルをすべて削除し、日時と所要時間を残す"
+ ],
+ "正在核对资料库…": [
+  "Checking library…",
+  "ライブラリを確認中…"
+ ],
+ "专注记录单独保存任务标题，其他项目和已删除任务也可能在内。": [
+  "Focus history saves task titles separately. It can include titles from other projects and deleted tasks.",
+  "集中履歴にはタスク名が別に保存されます。他のプロジェクトや削除したタスクの名前も含まれることがあります。"
+ ],
+ "清空操作失败，请重试。": [
+  "Could not clear data. Try again.",
+  "データを削除できませんでした。再試行してください。"
+ ],
+ "将合并本机资料并自动接收后续变更。同名任务会分别保留。": [
+  "Local data will be merged and later changes received automatically. Tasks with matching names stay separate.",
+  "この端末のデータを統合し、今後の変更を自動で受信します。同名のタスクは別々に残ります。"
+ ],
+ "仅使用本机磁盘上未共享的私人文件夹。请勿粘贴他人提供的路径。": [
+  "Use only a private, unshared folder on a local disk. Do not paste a path supplied by someone else.",
+  "ローカルディスク上の非共有の個人用フォルダーだけを使用してください。他の人から渡されたパスを貼り付けないでください。"
+ ],
+ "目录初始数据": [
+  "Initial folder contents",
+  "フォルダーの初期データ"
+ ],
+ "能读取目录的人可以查看内容。知行不验证写入者身份，有写入权限的人可能更改或删除你的数据。": [
+  "Anyone with read access can view these files. Zhixing does not verify the writer’s identity. Anyone with write access could change or delete your data.",
+  "読み取り権限のある人は内容を閲覧できます。知行は書き込み元を認証しません。書き込み権限のある人はデータを変更、削除できる可能性があります。"
+ ],
+ "首次连接前自动备份。任务备注、回收站和专注记录将以明文同步。断开后，历史文件仍可能保留已删除内容。": [
+  "Zhixing makes a backup before the first connection. Task notes, trash and focus history sync in plain text. Old files may retain deleted content even after disconnecting.",
+  "初回接続前に自動バックアップします。タスクのメモ、ごみ箱、集中履歴は平文で同期されます。切断後も過去のファイルに削除済みの内容が残る場合があります。"
+ ],
+ "我确认此目录仅供本人使用，同意将本机数据写入该目录，并自动应用目录中的更改和删除。": [
+  "I confirm that only I use this folder. I agree to write local data to it and automatically apply changes and deletions from it.",
+  "このフォルダーは自分専用です。この端末のデータを書き込み、フォルダーからの変更と削除を自動で反映することに同意します。"
+ ],
+ "请选择本机磁盘上的私人文件夹，不支持网络共享或映射驱动器。": [
+  "Choose a private folder on a local disk. Network shares and mapped drives are not supported.",
+  "ローカルディスク上の個人用フォルダーを選択してください。ネットワーク共有とマップされたドライブは使用できません。"
+ ],
+ "同步预览已变化，请重新检查文件夹。": [
+  "The sync preview has changed. Check the folder again.",
+  "同期のプレビューが変更されました。フォルダーを再度確認してください。"
+ ],
+ "设置保存失败。": [
+  "Could not save settings.",
+  "設定を保存できませんでした。"
+ ],
+ "资料库路径无效，请检查本机文件权限。": [
+  "The library path is invalid. Check local file permissions.",
+  "ライブラリのパスが無効です。端末上のファイルの権限を確認してください。"
+ ],
+ "无法读取工作区，请重试。": [
+  "Could not load the workspace. Try again.",
+  "ワークスペースを読み込めません。再試行してください。"
+ ],
+ "资料库路径指向链接，请检查本机资料库目录。": [
+  "The library path points to a link. Check the local library folder.",
+  "ライブラリのパスがリンクを指しています。ローカルライブラリのフォルダーを確認してください。"
+ ],
+ "当前资料库标识无效。": [
+  "The current library ID is invalid.",
+  "現在のライブラリIDが無効です。"
+ ],
+ "找不到当前资料库的指向文件，已有资料仍保留在本机。": [
+  "The file identifying the current library is missing. Your data remains on this device.",
+  "現在のライブラリを指定するファイルが見つかりません。データはこの端末に残っています。"
+ ],
+ "当前资料库的指向文件损坏。": [
+  "The file identifying the current library is damaged.",
+  "現在のライブラリを指定するファイルが破損しています。"
+ ],
+ "找不到当前资料库文件。": [
+  "The current library file is missing.",
+  "現在のライブラリファイルが見つかりません。"
+ ],
+ "当前资料库文件为空。": [
+  "The current library file is empty.",
+  "現在のライブラリファイルが空です。"
+ ],
+ "资料库标识与所在目录不一致。": [
+  "The library ID does not match its folder.",
+  "ライブラリIDとフォルダー名が一致しません。"
+ ],
+ "资料库结构或内容损坏。": [
+  "The library structure or data is damaged.",
+  "ライブラリの構造またはデータが破損しています。"
+ ],
+ "资料库只读或没有读写权限，请检查文件和目录权限。": [
+  "The library is read-only or inaccessible. Check file and folder permissions.",
+  "ライブラリが読み取り専用か、アクセス権がありません。ファイルとフォルダーの権限を確認してください。"
+ ],
+ "资料库正在使用中，请稍后重试。": [
+  "The library is in use. Try again shortly.",
+  "ライブラリは使用中です。しばらくしてから再試行してください。"
+ ],
+ "资料库所在磁盘空间不足。": [
+  "The drive containing the library is full.",
+  "ライブラリを保存しているドライブの空き容量が不足しています。"
+ ],
+ "无法读写资料库，请检查磁盘和目录权限。": [
+  "Cannot read or write the library. Check the drive and folder permissions.",
+  "ライブラリを読み書きできません。ディスクとフォルダーの権限を確認してください。"
+ ],
+ "找不到所选资料库或备份，请刷新列表。": [
+  "The selected library or backup is missing. Refresh the list.",
+  "選択したライブラリまたはバックアップが見つかりません。一覧を更新してください。"
+ ],
+ "资料库或备份已变化，请重新预览。": [
+  "The library or backup changed. Preview it again.",
+  "ライブラリまたはバックアップが変更されました。再度プレビューしてください。"
+ ],
+ "资料库或同步正在忙，未切换资料库，请稍后重试。": [
+  "The library or sync service is busy. Your current library is still active. Try again shortly.",
+  "ライブラリまたは同期処理が使用中のため、ライブラリを切り替えませんでした。しばらくしてから再試行してください。"
+ ],
+ "资料库持续被占用，复制已停止，请关闭其他写入程序后重试。": [
+  "The library stayed busy, so copying stopped. Close other apps writing to it and try again.",
+  "ライブラリが使用中のためコピーを中止しました。書き込み中の他のアプリを閉じて再試行してください。"
+ ],
+ "资料库已打开，请返回主界面。": [
+  "The library is open. Return to the main window.",
+  "ライブラリは開いています。メイン画面に戻ってください。"
+ ],
+ "正在处理其他恢复操作，请稍后重试。": [
+  "Another recovery operation is in progress. Try again shortly.",
+  "別の復旧処理が進行中です。しばらくしてから再試行してください。"
+ ],
+ "无法打开资料库文件夹。": [
+  "Could not open the library folder.",
+  "ライブラリフォルダーを開けません。"
+ ],
+ "正在切换资料库，请稍候。": [
+  "Switching libraries. Please wait.",
+  "ライブラリを切り替えています。しばらくお待ちください。"
+ ],
+ "已打开资料库": [
+  "Library opened",
+  "ライブラリを開きました"
+ ],
+ "全部备份": [
+  "All backups",
+  "すべてのバックアップ"
+ ],
+ "暂无手动备份。": [
+  "No manual backups yet.",
+  "手動バックアップはまだありません。"
+ ],
+ "预览资料库": [
+  "Preview library",
+  "ライブラリをプレビュー"
+ ],
+ "此项暂不可用": [
+  "Currently unavailable",
+  "現在利用できません"
+ ],
+ "操作仍在进行，请保持窗口打开。": [
+  "Still working. Keep this window open.",
+  "処理中です。このウィンドウを開いたままお待ちください。"
+ ],
+ "创建空白资料库？": [
+  "Create a blank library?",
+  "空のライブラリを作成しますか？"
+ ],
+ "资料库预览": [
+  "Library preview",
+  "ライブラリのプレビュー"
+ ],
+ "回收站中的任务恢复后仍在回收站内。": [
+  "Tasks in the trash will stay there after recovery.",
+  "ごみ箱内のタスクは復元後もごみ箱に残ります。"
+ ],
+ "任务预览": [
+  "Task preview",
+  "タスクのプレビュー"
+ ],
+ "将从所选内容创建独立的本机资料库，保留原文件。新资料库不会自动同步。": [
+  "This creates a separate local library and keeps the original files. The new library will not sync automatically.",
+  "選択した内容から独立したローカルライブラリを作成します。元のファイルは残ります。新しいライブラリは自動同期されません。"
+ ],
+ "知行将切换到新的空白资料库。原资料库和备份仍会保留在本机。": [
+  "Zhixing will switch to a new, empty library. The original library and backups will stay on this device.",
+  "空の新しいライブラリに切り替えます。元のライブラリとバックアップはこの端末に残ります。"
+ ],
+ "我确认要从空白资料库开始": [
+  "I want to start with a blank library",
+  "空のライブラリから始めます"
+ ],
+ "已核对资料库，使用独立副本": [
+  "I’ve checked this library and want to use a separate copy",
+  "内容を確認しました。独立したコピーを使用します"
+ ],
+ "确认创建": [
+  "Create library",
+  "作成する"
+ ],
+ "已切换资料库，但读取失败": [
+  "Library switched, but loading failed",
+  "ライブラリを切り替えましたが、読み込みに失敗しました"
+ ],
+ "重新读取不会再次执行恢复。": [
+  "Reloading will not repeat the restore.",
+  "再読み込みしても、復元処理が再度実行されることはありません。"
+ ],
+ "重新读取": [
+  "Reload library",
+  "再読み込み"
+ ],
+ "切换浅色或深色外观": [
+  "Switch between light and dark mode",
+  "ライトモードとダークモードを切り替え"
+ ],
+ "资料库恢复中心": [
+  "Library recovery",
+  "ライブラリの復旧"
+ ],
+ "知行暂时无法打开当前资料库。可以重试，或预览本机文件后再决定如何恢复。": [
+  "Zhixing couldn’t open the current library. Try again or preview local files before choosing what to restore.",
+  "現在のライブラリを開けませんでした。再試行するか、この端末のファイルをプレビューして復元する内容を選んでください。"
+ ],
+ "打开资料库目录": [
+  "Open library folder",
+  "保存先を開く"
+ ],
+ "重新打开": [
+  "Try again",
+  "再試行"
+ ],
+ "最近的可用备份": [
+  "Latest usable backup",
+  "復元可能な最新のバックアップ"
+ ],
+ "本机资料库": [
+  "Local libraries",
+  "端末のライブラリ"
+ ],
+ "刷新列表": [
+  "Refresh list",
+  "一覧を更新"
+ ],
+ "正在检查本机资料库和备份…": [
+  "Checking local libraries and backups…",
+  "端末のライブラリとバックアップを確認中…"
+ ],
+ "没有找到本机备份。": [
+  "No local backups found.",
+  "この端末にバックアップが見つかりません。"
+ ],
+ "没有找到其他资料库。": [
+  "No other libraries found.",
+  "他のライブラリが見つかりません。"
+ ],
+ "预览不会改动原文件。恢复或新建时，原资料库和备份会保留在本机。": [
+  "Preview leaves files unchanged. Restoring or creating a library keeps the original library and backups on this device.",
+  "プレビューで元のファイルが変更されることはありません。復元や新規作成をしても、元のライブラリとバックアップはこの端末に残ります。"
+ ],
+ "创建空白资料库": [
+  "Create blank library",
+  "空のライブラリを作成"
+ ],
+ "正在等待本机操作完成…": [
+  "Waiting for local operations to finish…",
+  "端末で実行中の処理を待っています…"
+ ],
+ "正在核对资料库和备份…": [
+  "Checking library and backup…",
+  "ライブラリとバックアップを確認中…"
+ ],
+ "正在准备独立副本…": [
+  "Preparing a separate copy…",
+  "独立したコピーを準備中…"
+ ],
+ "正在备份当前资料库…": [
+  "Backing up the current library…",
+  "現在のライブラリをバックアップ中…"
+ ],
+ "正在切换资料库…": [
+  "Switching libraries…",
+  "ライブラリを切り替え中…"
+ ],
+ "正在读取新资料库…": [
+  "Loading the new library…",
+  "新しいライブラリを読み込み中…"
+ ],
+ "当前资料库与恢复结果不一致，请重新读取。": [
+  "The active library does not match the restored one. Reload the library.",
+  "現在のライブラリが復元結果と一致しません。再読み込みしてください。"
+ ],
+ "页面显示出错": [
+  "This page could not be displayed",
+  "ページを表示できません"
+ ],
+ "请重试以重新打开工作区。重试不会清除笔记草稿。": [
+  "Retry to reopen the workspace. Your note drafts will be kept.",
+  "再試行するとワークスペースを開き直します。メモの下書きは残ります。"
+ ],
+ "请输入 1–12 的整数": [
+  "Enter a whole number from 1 to 12.",
+  "1～12の整数を入力してください。"
+ ],
+ "请输入 1–60 的整数": [
+  "Enter a whole number from 1 to 60.",
+  "1～60の整数を入力してください。"
+ ],
+ "番茄钟无法访问本地存储，重启后可能丢失本次更改。": [
+  "The Pomodoro timer cannot access local storage. Changes may be lost after restart.",
+  "ポモドーロタイマーが端末の保存領域にアクセスできません。再起動時に今回の変更が失われる可能性があります。"
+ ],
+ "部分番茄钟数据无效，已忽略。": [
+  "Some invalid Pomodoro timer data was skipped.",
+  "一部のポモドーロタイマーのデータが無効なため、読み飛ばしました。"
+ ],
+ "图片不透明度最高为 60%，并随主题叠加遮罩，方便阅读。": [
+  "Image opacity is limited to 60%. A theme-based overlay keeps text readable.",
+  "画像の不透明度は最大60%です。テーマに合わせて色を重ね、文字を読みやすくします。"
+ ],
+ "中国工作日": [
+  "Workdays in China",
+  "中国の営業日"
+ ],
+ "未勾选或超出 2025–2027 年时按周一至周五重复。": [
+  "When disabled or outside 2025–2027, repeats Monday to Friday.",
+  "選択を外した場合や2025～2027年以外は、月曜から金曜まで繰り返します。"
+ ],
+ "按中国大陆放假调休安排": [
+  "Follow the mainland China holiday and workday schedule",
+  "中国本土の祝休日・振替出勤日に合わせる"
+ ],
+ "中国节日和节气仅收录 2025–2035 年。": [
+  "Chinese festivals and solar terms are available for 2025–2035 only.",
+  "中国の節日と二十四節気は2025～2035年のみ収録しています。"
+ ],
+ "本机备份包括任务、日历和专注记录。未保存的草稿、背景图片及设备偏好不包含在内。": [
+  "Local backups include tasks, calendars and focus history. They exclude unsaved drafts, background images and device preferences.",
+  "ローカルバックアップにはタスク、カレンダー、集中記録が含まれます。未保存の下書き、背景画像、端末の設定は含まれません。"
+ ],
+ "清理旧工作区缓存": [
+  "Clear old workspace caches",
+  "以前のワークスペースのキャッシュを削除"
+ ],
+ "将清理其他工作区的计时器和时间轴偏好，保留专注记录和备注草稿。": [
+  "This clears timers and timeline preferences from other workspaces. Focus records and note drafts are kept.",
+  "他のワークスペースのタイマーとタイムライン設定を削除します。集中記録とメモの下書きは残ります。"
+ ],
+ "本机缓存已清理": [
+  "Local cache cleared",
+  "端末のキャッシュを削除しました"
+ ],
+ "无法访问本机缓存": [
+  "Could not access local cache",
+  "端末のキャッシュにアクセスできません"
+ ],
+ "确认清理": [
+  "Clear cache",
+  "削除する"
+ ],
+ "清理前请先退出其他工作区。": [
+  "Close other workspaces before clearing the cache.",
+  "削除する前に、他のワークスペースを閉じてください。"
+ ],
+ "调整占比": [
+  "Edit weights",
+  "配分を調整"
+ ],
+ "手动合计": [
+  "Manual total",
+  "手動設定の合計"
+ ],
+ "留空的步骤平分剩余占比，修改后请点击保存。": [
+  "Steps left blank share the remaining weight equally. Click Save to apply changes.",
+  "空欄のステップには残りを均等に割り振ります。変更後は「保存」を押してください。"
+ ],
+ "步骤或占比已变化，请重新调整。": [
+  "The steps or weights changed. Adjust them again.",
+  "ステップまたは配分が変更されました。再度調整してください。"
+ ],
+ "最小化到托盘": [
+  "Minimize to tray",
+  "トレイに最小化"
+ ],
+ "重试保存": [
+  "Retry save",
+  "保存を再試行"
+ ],
+ "重试刷新": [
+  "Retry refresh",
+  "更新を再試行"
+ ],
+ "重试完成": [
+  "Retry completion",
+  "完了処理を再試行"
+ ],
+ "重试安排提醒": [
+  "Retry scheduling",
+  "リマインダーの設定を再試行"
+ ],
+ "重试发送通知": [
+  "Retry notification",
+  "通知の送信を再試行"
+ ],
+ "请先说明计划开始或截止的日期和时间": [
+  "First specify the planned start or due date and time.",
+  "先に開始予定または期限の日時を指定してください。"
+ ],
+ "请输入任务名称。": [
+  "Enter a task name.",
+  "タスク名を入力してください。"
+ ],
+ "任务名称不能超过 300 个字符。": [
+  "Task names can have up to 300 characters.",
+  "タスク名は300文字以内で入力してください。"
+ ],
+ "任务名称需为 1–300 个字符。": [
+  "Enter a task name of 1–300 characters.",
+  "タスク名は1～300文字で入力してください。"
+ ],
+ "测试提醒间隔需在 5 秒到 60 分钟之间。": [
+  "Set the test reminder for 5 seconds to 60 minutes from now.",
+  "テスト通知は5秒後～60分後に設定してください。"
+ ],
+ "1 分钟测试提醒": [
+  "One-minute test reminder",
+  "1分後のテスト通知"
+ ],
+ "数据库错误：{0}": [
+  "Database error. {0}",
+  "データベースエラー。{0}"
+ ],
+ "文件系统错误：{0}": [
+  "File system error. {0}",
+  "ファイルシステムエラー。{0}"
+ ],
+ "数据格式错误：{0}": [
+  "Data format error. {0}",
+  "データ形式エラー。{0}"
+ ],
+ "自动备份失败：{e}": [
+  "Automatic backup failed. {e}",
+  "自動バックアップに失敗しました。{e}"
+ ],
+ "资料库锁定失败": [
+  "Could not lock the library.",
+  "ライブラリをロックできませんでした。"
+ ],
+ "不支持的语言": [
+  "Unsupported language",
+  "未対応の言語です。"
+ ],
+ "无法打开知行资料库：{err}": [
+  "Could not open the Zhixing library. {err}",
+  "知行のライブラリを開けません。{err}"
+ ],
+ "无法打开文件选择器，请安装 Zenity。": [
+  "Install Zenity to open the file picker.",
+  "ファイル選択画面を開くには Zenity をインストールしてください。"
+ ],
+ "请输入清单名称。": [
+  "Enter a project name.",
+  "プロジェクト名を入力してください。"
+ ],
+ "颜色无效": [
+  "Invalid color",
+  "色が無効です。"
+ ],
+ "清单创建后未能读取。": [
+  "The project was created but could not be loaded.",
+  "プロジェクトを作成しましたが、読み込めませんでした。"
+ ],
+ "进度必须是 0 到 100 的整数。": [
+  "Progress must be a whole number from 0 to 100.",
+  "進捗は0～100の整数で入力してください。"
+ ],
+ "收集箱不能改名、归档或删除。": [
+  "The inbox cannot be renamed, archived or deleted.",
+  "受信トレイの名前の変更、アーカイブ、削除はできません。"
+ ],
+ "找不到 LOCALAPPDATA，无法确定本机资料库位置。": [
+  "LOCALAPPDATA is missing. Could not locate the local library.",
+  "LOCALAPPDATA が見つからないため、ローカルライブラリの場所を特定できません。"
+ ],
+ "无法确定本机资料库位置。": [
+  "Could not locate the local library.",
+  "ローカルライブラリの場所を特定できません。"
+ ],
+ "测试资料库路径不能为空。": [
+  "Enter a path for the test library.",
+  "テスト用ライブラリのパスを入力してください。"
+ ],
+ "测试资料库不能指向正式资料库目录。": [
+  "The test library must use a separate folder from the main library.",
+  "テスト用のライブラリには本番用と別のフォルダーを指定してください。"
+ ],
+ "测试模式必须设置 ZHIXING_DATA_DIR，避免写入正式资料库。": [
+  "Set ZHIXING_DATA_DIR in test mode to protect the main library.",
+  "本番用ライブラリへの書き込みを防ぐため、テストモードでは ZHIXING_DATA_DIR を設定してください。"
+ ],
+ "任务数有变动，请刷新后重新确认。": [
+  "The task count changed. Refresh and confirm again.",
+  "タスク数が変わりました。更新してから再度確認してください。"
+ ],
+ "找不到已删除的清单。": [
+  "Could not find the deleted project.",
+  "削除済みのプロジェクトが見つかりません。"
+ ],
+ "仅限单行，长度为 1–80 个字符。": [
+  "Use one line, 1–80 characters.",
+  "1行で1～80文字を入力してください。"
+ ],
+ "仅限单行，长度为 1–300 个字符。": [
+  "Use one line, 1–300 characters.",
+  "1行で1～300文字を入力してください。"
+ ],
+ "同步状态读取失败，将自动重试。": [
+  "Could not check sync status. Retrying automatically.",
+  "同期状態を取得できません。自動で再試行します。"
+ ],
+ "同步异常，请在设置中检查。": [
+  "Sync error. Check Settings.",
+  "同期エラーが発生しました。設定をご確認ください。"
+ ],
+ "同步有冲突，请在设置中处理。": [
+  "Resolve sync conflicts in Settings.",
+  "設定で同期の競合を解決してください。"
+ ],
+ "正在检查同步状态": [
+  "Checking sync…",
+  "同期状態を確認中"
+ ],
+ "同步文件以明文保存。旧批次可能保留已删除内容，断开同步不会清除这些文件。": [
+  "Sync files are stored in plain text. Older batches may contain deleted items. Disconnecting leaves these files in place.",
+  "同期ファイルは平文で保存されます。過去の同期データには削除した内容が残る場合があります。同期を解除しても、これらのファイルは残ります。"
+ ],
+ "断开同步": [
+  "Disconnect",
+  "同期を解除"
+ ],
+ "断开本机同步？": [
+  "Disconnect this device?",
+  "この端末の同期を解除しますか？"
+ ],
+ "本机会先备份，再停止收发并移除同步身份。不会删除本机资料、同步文件夹或其他设备上的数据。": [
+  "This device will make a backup, stop syncing and remove its sync identity. Local data, the sync folder and data on other devices will be kept.",
+  "バックアップを作成してから同期を停止し、この端末の同期用IDを削除します。この端末のデータ、同期フォルダー、他の端末のデータは残ります。"
+ ],
+ "未发送的修改只会留在本机。若要保留各版本，请先处理冲突。": [
+  "Unsent changes will stay on this device. Resolve any conflicts first to keep all versions.",
+  "未送信の変更はこの端末にのみ残ります。各バージョンを残すには、先に競合を解決してください。"
+ ],
+ "仅想暂时停用时，请选择暂停同步。": [
+  "To stop temporarily, choose Pause.",
+  "一時的に止める場合は「一時停止」を選択してください。"
+ ],
+ "确认断开": [
+  "Disconnect",
+  "解除する"
+ ],
+ "同步连接已变化，请重新检查。": [
+  "The sync connection changed. Check it again.",
+  "同期の接続先が変更されました。再度確認してください。"
+ ],
+ "断开前备份失败，仍保留同步连接。": [
+  "Backup failed. This device is still connected.",
+  "バックアップに失敗したため、同期を解除しませんでした。"
+ ],
+ "无法读取本机资料库。": [
+  "Could not read the local library.",
+  "ローカルライブラリを読み込めません。"
+ ],
+ "此冲突已更新，请重新选择。": [
+  "This conflict changed. Choose a version again.",
+  "競合の内容が変わりました。もう一度選択してください。"
+ ],
+ "请选择一个版本。": [
+  "Choose a version.",
+  "バージョンを選択してください。"
+ ],
+ "无法识别同步记录。": [
+  "Unrecognized sync record.",
+  "同期レコードを認識できません。"
+ ],
+ "请选择本机资料库以外的专用目录。": [
+  "Choose a dedicated folder outside the local library.",
+  "ローカルライブラリの外にある専用フォルダーを選択してください。"
+ ],
+ "同名批次的内容不一致，已保留原文件。": [
+  "A batch with the same name has different contents. The original file was kept.",
+  "同名の同期ファイルの内容が異なるため、元のファイルを残しました。"
+ ],
+ "找不到资料库标识，请确认 OneDrive 已下载同步文件夹。": [
+  "Library ID missing. Check that OneDrive has downloaded the sync folder.",
+  "ライブラリIDが見つかりません。OneDrive の同期フォルダーがダウンロード済みか確認してください。"
+ ],
+ "文件夹内容已更改，请重新检查。": [
+  "The folder contents changed. Check again.",
+  "フォルダーの内容が変わりました。再度確認してください。"
+ ],
+ "此电脑已有同步资料库。更换路径时请选择同一个资料库。": [
+  "This computer is already linked. Choose the new location of the same library.",
+  "この端末には同期先が設定されています。同じライブラリの新しい場所を指定してください。"
+ ],
+ "本机含有与初始化文件相同的记录标识，已取消合并并保留两份资料。": [
+  "Record IDs overlap with the initial sync file. The merge was canceled and both copies were kept.",
+  "初期ファイルと同じレコードIDがこの端末にあります。統合を中止し、両方のデータを残しました。"
+ ],
+ "同步服务不可用。": [
+  "Sync service unavailable.",
+  "同期サービスを利用できません。"
+ ],
+ "文件夹对应另一资料库，已停止收发。": [
+  "This folder belongs to another library. Sync has stopped.",
+  "別のライブラリのフォルダーのため、同期を停止しました。"
+ ],
+ "缺少初始化文件，请等待 OneDrive 下载后重试。": [
+  "Initial file missing. Wait for OneDrive to download it and try again.",
+  "初期ファイルが見つかりません。OneDrive のダウンロード後に再試行してください。"
+ ],
+ "发现被改名或重复的批次，已保留原文件。": [
+  "A renamed or duplicate batch was found. The original file was kept.",
+  "名前が変更されたか重複した同期データがあるため、元のファイルを残しました。"
+ ],
+ "历史批次校验不一致，已保留本机数据。": [
+  "An older batch failed verification. Local data was kept.",
+  "過去の同期データを検証できなかったため、この端末のデータを残しました。"
+ ],
+ "初始化或历史文件校验失败，暂停收发。请检查 OneDrive 文件。": [
+  "An initial or older sync file failed verification. Sync paused. Check the files in OneDrive.",
+  "初期ファイルまたは履歴の検証に失敗し、同期を一時停止しました。OneDrive のファイルを確認してください。"
+ ],
+ "已跳过异常文件 {}。{}": [
+  "Skipped invalid file “{}”. {}",
+  "異常なファイル「{}」をスキップしました。{}"
+ ],
+ "部分历史文件缺失。请等待下载或恢复原文件，任务不会因此被删除。": [
+  "Some sync history is missing. Wait for the download or restore the original files. Your tasks are safe.",
+  "一部の履歴ファイルが見つかりません。ダウンロードを待つか、元のファイルを復元してください。タスクは削除されません。"
+ ],
+ "本机修改尚未入队，将自动重试。{e}": [
+  "Local changes could not be queued. Retrying automatically. {e}",
+  "この端末での変更を送信待ちにできませんでした。自動で再試行します。{e}"
+ ],
+ "已保存在本机。{}": [
+  "Saved on this device. {}",
+  "この端末に保存しました。{}"
+ ],
+ "有批次未应用，已保留原数据。{e}": [
+  "A batch could not be applied. The original data was kept. {e}",
+  "一部の同期データを反映できなかったため、元のデータを残しました。{e}"
+ ],
+ "正在等待缺失的前序批次，下载完成后会自动继续。": [
+  "Waiting for an earlier batch. Sync will resume when the download finishes.",
+  "前の同期データを待っています。ダウンロードが完了すると自動的に再開します。"
+ ],
+ "文件夹检查失败。": [
+  "Could not check the folder.",
+  "フォルダーを確認できませんでした。"
+ ],
+ "未知操作": [
+  "Unknown action",
+  "不明な操作です。"
+ ],
+ "同步操作未完成。": [
+  "Sync did not finish.",
+  "同期処理が完了しませんでした。"
+ ],
+ "选择知行同步文件夹": [
+  "Choose the Zhixing sync folder",
+  "知行の同期フォルダーを選択"
+ ],
+ "窗口不可用": [
+  "Window unavailable",
+  "ウィンドウを利用できません。"
+ ],
+ "无法打开选择器": [
+  "Could not open the picker",
+  "選択画面を開けません。"
+ ],
+ "选择器已关闭": [
+  "Picker closed",
+  "選択画面が閉じられました。"
+ ],
+ "请粘贴路径。": [
+  "Paste the path.",
+  "パスを貼り付けてください。"
+ ],
+ "同步数据格式或版本不兼容，已停止应用该批次。": [
+  "Incompatible sync format or version. This batch was not applied.",
+  "同期データの形式またはバージョンに互換性がないため、このデータを適用しませんでした。"
+ ],
+ "我的日历": [
+  "My calendars",
+  "マイカレンダー"
+ ],
+ "日历管理": [
+  "Manage calendars",
+  "カレンダー管理"
+ ],
+ "新建日历": [
+  "New calendar",
+  "新規カレンダー"
+ ],
+ "编辑日历": [
+  "Edit calendar",
+  "カレンダーを編集"
+ ],
+ "导入日历": [
+  "Import calendar",
+  "インポート"
+ ],
+ "导出日历": [
+  "Export calendar",
+  "エクスポート"
+ ],
+ "编辑日程": [
+  "Edit event",
+  "予定を編集"
+ ],
+ "添加日程": [
+  "Add event",
+  "予定を追加"
+ ],
+ "删除日历": [
+  "Delete calendar",
+  "カレンダーを削除"
+ ],
+ "删除日程": [
+  "Delete event",
+  "予定を削除"
+ ],
+ "日历名称": [
+  "Calendar name",
+  "カレンダー名"
+ ],
+ "例如，公司假期": [
+  "e.g. Company holidays",
+  "例　会社の休日"
+ ],
+ "日历颜色": [
+  "Calendar color",
+  "カレンダーの色"
+ ],
+ "导入此日历": [
+  "Import into this calendar",
+  "このカレンダーに取り込む"
+ ],
+ "日历已隐藏，可在「显示日历」中勾选。": [
+  "This calendar is hidden. Select it under “Show calendars”.",
+  "非表示のカレンダーです。「表示するカレンダー」で選択できます。"
+ ],
+ "搜索日程或日期": [
+  "Search events or dates",
+  "予定名や日付で検索"
+ ],
+ "没有匹配的日程": [
+  "No matching events",
+  "該当する予定はありません"
+ ],
+ "还没有日程": [
+  "No events yet",
+  "予定はまだありません"
+ ],
+ "创建第一本日历": [
+  "Create your first calendar",
+  "最初のカレンダーを作成"
+ ],
+ "单独记录假期、生日和纪念日，不计入任务进度。": [
+  "Track holidays, birthdays and anniversaries separately from task progress.",
+  "休日や誕生日、記念日を記録できます。タスクの進捗には影響しません。"
+ ],
+ "所属日历": [
+  "Calendar",
+  "カレンダー"
+ ],
+ "日程名称": [
+  "Event name",
+  "予定名"
+ ],
+ "例如，夏季休假": [
+  "e.g. Summer vacation",
+  "例　夏季休暇"
+ ],
+ "公历日期": [
+  "Gregorian date",
+  "日付（西暦）"
+ ],
+ "类型": [
+  "Type",
+  "種類"
+ ],
+ "重复方式": [
+  "Repeat",
+  "繰り返し"
+ ],
+ "普通事件": [
+  "Event",
+  "予定"
+ ],
+ "上班": [
+  "Workday",
+  "出勤日"
+ ],
+ "纪念日": [
+  "Anniversary",
+  "記念日"
+ ],
+ "每年": [
+  "Yearly",
+  "毎年"
+ ],
+ "每年农历": [
+  "Yearly (lunar)",
+  "毎年（旧暦）"
+ ],
+ "农历": [
+  "Lunar date",
+  "旧暦"
+ ],
+ "闰": [
+  "Leap ",
+  "閏"
+ ],
+ "只在有相同农历月日的年份显示，闰月单独匹配。": [
+  "Appears only when the lunar month and day match. Leap months match separately.",
+  "旧暦の同じ月日がある年だけ表示します。閏月は通常の月と区別します。"
+ ],
+ "农历日期范围为 1901-02-19 至 2101-01-28。": [
+  "Lunar dates are available from 1901-02-19 to 2101-01-28.",
+  "旧暦の対応範囲は1901年2月19日から2101年1月28日までです。"
+ ],
+ "仅在闰年显示。": [
+  "Appears only in leap years.",
+  "うるう年のみ表示します。"
+ ],
+ "将删除该日历及其中的全部日程。此操作无法撤销。": [
+  "This will delete the calendar and all its events. This can’t be undone.",
+  "このカレンダーとすべての予定を削除します。元に戻せません。"
+ ],
+ "将删除该日程及其所有重复日期。此操作无法撤销。": [
+  "This will delete the event and all its occurrences. This can’t be undone.",
+  "この予定を繰り返し分も含めて削除します。元に戻せません。"
+ ],
+ "确认删除": [
+  "Delete",
+  "削除する"
+ ],
+ "文件格式": [
+  "File format",
+  "ファイル形式"
+ ],
+ "其他日历软件可能只显示农历重复日程的首次日期。": [
+  "Other calendar apps may show only the first occurrence of a lunar event.",
+  "他のカレンダーアプリでは、旧暦で繰り返す予定は初回のみ表示される場合があります。"
+ ],
+ "另存为": [
+  "Save as",
+  "名前を付けて保存"
+ ],
+ "选择文件": [
+  "Choose file",
+  "ファイルを選択"
+ ],
+ "日历导入模板": [
+  "Calendar import template",
+  "カレンダー取込テンプレート"
+ ],
+ "Excel 模板": [
+  "Excel template",
+  "Excel テンプレート"
+ ],
+ "CSV 模板": [
+  "CSV template",
+  "CSV テンプレート"
+ ],
+ "表格示例": [
+  "Sample table",
+  "記入例"
+ ],
+ "读取首张工作表，日期填写公历。模板含示例行，请先替换。": [
+  "Use Gregorian dates on the first sheet. Replace the sample rows before importing.",
+  "最初のシートを読み込みます。日付は西暦で入力し、見本の行は置き換えてください。"
+ ],
+ "ICS 只取原文件日期，忽略具体时间、链接和附件。复杂重复规则会跳过。": [
+  "ICS imports use the dates in the file. Times, links, attachments and complex repeat rules are skipped.",
+  "ICS は元の日付のみを使います。時刻、リンク、添付ファイル、複雑な繰り返し設定は読み飛ばします。"
+ ],
+ "导入到": [
+  "Import into",
+  "取込先"
+ ],
+ "待导入": [
+  "New",
+  "新規"
+ ],
+ "重复项": [
+  "Duplicates",
+  "重複"
+ ],
+ "无效或不支持": [
+  "Invalid or unsupported",
+  "無効・非対応"
+ ],
+ "仅添加新日程。重复项和无效项将跳过，已有日程保持不变。": [
+  "Only new events are added. Duplicates and invalid entries are skipped. Existing events stay unchanged.",
+  "新しい予定のみ追加します。重複や無効な項目は除外し、既存の予定は変更しません。"
+ ],
+ "确认导入": [
+  "Import",
+  "取り込む"
+ ],
+ "日历数据仅在本机处理，随本机备份保存，不参与任务同步。": [
+  "Calendars are processed on this device and included in local backups. Task sync excludes them.",
+  "カレンダーはこの端末で処理し、ローカルバックアップに含めます。タスクの同期対象外です。"
+ ],
+ "文件已保存": [
+  "File saved",
+  "ファイルを保存しました"
+ ],
+ "日历已保存": [
+  "Calendar saved",
+  "カレンダーを保存しました"
+ ],
+ "日程已保存": [
+  "Event saved",
+  "予定を保存しました"
+ ],
+ "已导入": [
+  "Imported",
+  "取込済み"
+ ],
+ "日程已删除": [
+  "Event deleted",
+  "予定を削除しました"
+ ],
+ "日历已删除": [
+  "Calendar deleted",
+  "カレンダーを削除しました"
+ ],
+ "日历读取失败，点击重试": [
+  "Couldn’t load calendars. Retry",
+  "読込エラー。クリックで再試行"
+ ],
+ "暂时无法保存日历，请重试。": [
+  "Couldn’t save calendars. Try again.",
+  "カレンダーを保存できません。もう一度お試しください。"
+ ],
+ "请填写日历名称，最多 60 个字符。": [
+  "Enter a calendar name of up to 60 characters.",
+  "カレンダー名を60文字以内で入力してください。"
+ ],
+ "已有同名日历，请改名或选择已有日历。": [
+  "That name is taken. Rename the calendar or select an existing one.",
+  "同名のカレンダーがあります。名前を変えるか既存のカレンダーを選択してください。"
+ ],
+ "该日程已存在。": [
+  "This event already exists.",
+  "この予定は登録済みです。"
+ ],
+ "请选择 .xlsx、.csv 或 .ics 文件。": [
+  "Choose an .xlsx, .csv or .ics file.",
+  ".xlsx、.csv、.ics のいずれかを選択してください。"
+ ],
+ "自定义日历最多 64 个，日程合计最多 10000 条。": [
+  "You can have up to 64 custom calendars and 10,000 events in total.",
+  "カスタムカレンダーは64個まで、予定は合計10,000件までです。"
+ ],
+ "日期或事件名称无效": [
+  "Invalid date or event name",
+  "日付または予定名が無効です"
+ ],
+ "Excel 文件无效或已损坏。": [
+  "The Excel file is invalid or damaged.",
+  "Excel ファイルが無効または破損しています。"
+ ],
+ "Excel 文件过大，最多 5 MB、10000 条记录。": [
+  "The Excel file exceeds 5 MB or 10,000 entries.",
+  "Excel ファイルは5 MB、10,000件までです。"
+ ],
+ "请使用不含公式、宏或外部链接的 Excel 文件。": [
+  "Use an Excel file without formulas, macros or external links.",
+  "数式、マクロ、外部リンクを含まない Excel ファイルを使用してください。"
+ ],
+ "日历文件不能超过 5 MiB": [
+  "Calendar files must be 5 MiB or smaller.",
+  "カレンダーファイルは5 MiB以内にしてください。"
+ ],
+ "日历事件不能超过 10000 条": [
+  "A calendar can contain up to 10,000 events.",
+  "予定は10,000件までです。"
+ ],
+ "无法识别日历文件编码": [
+  "Unknown calendar file encoding",
+  "カレンダーファイルの文字コードを判別できません。"
+ ],
+ "无法识别日历表头": [
+  "Unrecognized calendar column headers",
+  "カレンダーの列見出しを認識できません。"
+ ],
+ "CSV 格式错误": [
+  "Invalid CSV format",
+  "CSV 形式が正しくありません。"
+ ],
+ "ICS 格式错误": [
+  "Invalid ICS format",
+  "ICS 形式が正しくありません。"
+ ],
+ "自定义日历数据无效，请检查日期、颜色和标识。": [
+  "Invalid calendar data. Check dates, colors and IDs.",
+  "カレンダーデータが無効です。日付、色、IDを確認してください。"
+ ],
+ "请选择与导出格式一致的本机文件。": [
+  "Choose a local file with the correct extension.",
+  "出力形式に合う拡張子で端末内のファイルを指定してください。"
+ ],
+ "无法打开另存为窗口。": [
+  "Couldn’t open the Save As dialog.",
+  "保存先の選択画面を開けません。"
+ ],
+ "保存日历文件失败，请检查文件是否已打开或目录是否可写。": [
+  "Couldn’t save the calendar. Check whether the file is open or the folder is writable.",
+  "保存できません。ファイルが開いていないか、保存先に書き込めるかを確認してください。"
+ ],
+ "日历名称需为 1–60 个字符，日程名称需为 1–120 个字符。": [
+  "Use 1–60 characters for calendar names and 1–120 for event names.",
+  "カレンダー名は1～60文字、予定名は1～120文字で入力してください。"
+ ],
+ "导出内容不能为空或超过 32 MiB。": [
+  "Export data must be nonempty and at most 32 MiB.",
+  "空のデータや32 MiBを超えるデータは出力できません。"
+ ],
+ "显示日历": [
+  "Show calendars",
+  "表示するカレンダー"
+ ],
+ "中国大陆放假调休": [
+  "Mainland China holidays & workdays",
+  "中国本土の連休・振替出勤日"
+ ],
+ "日本祝日": [
+  "Japanese holidays",
+  "日本の祝日"
+ ],
+ "中国节日": [
+  "Chinese festivals",
+  "中国の行事"
+ ],
+ "二十四节气": [
+  "24 solar terms",
+  "二十四節気"
+ ],
+ "全部显示": [
+  "Show all",
+  "すべて表示"
+ ],
+ "全部隐藏": [
+  "Hide all",
+  "すべて非表示"
+ ],
+ "未能保存，下次打开时需重新选择。": [
+  "Couldn’t save. Select calendars again next time.",
+  "保存できません。次回もう一度選択してください。"
+ ],
+ "本年未收录日本祝日安排。": [
+  "Japanese holidays are unavailable for this year.",
+  "この年の日本の祝日は未収録です。"
+ ],
+ "日本": [
+  "Japan",
+  "日本"
+ ],
+ "元日": [
+  "New Year’s Day",
+  "元日"
+ ],
+ "成人日": [
+  "Coming of Age Day",
+  "成人の日"
+ ],
+ "建国纪念日": [
+  "National Foundation Day",
+  "建国記念の日"
+ ],
+ "天皇诞辰日": [
+  "Emperor’s Birthday",
+  "天皇誕生日"
+ ],
+ "春分日": [
+  "Vernal Equinox Day",
+  "春分の日"
+ ],
+ "昭和日": [
+  "Shōwa Day",
+  "昭和の日"
+ ],
+ "宪法纪念日": [
+  "Constitution Memorial Day",
+  "憲法記念日"
+ ],
+ "绿之日": [
+  "Greenery Day",
+  "みどりの日"
+ ],
+ "儿童节": [
+  "Children’s Day",
+  "こどもの日"
+ ],
+ "海之日": [
+  "Marine Day",
+  "海の日"
+ ],
+ "山之日": [
+  "Mountain Day",
+  "山の日"
+ ],
+ "敬老日": [
+  "Respect for the Aged Day",
+  "敬老の日"
+ ],
+ "秋分日": [
+  "Autumnal Equinox Day",
+  "秋分の日"
+ ],
+ "体育日": [
+  "Sports Day",
+  "スポーツの日"
+ ],
+ "文化日": [
+  "Culture Day",
+  "文化の日"
+ ],
+ "勤劳感谢日": [
+  "Labor Thanksgiving Day",
+  "勤労感謝の日"
+ ],
+ "补休": [
+  "Substitute holiday",
+  "振替休日"
+ ],
+ "国民假日": [
+  "Citizen’s holiday",
+  "国民の休日"
+ ],
+ "所选日期限定滚动范围。按日或按周可放大查看。": [
+  "Scroll within the selected dates. Zoom in by day or week.",
+  "選択した期間内でスクロールできます。日・週単位で拡大できます。"
+ ],
+ "已显示全部日期": [
+  "All dates in view",
+  "全期間を表示中"
+ ],
+ "按日放大": [
+  "Zoom to days",
+  "日単位で拡大"
+ ],
+ "今天在所选范围外": [
+  "Today is outside the selected dates",
+  "今日は期間外です"
+ ],
+ "任务顺序已更新": [
+  "Task order updated",
+  "タスクの順序を更新しました"
+ ],
+ "任务列表已变化，请刷新后重试": [
+  "The task list changed. Refresh and try again.",
+  "タスク一覧が変更されました。更新してからやり直してください。"
+ ],
+ "辛苦了，给自己留一点休息的时间吧。": [
+  "Nice work. Give yourself a little time to rest.",
+  "お疲れさまでした。少し休憩しましょう。"
+ ],
+ "今日完成": [
+  "Completed today",
+  "今日の完了分"
+ ],
+ "本年未收录中国大陆放假调休安排。": [
+  "Mainland China’s holiday schedule for this year is not included.",
+  "この年の中国本土の休日・振替出勤情報は未収録です。"
+ ],
+ "拖动圆点调进度 · 拖动任务名排序": [
+  "Drag a dot to adjust progress or a task name to reorder",
+  "丸印で進捗を調整・タスク名をドラッグして並べ替え"
+ ],
+ "拖动圆点调进度": [
+  "Drag a dot to adjust progress",
+  "丸印をドラッグして進捗を調整"
+ ],
+ "本季度": [
+  "This quarter",
+  "今四半期"
+ ],
+ "本年": [
+  "This year",
+  "今年"
+ ],
+ "今天每完成一件事，都会留在这里。": [
+  "Tasks you finish today will appear here.",
+  "今日終えたタスクがここに並びます。"
+ ],
+ "返回项目概览": [
+  "Back to overview",
+  "プロジェクト概要に戻る"
+ ],
+ "项目周报": [
+  "Weekly report",
+  "プロジェクト週報"
+ ],
+ "左键选一天，拖动或依次点击起止日可选多天。": [
+  "Click a day, drag across dates, or click the start and end dates.",
+  "左クリックで日付を選択。ドラッグまたは開始日と終了日のクリックで期間を指定できます。"
+ ],
+ "右键设置截止日期，也可直接输入日期和时间。": [
+  "Right-click to set the due date. You can also type dates and times.",
+  "右クリックで期限を設定。日時は直接入力もできます。"
+ ],
+ "上一周": [
+  "Previous week",
+  "前の週"
+ ],
+ "下一周": [
+  "Next week",
+  "次の週"
+ ],
+ "本周完成": [
+  "Completed",
+  "週の完了数"
+ ],
+ "计划达成": [
+  "Plan met",
+  "計画達成"
+ ],
+ "计划外完成": [
+  "Extra tasks",
+  "計画外の完了"
+ ],
+ "每天完成的任务数": [
+  "Tasks completed each day",
+  "日ごとの完了数"
+ ],
+ "周末时未完成": [
+  "Open at week end",
+  "週末時点で未完了"
+ ],
+ "未完成": [
+  "Open",
+  "未完了"
+ ],
+ "按周一至周日统计，点击项目查看明细。以计划结束日为准，没有计划时用截止日。提前完成计入计划达成，重复任务只计实际完成。": [
+  "Weeks run Monday to Sunday. Select a project for details. Targets use the plan end date or, if unscheduled, the due date. Early finishes meet targets. Recurring tasks count only when completed.",
+  "月曜から日曜までを集計します。プロジェクトを選ぶと明細が表示されます。計画終了日、計画がない場合は期限を基準にします。前倒し完了は達成数に、繰り返しタスクは実績のみに含めます。"
+ ],
+ "周报按当前未归档项目中的任务及其完成时间计算，重新打开或改期后会更新。": [
+  "Reports use current tasks and completion times in active projects. Reopening or rescheduling a task updates the report.",
+  "週報は現在の未アーカイブのプロジェクトのタスクと完了日時から集計し、再開や日程変更を反映します。"
+ ],
+ "休": [
+  "Off",
+  "休"
+ ],
+ "班": [
+  "On",
+  "出"
+ ],
+ "放假": [
+  "Day off",
+  "休み"
+ ],
+ "调休上班": [
+  "Make-up workday",
+  "振替出勤"
+ ],
+ "这周没有预设目标，做完的每一件事也都值得记下来。": [
+  "No targets this week. Everything you finished is still worth celebrating.",
+  "今週は目標を決めていなくても、やり遂げたことは大切な成果です。"
+ ],
+ "这一周留了些空白。想开始时，先挑一件小事就好。": [
+  "There’s room this week. When you’re ready, start with one small task.",
+  "今週は余白があります。始めたくなったら、小さなことを一つ選びましょう。"
+ ],
+ "计划全部完成，还多做了 {n} 件。干得漂亮！给自己一点奖励吧。": [
+  "You finished everything you planned, plus {n} more. Treat yourself to a break!",
+  "予定をすべてこなし、さらに {n} 件も完了。すばらしいです！自分にご褒美を。"
+ ],
+ "计划里的事都做到了。辛苦了，安心歇一会儿吧。": [
+  "You met every target. Enjoy a well-earned break.",
+  "予定をすべて達成しました。お疲れさまです。ゆっくり休みましょう。"
+ ],
+ "这周还好吗？有些事比预计费时也没关系。先歇一歇，再挑一件最要紧的做。": [
+  "How are you doing? It’s okay if some things took longer. Take a break, then choose one priority.",
+  "今週の調子はいかがですか？予定より時間がかかっても大丈夫。少し休んでから、大事なことを一つ選びましょう。"
+ ],
+ "已经有了收获。照自己的节奏，接着做下一件吧。": [
+  "You’ve made progress. Take the next task at your own pace.",
+  "もう成果が出ています。自分のペースで次の一つに取りかかりましょう。"
+ ],
+ "计划已经排好。从最容易的一步开始，慢慢来。": [
+  "Your plan is ready. Start with the easiest step and take your time.",
+  "予定が決まりました。簡単な一歩から、ゆっくり始めましょう。"
+ ],
+ "小寒": [
+  "Minor Cold",
+  "小寒"
+ ],
+ "大寒": [
+  "Major Cold",
+  "大寒"
+ ],
+ "立春": [
+  "Start of Spring",
+  "立春"
+ ],
+ "雨水": [
+  "Rain Water",
+  "雨水"
+ ],
+ "惊蛰": [
+  "Awakening of Insects",
+  "啓蟄"
+ ],
+ "春分": [
+  "Spring Equinox",
+  "春分"
+ ],
+ "清明": [
+  "Pure Brightness",
+  "清明"
+ ],
+ "谷雨": [
+  "Grain Rain",
+  "穀雨"
+ ],
+ "立夏": [
+  "Start of Summer",
+  "立夏"
+ ],
+ "小满": [
+  "Grain Buds",
+  "小満"
+ ],
+ "芒种": [
+  "Grain in Ear",
+  "芒種"
+ ],
+ "夏至": [
+  "Summer Solstice",
+  "夏至"
+ ],
+ "小暑": [
+  "Minor Heat",
+  "小暑"
+ ],
+ "大暑": [
+  "Major Heat",
+  "大暑"
+ ],
+ "立秋": [
+  "Start of Autumn",
+  "立秋"
+ ],
+ "处暑": [
+  "End of Heat",
+  "処暑"
+ ],
+ "白露": [
+  "White Dew",
+  "白露"
+ ],
+ "秋分": [
+  "Autumn Equinox",
+  "秋分"
+ ],
+ "寒露": [
+  "Cold Dew",
+  "寒露"
+ ],
+ "霜降": [
+  "Frost’s Descent",
+  "霜降"
+ ],
+ "立冬": [
+  "Start of Winter",
+  "立冬"
+ ],
+ "小雪": [
+  "Minor Snow",
+  "小雪"
+ ],
+ "大雪": [
+  "Major Snow",
+  "大雪"
+ ],
+ "冬至": [
+  "Winter Solstice",
+  "冬至"
+ ],
+ "元旦": [
+  "New Year’s Day",
+  "元日"
+ ],
+ "除夕": [
+  "Lunar New Year’s Eve",
+  "旧暦大晦日"
+ ],
+ "春节": [
+  "Spring Festival",
+  "春節"
+ ],
+ "元宵节": [
+  "Lantern Festival",
+  "元宵節"
+ ],
+ "清明节": [
+  "Qingming Festival",
+  "清明節"
+ ],
+ "劳动节": [
+  "Labour Day",
+  "労働節"
+ ],
+ "端午节": [
+  "Dragon Boat Festival",
+  "端午節"
+ ],
+ "七夕": [
+  "Qixi",
+  "七夕"
+ ],
+ "中秋节": [
+  "Mid-Autumn Festival",
+  "中秋節"
+ ],
+ "重阳节": [
+  "Double Ninth Festival",
+  "重陽節"
+ ],
+ "国庆节": [
+  "National Day",
+  "国慶節"
+ ],
+ "国庆节、中秋节": [
+  "National Day and Mid-Autumn Festival",
+  "国慶節・中秋節"
+ ],
+ "自定义时间范围": [
+  "Custom date range",
+  "表示期間の指定"
+ ],
+ "开始日期": [
+  "Start date",
+  "開始日"
+ ],
+ "结束日期": [
+  "End date",
+  "終了日"
+ ],
+ "本周": [
+  "This week",
+  "今週"
+ ],
+ "本月": [
+  "This month",
+  "今月"
+ ],
+ "恢复自动范围": [
+  "Reset to fit",
+  "自動表示に戻す"
+ ],
+ "结束日期不能早于开始日期": [
+  "End date cannot precede start date.",
+  "終了日は開始日以降にしてください"
+ ],
+ "今天": [
+  "Today",
+  "今日"
+ ],
+ "重要": [
+  "Important",
+  "重要"
+ ],
+ "计划中": [
+  "Planned",
+  "予定"
+ ],
+ "全部": [
+  "All tasks",
+  "すべて"
+ ],
+ "已完成": [
+  "Completed",
+  "完了済み"
+ ],
+ "日历": [
+  "Calendar",
+  "カレンダー"
+ ],
+ "项目概览": [
+  "Project overview",
+  "プロジェクト概要"
+ ],
+ "已归档": [
+  "Archived",
+  "アーカイブ"
+ ],
+ "专注": [
+  "Focus",
+  "集中"
+ ],
+ "提醒中心": [
+  "Reminders",
+  "リマインダー"
+ ],
+ "回收站": [
+  "Trash",
+  "ゴミ箱"
+ ],
+ "设置": [
+  "Settings",
+  "設定"
+ ],
+ "无法打开知行": [
+  "Couldn’t open Zhixing",
+  "知行を開けません"
+ ],
+ "重试": [
+  "Retry",
+  "再試行"
+ ],
+ "无项目": [
+  "No project",
+  "プロジェクトなし"
+ ],
+ "项目": [
+  "Projects",
+  "プロジェクト"
+ ],
+ "撤销": [
+  "Undo",
+  "取り消す"
+ ],
+ "时间已更新": [
+  "Schedule updated",
+  "日時を更新しました"
+ ],
+ "已重新打开": [
+  "Task reopened",
+  "未完了に戻しました"
+ ],
+ "已完成，已生成下一期": [
+  "Completed. Next task created.",
+  "完了しました。次回のタスクを作成しました"
+ ],
+ "任务已完成": [
+  "Task completed",
+  "タスクを完了しました"
+ ],
+ "已移至回收站": [
+  "Moved to trash",
+  "ゴミ箱に移動しました"
+ ],
+ "任务已添加": [
+  "Task added",
+  "タスクを追加しました"
+ ],
+ "无法读写提醒记录，请检查资料库。": [
+  "Cannot read or save reminders. Check the database.",
+  "リマインダーの読み書きができません。データベースをご確認ください。"
+ ],
+ "有一条提醒未能发送，请查看提醒中心。": [
+  "A reminder failed. Check Reminders.",
+  "通知に失敗しました。リマインダーをご確認ください。"
+ ],
+ "已恢复": [
+  "Restored",
+  "復元しました"
+ ],
+ "任务已恢复": [
+  "Task restored",
+  "タスクを復元しました"
+ ],
+ "恢复": [
+  "Restore",
+  "復元"
+ ],
+ "加入今天": [
+  "Add to Today",
+  "今日に追加"
+ ],
+ "当前视图中没有匹配的任务": [
+  "No matching tasks here",
+  "該当するタスクはありません"
+ ],
+ "可以换个关键词，或切换到全部任务。": [
+  "Try another word or search All tasks.",
+  "別の言葉で検索するか、すべてのタスクをご覧ください。"
+ ],
+ "今天要做": [
+  "Today’s tasks",
+  "今日のタスク"
+ ],
+ "今天的任务已完成": [
+  "All done for today",
+  "今日のタスクはすべて完了しました"
+ ],
+ "今天，想完成什么？": [
+  "What would you like to do today?",
+  "今日は何をしますか？"
+ ],
+ "从下方建议中选几项，或直接添加。": [
+  "Pick a suggestion below or add a task.",
+  "下の候補から選ぶか、タスクを追加しましょう。"
+ ],
+ "在上方写下第一件事，按回车添加。": [
+  "Type a task above and press Enter.",
+  "上の欄に入力し、Enter キーで追加します。"
+ ],
+ "建议": [
+  "Suggestions",
+  "候補"
+ ],
+ "未计入今天": [
+  "Not added yet",
+  "今日に未追加"
+ ],
+ "回收站是空的": [
+  "Trash is empty",
+  "ゴミ箱は空です"
+ ],
+ "还没有重要任务": [
+  "No important tasks",
+  "重要なタスクはありません"
+ ],
+ "暂无安排": [
+  "Nothing scheduled",
+  "予定はありません"
+ ],
+ "暂无已完成任务": [
+  "No completed tasks",
+  "完了済みのタスクはありません"
+ ],
+ "从一件小事开始": [
+  "Start with one task",
+  "タスクを追加しましょう"
+ ],
+ "点击任务右侧的星标，即可在这里找到它。": [
+  "Star a task to see it here.",
+  "星印を付けたタスクがここに表示されます。"
+ ],
+ "设置计划、截止日期或提醒后，任务会显示在这里。": [
+  "Add a date, deadline or reminder to see a task here.",
+  "予定や期限、リマインダーを設定したタスクが表示されます。"
+ ],
+ "已逾期": [
+  "Overdue",
+  "期限切れ"
+ ],
+ "明天": [
+  "Tomorrow",
+  "明日"
+ ],
+ "未来": [
+  "Upcoming",
+  "今後"
+ ],
+ "更早安排": [
+  "Earlier",
+  "以前の予定"
+ ],
+ "搜索结果": [
+  "Search results",
+  "検索結果"
+ ],
+ "展开侧栏": [
+  "Expand sidebar",
+  "サイドバーを開く"
+ ],
+ "收起侧栏": [
+  "Collapse sidebar",
+  "サイドバーを閉じる"
+ ],
+ "搜索任务": [
+  "Search tasks",
+  "タスクを検索"
+ ],
+ "搜索": [
+  "Search",
+  "検索"
+ ],
+ "清除搜索": [
+  "Clear search",
+  "検索をクリア"
+ ],
+ "新建项目": [
+  "New project",
+  "新規プロジェクト"
+ ],
+ "已取消归档": [
+  "Unarchived",
+  "アーカイブを解除しました"
+ ],
+ " 项任务　·　": [
+  " tasks  ·  ",
+  " 件のタスク　·　"
+ ],
+ " 项未完成": [
+  " open",
+  " 件未完了"
+ ],
+ "　·　最近截止 ": [
+  "  ·  Next due ",
+  "　·　次の期限 "
+ ],
+ " 个项目　·　": [
+  " projects  ·  ",
+  " 件のプロジェクト　·　"
+ ],
+ " 项任务": [
+  " tasks",
+  " 件のタスク"
+ ],
+ "项目进度": [
+  "Project progress",
+  "進捗率"
+ ],
+ "排序": [
+  "Sort",
+  "並べ替え"
+ ],
+ "项目选项": [
+  "Project options",
+  "プロジェクト設定"
+ ],
+ "隐藏概览": [
+  "Hide summary",
+  "概要を隠す"
+ ],
+ "显示概览": [
+  "Show summary",
+  "概要を表示"
+ ],
+ "默认顺序": [
+  "Default order",
+  "既定の順序"
+ ],
+ "重要优先": [
+  "Important first",
+  "重要度順"
+ ],
+ "截止日期": [
+  "Due date",
+  "期限日"
+ ],
+ "任务名称": [
+  "Task name",
+  "タスク名"
+ ],
+ "完成程度": [
+  "Progress",
+  "進捗率"
+ ],
+ "列表": [
+  "List",
+  "リスト"
+ ],
+ "推进图": [
+  "Timeline",
+  "進捗チャート"
+ ],
+ "添加任务": [
+  "Add task",
+  "タスクを追加"
+ ],
+ "已恢复项目与关联任务": [
+  "Project and tasks restored",
+  "プロジェクトとタスクを復元しました"
+ ],
+ "项目已移入回收站": [
+  "Project moved to trash",
+  "プロジェクトをゴミ箱に移動しました"
+ ],
+ "已撤销删除": [
+  "Deletion undone",
+  "削除を取り消しました"
+ ],
+ " 计划": [
+  " planned",
+  " 予定"
+ ],
+ "知行将留在托盘": [
+  "Keep Zhixing in the tray",
+  "知行をトレイに格納"
+ ],
+ "退出知行？": [
+  "Quit Zhixing?",
+  "知行を終了しますか？"
+ ],
+ "归档「": [
+  "Archive “",
+  "「"
+ ],
+ "关闭窗口后，知行仍会在后台提醒你。可从托盘或设置中完全退出。": [
+  "Reminders continue when you close the window. Quit from the tray or Settings.",
+  "ウィンドウを閉じても通知は続きます。終了するにはトレイまたは設定を使用します。"
+ ],
+ "退出后暂停本机提醒。下次打开时，可在提醒中心查看错过的任务。": [
+  "Reminders stop until you reopen Zhixing. Check Reminders for any you missed.",
+  "終了すると通知が止まります。次回起動時に見逃した通知を確認できます。"
+ ],
+ "项目和任务会从日常视图中隐藏。可在「已归档」中查看和恢复。原有提醒继续生效。": [
+  "The project and tasks will be hidden from daily views. Restore them in Archived. Reminders stay active.",
+  "通常の画面から非表示になります。アーカイブから復元できます。リマインダーは継続します。"
+ ],
+ "取消": [
+  "Cancel",
+  "キャンセル"
+ ],
+ "退出知行": [
+  "Quit Zhixing",
+  "知行を終了"
+ ],
+ "归档": [
+  "Archive",
+  "アーカイブ"
+ ],
+ "关闭提示": [
+  "Dismiss",
+  "閉じる"
+ ],
+ "计划": [
+  "Plan",
+  "予定"
+ ],
+ "截止": [
+  "Due",
+  "期限"
+ ],
+ "提醒": [
+  "Reminder",
+  "通知"
+ ],
+ "上一页": [
+  "Previous",
+  "前へ"
+ ],
+ "下一页": [
+  "Next",
+  "次へ"
+ ],
+ "月": [
+  "Month",
+  "月"
+ ],
+ "周": [
+  "Week",
+  "週"
+ ],
+ "项目筛选": [
+  "Filter by project",
+  "プロジェクトで絞り込み"
+ ],
+ "所有任务": [
+  "All tasks",
+  "すべてのタスク"
+ ],
+ "显示已完成": [
+  "Show completed",
+  "完了済みも表示"
+ ],
+ "项": [
+  " tasks",
+  " 件"
+ ],
+ "本周时间表": [
+  "This week",
+  "今週の予定"
+ ],
+ "有具体时刻的日程、提醒和截止时间会列在这里。": [
+  "Plans, reminders and deadlines with times appear here.",
+  "時刻を指定した予定、通知、期限が表示されます。"
+ ],
+ "当天任务": [
+  "Day’s tasks",
+  "当日のタスク"
+ ],
+ "当天安排": [
+  "Agenda",
+  "当日の予定"
+ ],
+ "这一天暂无安排": [
+  "Nothing on this day",
+  "この日の予定はありません"
+ ],
+ "在这一天添加任务": [
+  "Add task for this day",
+  "この日にタスクを追加"
+ ],
+ "待安排": [
+  "Unscheduled",
+  "日程未定"
+ ],
+ "快速新建任务": [
+  "Quick add",
+  "クイック追加"
+ ],
+ "添加任务，可以直接写日期和提醒": [
+  "Add a task",
+  "タスクを追加"
+ ],
+ "设置日期和项目": [
+  "Date and project",
+  "日付とプロジェクト"
+ ],
+ "保存中": [
+  "Saving",
+  "保存中"
+ ],
+ "添加": [
+  "Add",
+  "追加"
+ ],
+ "计划日期": [
+  "Planned date",
+  "予定日"
+ ],
+ "目标项目": [
+  "Project",
+  "プロジェクト"
+ ],
+ "上午": [
+  "AM",
+  "午前"
+ ],
+ "下午": [
+  "PM",
+  "午後"
+ ],
+ "重新识别": [
+  "Parse again",
+  "再認識"
+ ],
+ "仅存原文": [
+  "Keep original",
+  "原文のまま"
+ ],
+ "清除": [
+  "Clear",
+  "クリア"
+ ],
+ "确定": [
+  "Apply",
+  "適用"
+ ],
+ "移动到项目": [
+  "Move to project",
+  "プロジェクトを変更"
+ ],
+ "开始专注": [
+  "Start focus",
+  "集中開始"
+ ],
+ "关闭详情": [
+  "Close details",
+  "詳細を閉じる"
+ ],
+ "已加入": [
+  "Added",
+  "追加済み"
+ ],
+ " 至 ": [
+  " to ",
+  " ～ "
+ ],
+ "开始": [
+  "Start",
+  "開始"
+ ],
+ "结束": [
+  "End",
+  "終了"
+ ],
+ "计划开始时刻": [
+  "Start time",
+  "開始時刻"
+ ],
+ "至": [
+  "to",
+  "～"
+ ],
+ "计划结束时刻": [
+  "End time",
+  "終了時刻"
+ ],
+ "请检查日期范围": [
+  "Check the date range",
+  "日付の範囲を確認してください"
+ ],
+ "日期": [
+  "Date",
+  "日付"
+ ],
+ "时刻": [
+  "Time",
+  "時刻"
+ ],
+ "截止时刻": [
+  "Due time",
+  "期限時刻"
+ ],
+ "后天": [
+  "In 2 days",
+  "明後日"
+ ],
+ "下周一": [
+  "Next Mon",
+  "来週の月曜"
+ ],
+ "选择后自动保存": [
+  "Saves automatically",
+  "選択すると自動保存"
+ ],
+ "提前 ": [
+  "Before by ",
+  "通知 "
+ ],
+ " 分钟": [
+  " min",
+  " 分"
+ ],
+ "提醒时间": [
+  "Reminder time",
+  "通知時刻"
+ ],
+ "提前": [
+  "Before",
+  "事前通知"
+ ],
+ "分钟": [
+  "min",
+  "分"
+ ],
+ "请输入整分钟": [
+  "Enter whole minutes",
+  "分単位で入力してください"
+ ],
+ "应用": [
+  "Apply",
+  "適用"
+ ],
+ "请选择未来的时间": [
+  "Choose a future time",
+  "未来の日時を選択してください"
+ ],
+ "重复": [
+  "Repeat",
+  "繰り返し"
+ ],
+ "任务重复": [
+  "Repeat task",
+  "タスクの繰り返し"
+ ],
+ "请先添加计划、截止或提醒": [
+  "Add a date or reminder first",
+  "先に予定、期限、通知を設定してください"
+ ],
+ "不重复": [
+  "Never",
+  "なし"
+ ],
+ "每天": [
+  "Daily",
+  "毎日"
+ ],
+ "工作日": [
+  "Weekdays",
+  "平日"
+ ],
+ "每周": [
+  "Weekly",
+  "毎週"
+ ],
+ "每月": [
+  "Monthly",
+  "毎月"
+ ],
+ "按步骤计算": [
+  "From steps",
+  "ステップから計算"
+ ],
+ "备注": [
+  "Notes",
+  "メモ"
+ ],
+ "写下补充信息": [
+  "Write a note",
+  "メモを入力"
+ ],
+ "步骤": [
+  "Steps",
+  "ステップ"
+ ],
+ "未设占比的步骤平分剩余比例": [
+  "Steps without a weight split the remainder equally.",
+  "未指定のステップには残りを均等に配分します。"
+ ],
+ "添加步骤": [
+  "Add step",
+  "ステップを追加"
+ ],
+ "移至回收站": [
+  "Move to trash",
+  "ゴミ箱に移動"
+ ],
+ "删除任务": [
+  "Delete task",
+  "タスクを削除"
+ ],
+ "打开任务详情": [
+  "Open task details",
+  "タスクの詳細を開く"
+ ],
+ "切换步骤 ": [
+  "Toggle step ",
+  "ステップを切り替え "
+ ],
+ "未排期": [
+  "Unscheduled",
+  "日程未定"
+ ],
+ "· 占比": [
+  "· Weight ",
+  "· 配分 "
+ ],
+ "步骤名称": [
+  "Step name",
+  "ステップ名"
+ ],
+ "占比": [
+  "Weight",
+  "配分"
+ ],
+ "进度": [
+  "Progress",
+  "進捗"
+ ],
+ "步骤占比": [
+  "Step weight",
+  "ステップの配分"
+ ],
+ "步骤进度": [
+  "Step progress",
+  "ステップの進捗"
+ ],
+ "自动": [
+  "Auto",
+  "自動"
+ ],
+ "步骤开始日期": [
+  "Step start date",
+  "ステップ開始日"
+ ],
+ "步骤结束日期": [
+  "Step end date",
+  "ステップ終了日"
+ ],
+ "步骤开始时刻": [
+  "Step start time",
+  "ステップ開始時刻"
+ ],
+ "步骤结束时刻": [
+  "Step end time",
+  "ステップ終了時刻"
+ ],
+ "自动分配": [
+  "Auto weight",
+  "自動配分"
+ ],
+ "清除排期": [
+  "Clear schedule",
+  "予定をクリア"
+ ],
+ "休息": [
+  "Break",
+  "休憩"
+ ],
+ "本轮专注完成，休息一下吧。": [
+  "Session complete. Take a break.",
+  "集中時間が終了しました。休憩しましょう。"
+ ],
+ "休息结束，准备下一轮。": [
+  "Break over. Ready for another session?",
+  "休憩が終わりました。次の集中を始めましょう。"
+ ],
+ "暂停": [
+  "Pause",
+  "一時停止"
+ ],
+ "继续": [
+  "Resume",
+  "再開"
+ ],
+ "自由专注": [
+  "Free focus",
+  "自由に集中"
+ ],
+ "专注中": [
+  "Focusing",
+  "集中中"
+ ],
+ "休息中": [
+  "On break",
+  "休憩中"
+ ],
+ "返回任务": [
+  "Back to tasks",
+  "タスクに戻る"
+ ],
+ "第 ": [
+  "Round ",
+  "第 "
+ ],
+ " 轮": [
+  "",
+  " 回"
+ ],
+ "已暂停": [
+  "Paused",
+  "一時停止中"
+ ],
+ "跳过休息": [
+  "Skip break",
+  "休憩をスキップ"
+ ],
+ "提前结束": [
+  "End early",
+  "途中で終了"
+ ],
+ "本轮结束后，休息 ": [
+  "Next break · ",
+  "次の休憩 "
+ ],
+ "下一轮由你开始": [
+  "Start the next session when ready",
+  "次の集中は手動で開始"
+ ],
+ "提前结束专注？": [
+  "End this session?",
+  "集中を終了しますか？"
+ ],
+ "本轮已专注": [
+  "Time focused · ",
+  "集中時間 "
+ ],
+ "，保存后会计入时长。": [
+  ". Save to add it to your total.",
+  "。保存すると合計に加算されます。"
+ ],
+ "放弃本轮": [
+  "Discard",
+  "破棄"
+ ],
+ "保存并结束": [
+  "Save and end",
+  "保存して終了"
+ ],
+ "本轮完成": [
+  "Session complete",
+  "集中完了"
+ ],
+ "今日已专注": [
+  "Focused today · ",
+  "本日の集中時間 "
+ ],
+ "分钟　·　已完成": [
+  " min · ",
+  " 分 · "
+ ],
+ "轮": [
+  " sessions",
+  " 回"
+ ],
+ "本轮记录已保存，休息一下吧。": [
+  "Session saved. Time for a break.",
+  "記録を保存しました。休憩しましょう。"
+ ],
+ "开始休息 ·": [
+  "Start break · ",
+  "休憩開始 · "
+ ],
+ "跳过休息，准备下一轮": [
+  "Skip break and get ready",
+  "休憩をスキップして次へ"
+ ],
+ "关联专注任务": [
+  "Link task",
+  "タスクを選択"
+ ],
+ "本轮专注": [
+  "Session length",
+  "集中時間"
+ ],
+ "自定义专注时长": [
+  "Custom duration",
+  "集中時間を指定"
+ ],
+ "自定义": [
+  "Custom",
+  "カスタム"
+ ],
+ "请输入 1–180 的整数": [
+  "Enter a whole number from 1 to 180",
+  "1～180 の整数を入力してください"
+ ],
+ "已设为常用时长": [
+  "Default duration",
+  "既定の時間"
+ ],
+ "设为常用时长": [
+  "Set as default",
+  "既定に設定"
+ ],
+ "番茄钟设置": [
+  "Pomodoro settings",
+  "ポモドーロ設定"
+ ],
+ "下一轮结束后休息": [
+  "Next break",
+  "次の休憩"
+ ],
+ "短休息（分钟）": [
+  "Short break (min)",
+  "短い休憩（分）"
+ ],
+ "长休息（分钟）": [
+  "Long break (min)",
+  "長い休憩（分）"
+ ],
+ "长休息间隔（轮）": [
+  "Long break every (rounds)",
+  "長い休憩の間隔（回）"
+ ],
+ "到点提示音": [
+  "Play sound",
+  "通知音"
+ ],
+ "自动开始休息": [
+  "Auto-start breaks",
+  "休憩を自動開始"
+ ],
+ "今日记录": [
+  "Today’s sessions",
+  "今日の記録"
+ ],
+ "专注结束后，记录会出现在这里。": [
+  "Completed sessions appear here.",
+  "集中が終了するとここに表示されます。"
+ ],
+ "· 提前结束": [
+  "· Ended early",
+  "· 途中終了"
+ ],
+ "上一个时段": [
+  "Previous period",
+  "前の期間"
+ ],
+ " 月": [
+  "",
+  " 月"
+ ],
+ "下一个时段": [
+  "Next period",
+  "次の期間"
+ ],
+ "适应范围": [
+  "Fit dates",
+  "全期間"
+ ],
+ "按日": [
+  "Days",
+  "日単位"
+ ],
+ "按周": [
+  "Weeks",
+  "週単位"
+ ],
+ "项目推进图时间轴": [
+  "Project timeline",
+  "プロジェクト進捗チャート"
+ ],
+ "任务与步骤": [
+  "Tasks and steps",
+  "タスクとステップ"
+ ],
+ "未排期 · 在右侧日期格点击或拖动来安排": [
+  "Unscheduled · Click or drag in the grid to plan",
+  "日程未定 · 日付の欄をクリックまたはドラッグして設定"
+ ],
+ "展开或折叠步骤": [
+  "Expand or collapse steps",
+  "ステップを展開・折りたたむ"
+ ],
+ "晚于截止": [
+  "Past deadline by ",
+  "期限超過 "
+ ],
+ "天": [
+  " days",
+  " 日"
+ ],
+ " 进度": [
+  " progress",
+  " の進捗"
+ ],
+ "进度应为 0 至 100 的整数": [
+  "Enter a whole number from 0 to 100",
+  "0～100 の整数を入力してください"
+ ],
+ "点击或拖动添加计划": [
+  "Click or drag to schedule",
+  "クリックまたはドラッグして予定を追加"
+ ],
+ "截止 ": [
+  "Due ",
+  "期限 "
+ ],
+ "从第一项任务开始排期": [
+  "Schedule your first task",
+  "最初のタスクを追加しましょう"
+ ],
+ "添加任务后，在日期格中拖出它的计划区间。": [
+  "Add a task, then drag across dates to plan it.",
+  "タスクを追加し、日付の欄でドラッグして期間を設定します。"
+ ],
+ "当前步骤": [
+  "Current step",
+  "選択中のステップ"
+ ],
+ "当前任务": [
+  "Current task",
+  "選択中のタスク"
+ ],
+ "计划时间": [
+  "Planned dates",
+  "予定期間"
+ ],
+ "未设置": [
+  "Not set",
+  "未設定"
+ ],
+ "· 按步骤计算": [
+  "· From steps",
+  "· 自動計算"
+ ],
+ "计划与进度": [
+  "Plan and progress",
+  "予定と進捗"
+ ],
+ "拖动横条排期 · 拖动两端调整时长": [
+  "Drag bars to move, ends to resize",
+  "バーをドラッグして移動、両端で期間を調整"
+ ],
+ "编辑名称与颜色": [
+  "Edit name and color",
+  "名前と色を編集"
+ ],
+ "归档项目": [
+  "Archive project",
+  "アーカイブ"
+ ],
+ "删除项目": [
+  "Delete project",
+  "プロジェクトを削除"
+ ],
+ "删除项目？": [
+  "Delete project?",
+  "プロジェクトを削除しますか？"
+ ],
+ " 项任务，含 ": [
+  " tasks · ",
+  " 件のタスクのうち "
+ ],
+ " 项已完成": [
+  " completed",
+  " 件完了"
+ ],
+ "这里还没有任务": [
+  "No tasks yet",
+  "タスクはありません"
+ ],
+ "保留任务，移出项目": [
+  "Keep tasks without a project",
+  "タスクをプロジェクトから外して残す"
+ ],
+ "排期、进度和提醒保持不变。": [
+  "Schedules, progress and reminders are preserved.",
+  "予定、進捗、通知はそのまま残ります。"
+ ],
+ "连同": [
+  "Move all ",
+  "すべての "
+ ],
+ "项任务移至回收站": [
+  " tasks to trash too",
+  " 件のタスクもゴミ箱に移動"
+ ],
+ "暂停这些任务的提醒，可整组恢复。": [
+  "Reminders stop until the tasks are restored.",
+  "通知は停止します。一括復元が可能です。"
+ ],
+ "可在回收站恢复项目。启用同步后，删除和恢复也会同步到其他电脑。": [
+  "Restore projects from Trash. Deletion and restoration also sync to linked computers.",
+  "ゴミ箱から復元できます。削除と復元は同期中の他の端末にも反映されます。"
+ ],
+ "一并恢复 ": [
+  "Also restore ",
+  "一緒に復元 "
+ ],
+ "移回 ": [
+  "Move back ",
+  "プロジェクトに戻す "
+ ],
+ "仅恢复项目": [
+  "Restore project only",
+  "プロジェクトのみ復元"
+ ],
+ "恢复项目": [
+  "Restore project",
+  "プロジェクトを復元"
+ ],
+ "今日进度": [
+  "Today’s progress",
+  "今日の進捗"
+ ],
+ "项任务": [
+  " tasks",
+  " 件のタスク"
+ ],
+ "专注计时": [
+  "Focus timer",
+  "集中タイマー"
+ ],
+ "返回计时": [
+  "Back to timer",
+  "タイマーに戻る"
+ ],
+ "近期安排": [
+  "Coming up",
+  "直近の予定"
+ ],
+ "前往日历": [
+  "Open calendar",
+  "カレンダーを開く"
+ ],
+ " 截止": [
+  " due",
+  " 期限"
+ ],
+ "暂无安排，查看日历": [
+  "No plans · Open calendar",
+  "予定なし · カレンダーを開く"
+ ],
+ "有": [
+  "Pending · ",
+  "未対応 "
+ ],
+ "条提醒待处理": [
+  " reminders",
+  " 件の通知"
+ ],
+ "到时和错过的提醒会留在这里，直到你处理。": [
+  "Due and missed reminders stay here until you handle them.",
+  "通知の時刻を過ぎた項目は、対応するまでここに残ります。"
+ ],
+ "没有待处理的提醒": [
+  "No pending reminders",
+  "未対応の通知はありません"
+ ],
+ "在任务详情中设置提醒时间。": [
+  "Set reminders in task details.",
+  "タスクの詳細で通知を設定します。"
+ ],
+ "错过提醒": [
+  "Missed",
+  "見逃した通知"
+ ],
+ "系统发送失败": [
+  "Notification failed",
+  "通知に失敗"
+ ],
+ "已到时间": [
+  "Due now",
+  "通知時刻"
+ ],
+ "稍后 10 分钟": [
+  "Snooze 10 min",
+  "10 分後に再通知"
+ ],
+ "标记完成": [
+  "Complete",
+  "完了にする"
+ ],
+ "已读": [
+  "Mark read",
+  "既読にする"
+ ],
+ "个性化你的知行工作区": [
+  "Personalize your workspace",
+  "ワークスペースをカスタマイズ"
+ ],
+ "界面语言": [
+  "Language",
+  "表示言語"
+ ],
+ "外观": [
+  "Appearance",
+  "外観"
+ ],
+ "跟随系统": [
+  "System",
+  "システム"
+ ],
+ "浅色": [
+  "Light",
+  "ライト"
+ ],
+ "深色": [
+  "Dark",
+  "ダーク"
+ ],
+ "本机备份": [
+  "Local backups",
+  "ローカルバックアップ"
+ ],
+ "备份已保存": [
+  "Backup saved",
+  "バックアップを保存しました"
+ ],
+ "立即备份": [
+  "Back up now",
+  "今すぐバックアップ"
+ ],
+ "当前使用这台电脑上的资料库。预览备份会在独立目录中打开副本。": [
+  "You’re using the local library. Previews open a separate copy.",
+  "この端末のデータを使用中です。プレビュー用に別のコピーを作成します。"
+ ],
+ "预览备份": [
+  "Preview backup",
+  "バックアップを確認"
+ ],
+ "备份预览": [
+  "Backup preview",
+  "バックアップのプレビュー"
+ ],
+ "项任务，": [
+  " tasks, ",
+  " 件のタスク、"
+ ],
+ "个项目": [
+  " projects",
+  " 件のプロジェクト"
+ ],
+ "编辑项目": [
+  "Edit project",
+  "プロジェクトを編集"
+ ],
+ "项目名称": [
+  "Project name",
+  "プロジェクト名"
+ ],
+ "蓝": [
+  "Blue",
+  "青"
+ ],
+ "绿": [
+  "Green",
+  "緑"
+ ],
+ "橙": [
+  "Orange",
+  "オレンジ"
+ ],
+ "紫": [
+  "Purple",
+  "紫"
+ ],
+ "粉": [
+  "Pink",
+  "ピンク"
+ ],
+ "青": [
+  "Teal",
+  "青緑"
+ ],
+ "保存": [
+  "Save",
+  "保存"
+ ],
+ "创建": [
+  "Create",
+  "作成"
+ ],
+ "个项目　·": [
+  " projects · ",
+  " 件のプロジェクト · "
+ ],
+ "项未完成": [
+  " open",
+  " 件未完了"
+ ],
+ "从第一个项目开始": [
+  "Start your first project",
+  "最初のプロジェクトを作成しましょう"
+ ],
+ "将相关任务放入同一个项目，在这里对比排期和进度。": [
+  "Group related tasks to compare project schedules and progress here.",
+  "関連するタスクをまとめて、プロジェクトの予定や進捗を比較できます。"
+ ],
+ "全部时段": [
+  "All dates",
+  "全期間"
+ ],
+ "4 周": [
+  "4 weeks",
+  "4 週間"
+ ],
+ "12 周": [
+  "12 weeks",
+  "12 週間"
+ ],
+ "逾期": [
+  " overdue",
+  " 件期限切れ"
+ ],
+ "当前时段外": [
+  "Outside this range",
+  "期間外"
+ ],
+ "项目跨度": [
+  "Project span",
+  "プロジェクト期間"
+ ],
+ "完成进度": [
+  "Progress",
+  "進捗状況"
+ ],
+ "点击项目查看推进图": [
+  "Open a project to see its timeline",
+  "プロジェクトをクリックして進捗を表示"
+ ],
+ "查看归档项目和任务，取消归档后可继续编辑。": [
+  "Review archived projects and tasks. Unarchive them to resume editing.",
+  "アーカイブしたプロジェクトとタスクを確認できます。解除すると再び編集できます。"
+ ],
+ "暂无归档项目": [
+  "No archived projects",
+  "アーカイブはありません"
+ ],
+ "暂无任务": [
+  "No tasks",
+  "タスクはありません"
+ ],
+ "取消归档": [
+  "Unarchive",
+  "アーカイブを解除"
+ ],
+ "标题": [
+  "Title",
+  "タイトル"
+ ],
+ "描述": [
+  "Legacy notes",
+  "以前のメモ"
+ ],
+ "名称": [
+  "Name",
+  "名前"
+ ],
+ "颜色": [
+  "Color",
+  "色"
+ ],
+ "归档状态": [
+  "Archive status",
+  "アーカイブ状態"
+ ],
+ "删除状态": [
+  "Deletion status",
+  "削除状態"
+ ],
+ "排期与提醒": [
+  "Schedule and reminders",
+  "予定と通知"
+ ],
+ "重要程度": [
+  "Priority",
+  "重要度"
+ ],
+ "所属项目": [
+  "Project",
+  "プロジェクト"
+ ],
+ "步骤排期": [
+  "Step schedule",
+  "ステップの予定"
+ ],
+ "项目模式": [
+  "Project type",
+  "プロジェクトの種類"
+ ],
+ "步骤状态": [
+  "Step status",
+  "ステップの状態"
+ ],
+ "已删除项目": [
+  "Deleted project",
+  "削除済みのプロジェクト"
+ ],
+ "计划 ": [
+  "Plan ",
+  "予定 "
+ ],
+ "至 ": [
+  "to ",
+  "～ "
+ ],
+ "提醒 ": [
+  "Reminder ",
+  "通知 "
+ ],
+ "（提前 ": [
+  " (before by ",
+  "（事前通知 "
+ ],
+ " 分钟）": [
+  " min)",
+  " 分）"
+ ],
+ "重复 ": [
+  "Repeat ",
+  "繰り返し "
+ ],
+ "每月 ": [
+  "Monthly on ",
+  "毎月 "
+ ],
+ "无排期": [
+  "No schedule",
+  "予定なし"
+ ],
+ "低": [
+  "Low",
+  "低"
+ ],
+ "普通": [
+  "Normal",
+  "普通"
+ ],
+ "未归档": [
+  "Active",
+  "有効"
+ ],
+ "已删除": [
+  "Deleted",
+  "削除済み"
+ ],
+ "保留": [
+  "Keep",
+  "保持"
+ ],
+ "是": [
+  "Yes",
+  "はい"
+ ],
+ "否": [
+  "No",
+  "いいえ"
+ ],
+ "（空白）": [
+  "(empty)",
+  "（空欄）"
+ ],
+ "选择要保留的": [
+  "Choose which to keep · ",
+  "残す内容を選択 · "
+ ],
+ "版本": [
+  "Version",
+  "バージョン"
+ ],
+ "本机": [
+  "This PC",
+  "この端末"
+ ],
+ "设备 ": [
+  "Device ",
+  "端末 "
+ ],
+ "手动合并": [
+  "Merge manually",
+  "手動で統合"
+ ],
+ "合并内容": [
+  "Merged text",
+  "統合後の内容"
+ ],
+ "稍后处理": [
+  "Later",
+  "後で"
+ ],
+ "保留并同步": [
+  "Keep and sync",
+  "保存して同期"
+ ],
+ "等待重试": [
+  "Retry pending",
+  "再試行待ち"
+ ],
+ "有冲突": [
+  "Conflict",
+  "競合あり"
+ ],
+ "待写入 ": [
+  "Pending · ",
+  "書き込み待ち "
+ ],
+ " 批": [
+  " batches",
+  " 件"
+ ],
+ "自动同步": [
+  "Auto sync",
+  "自動同期"
+ ],
+ "仅本机": [
+  "Local only",
+  "この端末のみ"
+ ],
+ "OneDrive 同步": [
+  "OneDrive sync",
+  "OneDrive 同期"
+ ],
+ "同步文件夹": [
+  "Sync folder",
+  "同期フォルダー"
+ ],
+ "在另一台电脑上接着做": [
+  "Continue on another computer",
+  "別の端末で続きを作業"
+ ],
+ "选择 OneDrive 中的专用文件夹，同步项目、任务和专注记录。": [
+  "Use a dedicated OneDrive folder for projects, tasks and focus history.",
+  "専用の OneDrive フォルダーでプロジェクト、タスク、集中記録を同期します。"
+ ],
+ "更换路径": [
+  "Change path",
+  "場所を変更"
+ ],
+ "选择文件夹": [
+  "Choose folder",
+  "フォルダーを選択"
+ ],
+ "资料库": [
+  "Library ",
+  "ライブラリ "
+ ],
+ "· 另有": [
+  "· ",
+  "· 他 "
+ ],
+ "台": [
+  " other devices",
+  " 台"
+ ],
+ "写入本机文件夹": [
+  "Written to local folder",
+  "フォルダーへの書き込み"
+ ],
+ "等待写入": [
+  "Pending",
+  "書き込み待ち"
+ ],
+ "收到其他设备变更": [
+  "Last received",
+  "他の端末からの受信"
+ ],
+ "暂无": [
+  "None yet",
+  "未受信"
+ ],
+ "内容": [
+  "Content",
+  "内容"
+ ],
+ "有多个版本": [
+  " has multiple versions",
+  " に複数のバージョンがあります"
+ ],
+ "处理": [
+  "Resolve",
+  "解決"
+ ],
+ "暂停期间仅在本机保存，恢复后继续收发。": [
+  "Changes stay on this computer while paused.",
+  "一時停止中は端末にのみ保存されます。"
+ ],
+ "已扫描 ": [
+  "Checked ",
+  "確認時刻 "
+ ],
+ "云端上传进度请查看 OneDrive。": [
+  "Check OneDrive for upload status.",
+  "アップロード状況は OneDrive で確認できます。"
+ ],
+ "恢复同步": [
+  "Resume sync",
+  "同期を再開"
+ ],
+ "处理中…": [
+  "Working…",
+  "処理中…"
+ ],
+ "立即同步": [
+  "Sync now",
+  "今すぐ同期"
+ ],
+ "更换同步路径": [
+  "Change sync path",
+  "同期先を変更"
+ ],
+ "选择同步文件夹": [
+  "Choose a sync folder",
+  "同期フォルダーを選択"
+ ],
+ "请选择同一个资料库的新位置。确认后恢复自动同步。": [
+  "Choose the new location of the same library. Sync will resume on confirmation.",
+  "同じライブラリの新しい場所を選択してください。確認後に同期を再開します。"
+ ],
+ "首台电脑请选择 OneDrive 下的空文件夹。其他电脑请等文件下载完成，再选同一个文件夹。": [
+  "Start with an empty OneDrive folder. On other computers, wait for the files to download, then select that same folder.",
+  "最初の端末では OneDrive の空のフォルダーを選択します。他の端末ではダウンロード完了後に同じフォルダーを選択します。"
+ ],
+ "同步文件夹路径": [
+  "Sync folder path",
+  "同期フォルダーのパス"
+ ],
+ "选择文件夹，或粘贴完整路径": [
+  "Choose a folder or paste a full path",
+  "フォルダーを選択、またはパスを貼り付け"
+ ],
+ "浏览": [
+  "Browse",
+  "参照"
+ ],
+ "资料库 ": [
+  "Library ",
+  "ライブラリ "
+ ],
+ "空文件夹 · 新建同步资料库": [
+  "Empty folder · New library",
+  "空のフォルダー · 新しいライブラリ"
+ ],
+ "初始数据含 ": [
+  "Initial data · ",
+  "初期データ "
+ ],
+ " 个项目、": [
+  " projects and ",
+  " 件のプロジェクト、"
+ ],
+ " 项任务。后续变更将自动接收。": [
+  " tasks. Further changes will arrive automatically.",
+  " 件のタスク。その後の変更は自動受信されます。"
+ ],
+ "将写入本机的 ": [
+  "This device will share ",
+  "この端末から書き込む内容は "
+ ],
+ " 项任务及专注记录。": [
+  " tasks, and focus history.",
+  " 件のタスクと集中記録です。"
+ ],
+ "同意将本机已有的": [
+  "Merge this computer’s ",
+  "この端末の "
+ ],
+ "个项目和": [
+  " projects and ",
+  " 件のプロジェクトと "
+ ],
+ "项任务一起合并到此资料库。同名任务会分别保留。": [
+  " tasks into this library. Tasks with identical names remain separate.",
+  " 件のタスクを統合します。同じ名前のタスクは別々に残ります。"
+ ],
+ "首次连接前自动备份。同步文件以明文保存，历史中可能保留已删除内容。请使用未共享的个人文件夹，并在各台电脑上选择「始终保留在此设备上」。": [
+  "A local backup is made before linking. Files are plain text. History may include deleted content. Use a private folder and select “Always keep on this device” on each computer.",
+  "初回接続前に自動バックアップします。同期ファイルは平文で、履歴には削除済みの情報も残ります。非共有の個人用フォルダーを使い、各端末で「このデバイス上で常に保持する」を選択してください。"
+ ],
+ "该文件夹不属于当前资料库，请重新选择。": [
+  "This folder belongs to a different library. Choose another folder.",
+  "別のライブラリです。フォルダーを選び直してください。"
+ ],
+ "确认更换": [
+  "Confirm change",
+  "変更を確定"
+ ],
+ "加入已有资料库": [
+  "Join library",
+  "既存のライブラリに参加"
+ ],
+ "创建并启用同步": [
+  "Create and sync",
+  "作成して同期"
+ ],
+ "检查中…": [
+  "Checking…",
+  "確認中…"
+ ],
+ "检查文件夹": [
+  "Check folder",
+  "フォルダーを確認"
+ ],
+ "重新打开 ": [
+  "Reopen ",
+  "未完了に戻す "
+ ],
+ "完成 ": [
+  "Complete ",
+  "完了 "
+ ],
+ "取消重要": [
+  "Unstar",
+  "重要から外す"
+ ],
+ "标为重要": [
+  "Mark important",
+  "重要にする"
+ ],
+ "切换重要": [
+  "Toggle importance",
+  "重要度を切り替え"
+ ],
+ "关闭": [
+  "Close",
+  "閉じる"
+ ],
+ "调整完成程度": [
+  "Adjust progress",
+  "進捗率を調整"
+ ],
+ "昨天": [
+  "Yesterday",
+  "昨日"
+ ],
+ "请确认项目名称，或保留原文": [
+  "Check the project name or keep the original text",
+  "プロジェクト名を確認するか、原文のまま保存してください"
+ ],
+ "每月日期应在 1 至 31 之间": [
+  "Use a day from 1 to 31",
+  "1～31 日を指定してください"
+ ],
+ "日期不存在，请检查年月日": [
+  "Check the calendar date",
+  "日付を確認してください"
+ ],
+ "请检查时间范围": [
+  "Check the time range",
+  "時間の範囲を確認してください"
+ ],
+ "请补充提醒的具体时间": [
+  "Add a reminder time",
+  "通知時刻を入力してください"
+ ],
+ "请分开输入两次提醒": [
+  "Add each reminder separately",
+  "通知は別々に追加してください"
+ ],
+ "请分别添加这两件事": [
+  "Add each task separately",
+  "タスクは別々に追加してください"
+ ],
+ "识别到多个事项，请分别添加": [
+  "Multiple tasks found. Add them separately.",
+  "複数のタスクを検出しました。個別に追加してください。"
+ ],
+ "需要先说明截止日期与时间": [
+  "Specify the due date and time first",
+  "先に期限の日時を指定してください"
+ ],
+ "请选择固定提醒或提前提醒": [
+  "Choose a fixed time or an advance reminder",
+  "時刻指定か事前通知を選択してください"
+ ],
+ " 提醒": [
+  " reminder",
+  " 通知"
+ ],
+ "请填写任务名称": [
+  "Enter a task name",
+  "タスク名を入力してください"
+ ],
+ "请选择上午或下午": [
+  "Select AM or PM",
+  "午前または午後を選択してください"
+ ],
+ "提醒时间已过，请调整时间": [
+  "That reminder is in the past",
+  "過去の時刻です。変更してください"
+ ],
+ "晴空蓝": [
+  "Sky",
+  "空色"
+ ],
+ "松林绿": [
+  "Pine",
+  "松葉色"
+ ],
+ "奶咖棕": [
+  "Latte",
+  "ラテ"
+ ],
+ "雾藤紫": [
+  "Iris",
+  "藤色"
+ ],
+ "玫瑰粉": [
+  "Rose",
+  "ローズ"
+ ],
+ "石墨灰": [
+  "Graphite",
+  "グラファイト"
+ ],
+ "归档「{name}」？": [
+  "Archive “{name}”?",
+  "「{name}」をアーカイブしますか？"
+ ],
+ "添加…": [
+  "Add …",
+  "…を追加"
+ ],
+ "请检查步骤的起止时间。": [
+  "Check the step's start and end times.",
+  "ステップの開始・終了日時を確認してください。"
+ ],
+ "占比应为 1 至 100 的整数": [
+  "Enter a weight from 1 to 100.",
+  "配分は 1～100 の整数で入力してください。"
+ ],
+ "占比合计应为 100%，请为自动分配的步骤留出余量。": [
+  "Weights must total 100%. Leave a share for automatic steps.",
+  "配分の合計が100%になるようにしてください。自動配分のステップがある場合は、その分を残してください。"
+ ],
+ "结束时间需要晚于开始时间。": [
+  "End time must be after start time.",
+  "終了時刻は開始時刻より後にしてください。"
+ ],
+ "请检查日期、时间或重复规则。": [
+  "Check the date, time or repeat rule.",
+  "日時と繰り返しの設定を確認してください。"
+ ],
+ "请输入步骤名称。": [
+  "Enter a step name.",
+  "ステップ名を入力してください。"
+ ],
+ "步骤名称需为 1–300 个字符。": [
+  "Step names must be 1–300 characters long.",
+  "ステップ名は1～300文字で入力してください。"
+ ],
+ "请选择已存在的本机专用文件夹。": [
+  "Select an existing dedicated folder.",
+  "既存の専用フォルダーを選択してください。"
+ ],
+ "请使用空的专用文件夹。如需加入已有资料库，请等待 OneDrive 下载完整。": [
+  "Choose an empty folder or wait for OneDrive to finish downloading the library.",
+  "空のフォルダーを選ぶか、OneDrive のダウンロード完了までお待ちください。"
+ ],
+ "初始化文件尚未下载或校验失败，请等待 OneDrive 后重试。": [
+  "The initial file is incomplete. Wait for OneDrive, then try again.",
+  "初期ファイルが不完全です。OneDrive の同期後に再試行してください。"
+ ],
+ "清单已被移除，请重新选择。": [
+  "Project removed. Choose a different project.",
+  "プロジェクトは削除されました。選び直してください。"
+ ],
+ "结束日不得早于开始日。": [
+  "End date cannot precede the start date.",
+  "終了日を開始日以降にしてください。"
+ ],
+ "提前提醒需要先设置截止日期和时刻。": [
+  "Set a due date and time for advance reminders.",
+  "事前通知には期限の日時が必要です。"
+ ],
+ "重复任务需要计划、截止或提醒日期。": [
+  "A repeating task needs a plan, due date or reminder.",
+  "繰り返しには予定、期限、通知のいずれかが必要です。"
+ ],
+ "向前一周": [
+  "Previous week",
+  "前の週"
+ ],
+ "向后一周": [
+  "Next week",
+  "次の週"
+ ],
+ "重复任务请在详情中调整执行日": [
+  "Change the occurrence date in the recurring task’s details.",
+  "繰り返しタスクの実行日は詳細画面で変更できます。"
+ ],
+ "执行日": [
+  "Occurrence date",
+  "実行日"
+ ],
+ "周末": [
+  "Weekend",
+  "週末"
+ ],
+ "拖动排期 · 右键设置截止日期": [
+  "Drag to schedule · Right-click to set a due date",
+  "ドラッグで日程を設定 · 右クリックで期限を設定"
+ ],
+ "设为截止日期": [
+  "Set due date",
+  "期限に設定"
+ ],
+ "清除截止日期": [
+  "Clear due date",
+  "期限を解除"
+ ],
+ "重复任务": [
+  "Recurring",
+  "繰り返し"
+ ],
+ "计划开始日期": [
+  "Start date",
+  "開始日"
+ ],
+ "计划结束日期": [
+  "End date",
+  "終了日"
+ ],
+ "任务详情": [
+  "Task details",
+  "タスクの詳細"
+ ],
+ "任务类型": [
+  "Task type",
+  "タスクの種類"
+ ],
+ "普通任务": [
+  "One-time",
+  "通常タスク"
+ ],
+ "执行时刻": [
+  "Time",
+  "実行時刻"
+ ],
+ "完成本次任务后自动生成下一次": [
+  "The next task is created on completion.",
+  "完了すると次のタスクが作成されます。"
+ ],
+ "上个月": [
+  "Previous month",
+  "前の月"
+ ],
+ "下个月": [
+  "Next month",
+  "次の月"
+ ],
+ "点选执行日": [
+  "Choose the date of this occurrence.",
+  "実行日を選んでください。"
+ ],
+ "请点选结束日，可切换月份": [
+  "Choose the end date in this or another month.",
+  "月を切り替えて終了日を選べます。"
+ ],
+ "拖动选取日期，或依次点击起止日": [
+  "Drag across dates or select a start and end date.",
+  "日付をドラッグするか、開始日と終了日を選びます。"
+ ],
+ "清空回收站": [
+  "Empty trash",
+  "ゴミ箱を空にする"
+ ],
+ "清空回收站？": [
+  "Empty the trash?",
+  "ゴミ箱を空にしますか？"
+ ],
+ "回收站已清空，已保留本机备份": [
+  "Trash emptied. A local backup was saved.",
+  "ゴミ箱を空にし、バックアップをこの端末に保存しました。"
+ ],
+ "任务": [
+  "Tasks",
+  "タスク"
+ ],
+ "将永久清除回收站中的全部内容，包括搜索结果之外的项目和任务。": [
+  "All items in the trash will be permanently deleted, including projects and tasks outside the search results.",
+  "検索結果に含まれないプロジェクトとタスクも含め、ゴミ箱内のすべての項目を削除します。"
+ ],
+ "清空前会自动备份。清空后无法从回收站恢复，已移出项目并保留的任务不受影响。": [
+  "A backup will be made before deletion. Items cannot be restored from the trash afterward. Tasks kept outside deleted projects are unaffected.",
+  "削除前に自動でバックアップします。削除後はゴミ箱から復元できません。プロジェクトから取り出して残したタスクには影響しません。"
+ ],
+ "清空操作会同步，请先更新其他设备上的知行。旧备份和历史同步文件仍可能保留内容。": [
+  "Emptying the trash syncs across devices. Update Zhixing on your other devices first. Older backups and sync files may retain data.",
+  "削除は同期されます。先に他の端末の知行も更新してください。以前のバックアップと同期ファイルには内容が残ることがあります。"
+ ],
+ "超过 32 MiB 的同步批次会分片传输。请将所有设备升级到知行 0.6.0 或更高版本。": [
+  "Sync batches over 32 MiB are split into parts. Update all devices to Zhixing 0.6.0 or later.",
+  "32 MiB を超える同期データは分割して送信されます。すべての端末で知行を 0.6.0 以降に更新してください。"
+ ],
+ "正在核对回收站…": [
+  "Checking the trash…",
+  "ゴミ箱を確認中…"
+ ],
+ "重新核对": [
+  "Check again",
+  "再確認"
+ ],
+ "正在备份并清空…": [
+  "Backing up and deleting…",
+  "バックアップと削除を実行中…"
+ ],
+ "确认清空": [
+  "Empty trash",
+  "ゴミ箱を空にする"
+ ],
+ "回收站内容已变化，请刷新后重新确认。": [
+  "The trash has changed. Refresh and review it again.",
+  "ゴミ箱の内容が変わりました。更新してもう一度確認してください。"
+ ],
+ "回收站已经为空。": [
+  "The trash is already empty.",
+  "ゴミ箱はすでに空です。"
+ ],
+ "清空前备份失败，未删除任何内容。": [
+  "Backup failed. Nothing was deleted.",
+  "バックアップに失敗しました。削除は行われていません。"
+ ],
+ "清空回收站失败，请重试。": [
+  "Could not empty the trash. Try again.",
+  "ゴミ箱を空にできません。再試行してください。"
+ ],
+ "执行": [
+  "Scheduled",
+  "実行"
+ ],
+ " 执行": [
+  " · Scheduled",
+  " 実行"
+ ],
+ "重复任务只需一个执行时间，请去掉计划区间或截止日期": [
+  "Choose one occurrence time. Remove the date range or deadline.",
+  "実行日時を1つ指定し、予定期間や期限を外してください。"
+ ],
+ "请先设置执行日期和时间": [
+  "Set the occurrence date and time first.",
+  "先に実行日時を設定してください。"
+ ],
+ "自定义颜色": [
+  "Custom color",
+  "色を選択"
+ ],
+ "颜色代码": [
+  "Hex color",
+  "カラーコード"
+ ],
+ "请输入六位十六进制颜色，如 #4167D5": [
+  "Enter a six-digit hex color such as #4167D5.",
+  "#4167D5 のような6桁の16進数で指定してください。"
+ ],
+ "字体与大小": [
+  "Font and size",
+  "フォントとサイズ"
+ ],
+ "恢复默认字体": [
+  "Reset font",
+  "フォントをリセット"
+ ],
+ "界面字体": [
+  "Interface font",
+  "表示フォント"
+ ],
+ "字体大小": [
+  "Font size",
+  "文字サイズ"
+ ],
+ "系统默认": [
+  "System default",
+  "システムの既定"
+ ],
+ "今天也向前一步": [
+  "One step forward today",
+  "今日も一歩前へ"
+ ],
+ "主界面背景": [
+  "Background image",
+  "メイン画面の背景"
+ ],
+ "预览和选择背景图片": [
+  "Preview and choose a background image",
+  "背景画像のプレビューと選択"
+ ],
+ "选择图片": [
+  "Choose image",
+  "画像を選択"
+ ],
+ "更换图片": [
+  "Change image",
+  "画像を変更"
+ ],
+ "移除背景": [
+  "Remove background",
+  "背景を削除"
+ ],
+ "图片不透明度": [
+  "Image opacity",
+  "画像の不透明度"
+ ],
+ "字体和图片仅保存在本机，不参与同步。": [
+  "Font preferences and images stay on this device.",
+  "フォント設定と画像はこの端末のみに保存されます。"
+ ],
+ "外观设置未能保存，请检查本机存储空间。": [
+  "Could not save display settings. Check free space on this device.",
+  "設定を保存できませんでした。空き容量を確認してください。"
+ ],
+ "无法读取本机背景图片，请重新选择。": [
+  "Cannot read the background. Choose an image again.",
+  "背景が読み込めません。画像を選び直してください。"
+ ],
+ "请选择不超过 20 MB 的 JPG、PNG、WebP、BMP 或 AVIF 图片。": [
+  "Choose a JPG, PNG, WebP, BMP or AVIF image up to 20 MB.",
+  "20 MB 以下の JPG、PNG、WebP、BMP、AVIF 形式の画像を選択してください。"
+ ],
+ "图片无法打开，请换一张。": [
+  "Cannot open this image. Choose another.",
+  "画像を開けません。別の画像を選んでください。"
+ ],
+ "添加备注": [
+  "Add notes",
+  "メモを追加"
+ ],
+ "编辑备注": [
+  "Edit notes",
+  "メモを編集"
+ ],
+ "展开编辑": [
+  "Expand editor",
+  "拡大して編集"
+ ],
+ "收起备注": [
+  "Collapse notes",
+  "メモを折りたたむ"
+ ],
+ "字": [
+  "characters",
+  "文字"
+ ],
+ "新建任务": [
+  "New task",
+  "タスクを作成"
+ ],
+ "右键新建任务": [
+  "Right-click to create a task",
+  "右クリックでタスクを作成"
+ ],
+ "拖动排期 · 右键新建任务或设置截止日期": [
+  "Drag to schedule · Right-click to add a task or set a due date",
+  "ドラッグで予定を設定 · 右クリックでタスクを作成または期限を設定"
+ ],
+ "每月几号": [
+  "Day of month",
+  "毎月何日"
+ ],
+ "当月没有这一天时，按该月最后一天计算": [
+  "In shorter months, use the last day of the month.",
+  "該当する日がない月は、その月の末日になります。"
+ ],
+ "清除提醒": [
+  "Clear reminder",
+  "リマインダーを解除"
+ ],
+ "拖动排序，也可用 Alt + ↑ / ↓ 移动": [
+  "Drag to reorder or press Alt + ↑ / ↓",
+  "ドラッグまたは Alt + ↑ / ↓ で並べ替え"
+ ],
+ "项目顺序已更新": [
+  "Project order updated",
+  "プロジェクトの順序を変更しました"
+ ],
+ "项目列表已变化，请刷新后重试": [
+  "The project list changed. Refresh and try again.",
+  "プロジェクト一覧が変更されました。更新してもう一度お試しください。"
+ ],
+ "重复任务只需选择频率和提醒，请去掉计划区间或截止日期": [
+  "Remove the date range or deadline and choose a frequency and optional reminder.",
+  "繰り返しタスクでは期間や期限を外し、頻度と必要なリマインダーを選んでください。"
+ ],
+ "请直接填写重复提醒的时间": [
+  "Specify a time for the repeating reminder.",
+  "繰り返し通知の時刻を指定してください。"
+ ],
+ "知行": [
+  "Zhixing",
+  "知行"
+ ],
+ "开启": [
+  "On",
+  "オン"
+ ],
+ "正在加载项目步骤…": [
+  "Loading project steps…",
+  "プロジェクトのステップを読み込んでいます…"
+ ],
+ "任务输入自动识别": [
+  "Automatically detect task details",
+  "タスク入力時の自動認識"
+ ],
+ "新建任务时，从标题中识别日期、时间、提醒、重复规则、项目和重要标记。关闭后保留标题原文，仍可手动设置。": [
+  "Detect dates, times, reminders, recurrence, projects and importance in new task titles. Turn this off to keep the title as typed. You can still set details manually.",
+  "新規タスクのタイトルから日付、時刻、リマインダー、繰り返し、プロジェクト、重要マークを認識します。オフにすると入力したタイトルをそのまま保存します。各項目は手動でも設定できます。"
+ ],
+ "任务完成音效": [
+  "Task completion sound",
+  "タスク完了音"
+ ],
+ "开源许可": [
+  "Open source licenses",
+  "オープンソースライセンス"
+ ],
+ "请查看安装目录中的 THIRD_PARTY_NOTICES.txt。": [
+  "See THIRD_PARTY_NOTICES.txt in the installation folder.",
+  "インストール先の THIRD_PARTY_NOTICES.txt をご覧ください。"
+ ],
+ "提醒已变更，请刷新后重试。": [
+  "This reminder has changed. Refresh and try again.",
+  "通知が変更されました。更新してからもう一度お試しください。"
+ ],
+ "备注已更改，请核对两个版本后再保存。": [
+  "The notes changed. Compare both versions before saving.",
+  "メモが変更されました。両方を確認してから保存してください。"
+ ],
+ "时间设置已变更，已取消本次操作。": [
+  "The schedule changed. Your action was cancelled.",
+  "日時が変更されたため、操作を取り消しました。"
+ ],
+ "备注草稿未保存，请重新打开任务核对。": [
+  "Notes were not saved. Reopen the task to review your draft.",
+  "メモを保存できませんでした。タスクを開き直して下書きを確認してください。"
+ ],
+ "草稿暂时只保留在此窗口，请在退出前复制或保存。": [
+  "This draft is only in this window. Copy or save it before quitting.",
+  "下書きはこの画面にのみ残っています。終了前にコピーまたは保存してください。"
+ ],
+ "最新备注": [
+  "Latest notes",
+  "最新のメモ"
+ ],
+ "本机草稿": [
+  "Local draft",
+  "この端末の下書き"
+ ],
+ "保存上方草稿": [
+  "Save draft above",
+  "上の下書きを保存"
+ ],
+ "放弃草稿": [
+  "Discard draft",
+  "下書きを破棄"
+ ],
+ "请核对草稿与最新备注，编辑后再保存。": [
+  "Compare the draft with the latest notes, edit it and save.",
+  "下書きと最新のメモを確認し、編集してから保存してください。"
+ ],
+ "每日备份": [
+  "Daily",
+  "日次"
+ ],
+ "每周备份": [
+  "Weekly",
+  "週次"
+ ],
+ "操作前备份": [
+  "Before changes",
+  "操作前"
+ ],
+ "手动备份": [
+  "Manual",
+  "手動"
+ ],
+ "旧版备份": [
+  "Legacy",
+  "旧バージョン"
+ ],
+ "恢复前备份": [
+  "Before restore",
+  "復元前"
+ ],
+ "升级前备份": [
+  "Before upgrade",
+  "更新前"
+ ],
+ "每个资料库保留最近 7 份每日备份、4 份每周备份和 7 份操作前备份。手动备份、升级前备份和恢复前备份会一直保留。": [
+  "Each library keeps 7 daily, 4 weekly and 7 pre-operation backups. Manual, pre-upgrade and pre-restore backups are retained indefinitely.",
+  "ライブラリごとに日次7件、週次4件、操作前7件のバックアップを保持します。手動、更新前、復元前のバックアップは自動削除されません。"
+ ],
+ "恢复前会备份当前资料库。恢复后将切换到新的本机资料库并刷新界面，原资料库保留。新资料库不会自动同步。": [
+  "Your current library will be backed up and kept. The app will reload with a new local library. Sync will be off.",
+  "現在のライブラリをバックアップし、元のデータも保持します。新しいローカルライブラリに切り替え、画面を再読み込みします。自動同期は無効です。"
+ ],
+ "请先结束专注计时。如需同步，请使用新的空文件夹。": [
+  "End any focus timer first. To sync, use a new empty folder.",
+  "集中タイマーを終了してください。同期には新しい空のフォルダーを使用してください。"
+ ],
+ "已核对备份，切换到恢复后的资料库": [
+  "I checked this backup and want to switch to the restored library.",
+  "バックアップを確認しました。復元したライブラリに切り替えます。"
+ ],
+ "正在恢复…": [
+  "Restoring…",
+  "復元中…"
+ ],
+ "确认恢复": [
+  "Restore",
+  "復元する"
+ ],
+ "备份完整性检查失败。": [
+  "Backup integrity check failed.",
+  "バックアップの整合性を確認できませんでした。"
+ ],
+ "无法识别备份名称。": [
+  "Unrecognized backup name.",
+  "バックアップ名を認識できません。"
+ ],
+ "升级前备份失败，未升级资料库。": [
+  "Backup failed. The library was not upgraded.",
+  "バックアップが失敗したため、ライブラリを更新しませんでした。"
+ ],
+ "请选择本机备份列表中的文件。": [
+  "Choose a file from the local backup list.",
+  "ローカルバックアップの一覧からファイルを選択してください。"
+ ],
+ "资料库版本较新，请使用更新的知行打开。": [
+  "Use a newer version of Zhixing to open this library.",
+  "より新しい知行でこのライブラリを開いてください。"
+ ],
+ "备份或本机数据已变化，请重新预览。": [
+  "The backup or local data changed. Preview it again.",
+  "バックアップまたはローカルデータが変更されました。再度プレビューしてください。"
+ ],
+ "恢复前备份失败，未切换资料库。": [
+  "Backup failed. Your current library is still active.",
+  "バックアップに失敗したため、ライブラリを切り替えませんでした。"
+ ],
+ "无法预览备份。": [
+  "Unable to preview the backup.",
+  "バックアップをプレビューできません。"
+ ],
+ "无法完成恢复，请重试。": [
+  "Could not restore. Try again.",
+  "復元できませんでした。もう一度お試しください。"
+ ],
+ "资料库已变化，请重新打开知行。": [
+  "The library changed. Reopen Zhixing.",
+  "ライブラリが変更されました。知行を開き直してください。"
+ ],
+ "单次更改过大，未加入同步队列。请缩短超长备注后重试。": [
+  "This change is too large to sync. Shorten long notes and try again.",
+  "変更が大きすぎるため同期できません。長いメモを短くして再試行してください。"
+ ],
+ "正在等待同步分片，请确认 OneDrive 已下载完整。": [
+  "Waiting for all parts. Check that OneDrive has finished downloading.",
+  "同期データの受信待ちです。OneDriveのダウンロード完了をご確認ください。"
+ ],
+ "任务已添加到计划中": [
+  "Task added to Planned",
+  "タスクを予定に追加しました"
+ ],
+ "取消本次识别，保留原文": [
+  "Discard all suggestions and keep the original text",
+  "今回の認識を取り消し、入力した原文を残す"
+ ],
+ "到期预警": [
+  "Due soon alerts",
+  "期限前の警告"
+ ],
+ "提前天数": [
+  "Days in advance",
+  "何日前から表示するか"
+ ],
+ "即将到期": [
+  "Due soon",
+  "まもなく期限"
+ ],
+ "按截止日高亮项目，0 表示仅当天。已逾期的任务单独计数。": [
+  "Highlight projects by due date. Use 0 for today only. Overdue tasks count separately.",
+  "期限日を基準にプロジェクトを強調します。0 は当日のみです。期限切れのタスクは別に集計します。"
+ ],
+ "请输入 0 至 365 的整数": [
+  "Enter a whole number from 0 to 365.",
+  "0 から 365 までの整数を入力してください。"
+ ]
+}

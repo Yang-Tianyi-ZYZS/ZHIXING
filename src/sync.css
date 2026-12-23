@@ -1,0 +1,327 @@
+.projectIcon {
+  display: inline-flex;
+}
+.nav .projectIcon svg {
+  color: inherit;
+}
+.collapsed .nav .projectIcon {
+  display: inline-flex;
+}
+.menu:has(.danger) button:has(svg:first-child) {
+  gap: 11px;
+  justify-content: flex-start;
+}
+.menu button.danger {
+  border-top: 1px solid var(--line);
+  margin-top: 4px;
+  padding-block: 10px;
+}
+.menu button.danger:hover {
+  background: color-mix(in srgb, var(--danger) 8%, var(--content));
+}
+.context-dismiss {
+  z-index: 20;
+}
+.contextmenu {
+  position: fixed;
+  right: auto;
+  width: 190px;
+  z-index: 21;
+}
+.btn.destructive,
+.btn.destructive:hover {
+  background: var(--danger);
+  color: var(--button-text);
+  border-color: transparent;
+}
+.btn.destructive:hover {
+  filter: brightness(0.93);
+}
+.group-identity,
+.syncrow,
+.syncconfirm,
+.syncbadge,
+.conflictrow,
+.choices label {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  min-width: 0;
+}
+.group-identity > span,
+.cloudmark {
+  display: grid;
+  place-items: center;
+  background: var(--soft);
+  border-radius: 12px;
+  width: 42px;
+  height: 42px;
+  flex: none;
+  color: var(--primary);
+}
+.group-identity b,
+.group-identity small,
+.syncname small,
+.syncpreview small,
+.choices small,
+.syncstats small {
+  display: block;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+.group-identity > div,
+.syncname,
+.choices label > div {
+  min-width: 0;
+  flex: 1;
+}
+.group-identity small,
+.syncname small,
+.syncpreview small,
+.choices small,
+.syncstats small {
+  margin-top: 3px;
+  color: var(--muted);
+}
+.grouptrash {
+  margin-bottom: 24px;
+}
+.grouptrash > .between {
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 13px 16px;
+  margin-block: 9px;
+}
+.choices {
+  display: grid;
+  gap: 9px;
+  min-width: 0;
+}
+.choices label {
+  padding: 13px 15px;
+  border-radius: 12px;
+  border: 1px solid var(--stroke);
+  cursor: pointer;
+  line-height: 1.6;
+}
+.choices label:has(:checked) {
+  border-color: var(--primary);
+  background: var(--soft);
+}
+.choices input,
+.syncconfirm input {
+  accent-color: var(--primary);
+  width: 16px;
+  height: 16px;
+  flex: none;
+  margin: 0;
+}
+.syncconfirm {
+  font-size: 0.8125rem;
+  line-height: 1.65;
+  align-items: flex-start;
+}
+.syncconfirm input {
+  margin-top: 3px;
+}
+.syncbadge {
+  gap: 6px;
+  color: var(--muted);
+  font-size: 0.75rem;
+}
+.syncbadge i {
+  width: 7px;
+  height: 7px;
+  background: currentColor;
+  border-radius: 50%;
+}
+.syncbadge.active {
+  color: var(--green);
+}
+.syncbadge.warn,
+.conflictrow,
+.syncwarning {
+  color: var(--orange);
+}
+.syncbox {
+  grid-template-columns: minmax(0, 1fr);
+  margin-top: 13px;
+  border: 1px solid var(--line);
+  border-radius: 15px;
+  padding: 18px 19px;
+  display: grid;
+  gap: 16px;
+  background: var(--light);
+}
+.syncsection {
+  scroll-margin-top: 20px;
+}
+.privacy-settings .switch {
+  flex-shrink: 0;
+}
+.privacy-settings label,
+.privacy-choices label {
+  cursor: pointer;
+}
+.privacy-settings > .between {
+  padding-top: 4px;
+  font-size: .9375rem;
+  font-weight: 600;
+}
+.privacy-tools {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.settings .privacy-settings [role=status] {
+  margin: 12px 0 0;
+}
+.privacy-dialog,
+.sync-confirm-dialog {
+  width: min(530px, 92vw);
+  max-height: 90vh;
+  overflow: auto;
+}
+.privacy-dialog .modalbody,
+.sync-confirm-dialog .modalbody {
+  grid-template-columns: minmax(0, 1fr);
+  line-height: 1.6;
+  gap: 13px;
+}
+.privacy-choices {
+  display: grid;
+  gap: 9px;
+  margin: 0;
+  padding: 10px 15px 15px;
+  min-width: 0;
+  border: 1px solid var(--stroke);
+  border-radius: 12px;
+}
+.privacy-choices legend {
+  font-size: .875rem;
+  font-weight: 600;
+  padding-inline: 5px;
+}
+.privacy-choices small {
+  color: var(--muted);
+}
+.privacy-dialog .actions,
+.sync-confirm-dialog .actions {
+  flex-wrap: wrap;
+}
+.sync-privacy {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  padding: 10px 13px;
+  border-radius: 10px;
+  background: var(--soft);
+  color: var(--muted);
+  line-height: 1.65;
+}
+.sync-privacy svg {
+  flex: none;
+  margin-top: 2px;
+  color: var(--primary);
+}
+.synccontrols,
+.synccontrols > .flex {
+  flex-wrap: wrap;
+}
+.synccontrols > .flex {
+  margin-left: auto;
+  justify-content: flex-end;
+}
+.sync-title {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 6px;
+}
+.sync-title small {
+  line-height: 1.55;
+}
+.sync-title input[aria-invalid="true"] {
+  border-color: var(--danger);
+}
+.cloudmark {
+  width: 46px;
+  height: 46px;
+  background: var(--wash);
+}
+.syncinput {
+  flex: 1;
+  border: 1px solid var(--stroke);
+  border-radius: 9px;
+  padding: 10px 11px;
+  min-width: 0;
+  width: 100%;
+  font-size: 0.8125rem;
+}
+.syncinput:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px var(--wash);
+}
+.syncstats {
+  display: grid;
+  grid-template-columns: 1.25fr 1fr 1fr;
+  gap: 12px;
+  font-size: 0.8125rem;
+  line-height: 1.75;
+  border-block: 1px solid var(--line);
+  padding-block: 12px;
+}
+.syncstats small {
+  font-size: 0.75rem;
+  margin: 0;
+}
+.syncpreview,
+.conflictrow,
+.syncwarning {
+  background: var(--soft);
+  border-radius: 11px;
+  padding: 13px 15px;
+  line-height: 1.65;
+  font-size: 0.8125rem;
+}
+.syncpreview b {
+  color: var(--primary);
+}
+.synctip,
+.synccontrols small {
+  color: var(--muted);
+  line-height: 1.7;
+}
+.syncwarning,
+.conflictrow {
+  background: color-mix(in srgb, var(--orange) 9%, var(--content));
+  overflow-wrap: anywhere;
+}
+.conflictrow span {
+  flex: 1;
+  text-align: left;
+}
+.conflictrow:hover {
+  box-shadow: inset 0 0 0 1px currentColor;
+}
+.variant {
+  white-space: pre-wrap;
+  max-height: 135px;
+  overflow: auto;
+  overflow-wrap: anywhere;
+}
+.modalbody:has(.choices, .syncinput, .syncpreview) {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 16px;
+  overflow-wrap: anywhere;
+}
+@media (max-width: 1020px) {
+  .syncbox {
+    padding: 13px;
+  }
+  .syncstats {
+    font-size: 0.75rem;
+  }
+  .syncrow {
+    gap: 10px;
+  }
+}

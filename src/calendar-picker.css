@@ -1,0 +1,135 @@
+.cal-filter .calendar-picker {
+  min-width: 0;
+}
+.calendar-picker .cp-trigger {
+  max-width: 100%;
+  gap: 6px;
+  padding: 5px 9px;
+  border-radius: 8px;
+  color: var(--text);
+  background: var(--sidebar);
+  font-size: .8125rem;
+}
+.cp-trigger svg, .cp-trigger b {
+  flex: none;
+  color: var(--primary);
+}
+.cp-trigger .cp-short {
+  display: none;
+}
+.cp-trigger b {
+  padding: 2px 6px;
+  border-radius: 20px;
+  font-size: .71rem;
+  font-weight: 600;
+  line-height: 1.25;
+  font-variant-numeric: tabular-nums;
+  background: var(--wash);
+}
+.cp-trigger:is(:hover, [aria-expanded="true"]) {
+  color: var(--primary);
+  background: var(--soft);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--primary) 30%, transparent);
+}
+.calendar-picker .cp-popup {
+  position: fixed;
+  z-index: 32;
+  width: min(17rem, 100vw - 16px);
+  max-height: calc(100dvh - 16px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 8px;
+  background: var(--content);
+  color: var(--text);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  box-shadow: var(--shadow), 0 10px 30px #14295118;
+  font-size: .85rem;
+}
+.cp-popup header,
+.cp-popup label,
+.cp-popup footer {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.cp-popup header {
+  justify-content: space-between;
+  padding: 0 2px 5px 10px;
+}
+.cp-popup label {
+  border-radius: 8px;
+  padding: .66rem 10px;
+  user-select: none;
+}
+.cp-popup label span:not(.dot) {
+  flex: 1;
+  overflow-wrap: anywhere;
+}
+.cp-popup label input {
+  width: 1rem;
+  height: 1rem;
+  flex: none;
+}
+.cp-popup label:is(:hover, :focus-within) {
+  background: var(--soft);
+}
+.cp-popup footer {
+  border-top: 1px solid var(--line);
+  margin-top: 6px;
+  padding-top: 7px;
+  gap: 5px;
+}
+.cp-popup footer button {
+  flex: 1;
+  font-size: .8rem;
+  padding: .5rem 4px;
+  color: var(--primary);
+  border-radius: 7px;
+}
+.cp-popup footer button[aria-disabled="true"] {
+  color: var(--muted);
+  cursor: default;
+}
+.cp-popup footer button[aria-disabled="false"]:hover {
+  background: var(--wash);
+}
+.cp-popup small {
+  display: block;
+  font-size: .75rem;
+  color: var(--orange);
+  padding: 5px 10px;
+}
+@media (max-width: 1050px) {
+  .calendar .cal-filter {
+    gap: 6px;
+  }
+  .calendar .cal-filter > select {
+    max-width: min(32%, 8rem);
+    padding-inline: 4px;
+    flex-shrink: 0;
+  }
+  .calendar .cal-filter > label {
+    gap: 5px;
+    white-space: nowrap;
+  }
+  .calendar-picker .cp-trigger {
+    gap: 4px;
+    padding-inline: 6px;
+  }
+  html:not(:lang(zh)) .cp-trigger .cp-title {
+    display: none;
+  }
+  html:not(:lang(zh)) .cp-trigger .cp-short {
+    display: block;
+  }
+}
+@media (max-width: 965px) {
+  html:not(:lang(zh)) .cal-filter > select,
+  html:not(:lang(zh)) .cp-trigger {
+    font-size: .75rem;
+  }
+  html:not(:lang(zh)) .cp-trigger > svg:first-child {
+    display: none;
+  }
+}

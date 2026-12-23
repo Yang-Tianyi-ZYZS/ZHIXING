@@ -1,0 +1,231 @@
+.focuspage {
+  display: flex;
+  flex: 1;
+  min-width: 0;
+}
+.focusmain {
+  flex: 1;
+  padding: clamp(20px, 4.5vh, 45px) var(--gutter);
+}
+.focusmain > p {
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 20px;
+}
+.focusbox {
+  text-align: center;
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  margin: auto;
+  max-width: 560px;
+  padding-top: 25px;
+  gap: 23px;
+}
+.focusbox > img {
+  margin-top: 60px;
+}
+.taskpick {
+  width: 100%;
+  padding: 13px 19px;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  background: var(--detail);
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  color: var(--primary);
+  margin-bottom: clamp(6px, 5vh, 75px);
+}
+.taskpick select {
+  flex: 1;
+  color: var(--text);
+  font-weight: 600;
+}
+.focusbox > span {
+  font-weight: 600;
+  color: var(--muted);
+}
+.duration {
+  font-size: clamp(56px, 9vh, 89px);
+  letter-spacing: -2px;
+  font-weight: 680;
+  line-height: 1.15;
+}
+.duration input {
+  width: 150px;
+  text-align: center;
+  color: var(--primary);
+  background: var(--soft);
+  border-radius: 11px;
+}
+.duration small {
+  font-size: 1rem;
+  margin-left: 13px;
+  letter-spacing: 0;
+}
+.presets {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+  align-self: stretch;
+}
+.presets .btn {
+  min-height: 40px;
+}
+.btn.wide {
+  width: 80%;
+  min-height: 54px;
+  gap: 14px;
+  font-size: 1rem;
+  border-radius: 12px;
+  margin-top: 15px;
+}
+.focusprefs {
+  padding-block: clamp(22px, 4.5vh, 45px);
+  width: clamp(265px, 27vw, 410px);
+}
+.focusprefs p {
+  font-size: 0.8125rem;
+  margin-bottom: 21px;
+}
+.pref {
+  min-height: 58px;
+  font-size: 0.84375rem;
+  border-bottom: 1px solid var(--line);
+}
+.pref input[type="number"] {
+  text-align: center;
+  width: 68px;
+  font-weight: 600;
+  background: var(--content);
+}
+.switch {
+  appearance: none;
+  background: var(--stroke);
+  width: 37px;
+  height: 21px;
+  position: relative;
+  border-radius: 15px;
+  transition: background 0.2s;
+}
+.switch:checked {
+  background: var(--primary);
+}
+.switch:after {
+  content: "";
+  width: 15px;
+  height: 15px;
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  background: var(--content);
+  border-radius: 100%;
+  transition: transform 0.18s;
+  box-shadow: 0 1px 3px #0002;
+}
+.switch:checked:after {
+  transform: translateX(16px);
+}
+.log {
+  padding: 9px 0;
+}
+.log small {
+  display: block;
+  margin-top: 5px;
+}
+.mini {
+  padding: 7px 11px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: var(--selected);
+  color: var(--primary);
+  border-radius: 9px;
+  font-weight: 600;
+}
+.mini .icon {
+  color: inherit;
+}
+.immersive {
+  --glow: #99b7ff;
+  --dial: #2c3c53;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  background: radial-gradient(ellipse at 50% 48%, #1b2940, #121b29 71%);
+  color: #f1f5ff;
+  width: 100%;
+  height: 100%;
+  padding: 32px 42px 48px;
+}
+.immersive header {
+  width: 100%;
+}
+.immersive header button,
+.immersive small,
+.dial span {
+  color: #b8c8df;
+}
+.immersive header .brand span {
+  font-size: 0.8125rem;
+  color: var(--glow);
+  padding: 2px 0 2px 15px;
+  margin-left: 8px;
+  border-left: 1px solid var(--dial);
+}
+.dial {
+  width: min(47vh, 410px);
+  aspect-ratio: 1;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 16px;
+}
+.dial svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.dial b {
+  font-size: clamp(16px, 2.5vh, 23px);
+  width: 68%;
+  text-align: center;
+}
+.dial strong {
+  font-size: clamp(52px, 8vh, 80px);
+  letter-spacing: -1px;
+  line-height: 1.25;
+  font-variant-numeric: tabular-nums;
+}
+.dialfoot {
+  text-align: center;
+}
+.dialfoot .btn {
+  height: 45px;
+  width: 158px;
+  background: #1e2a3d;
+  color: #eef3ff;
+  border-color: #4c5b73;
+  font-size: 0.9375rem;
+}
+.dialfoot .btn:first-child {
+  background: var(--glow);
+  color: #101e37;
+}
+.dialfoot .flex {
+  gap: 17px;
+  margin-bottom: 18px;
+}
+@media (max-width: 1050px) {
+  .presets {
+    gap: 6px;
+  }
+  .presets button.btn {
+    padding-inline: 5px;
+  }
+}

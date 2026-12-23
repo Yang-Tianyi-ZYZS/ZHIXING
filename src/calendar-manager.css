@@ -1,0 +1,136 @@
+/* Calendar and day panel */
+.heading .today-events {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+}
+.cal-personal-list { max-height: 30vh; overflow: auto; padding: 2px; }
+.cal-actions, .cal-personal, .cal-manage-link { margin-top: 10px; }
+.cal-actions { display: flex; flex-wrap: wrap; column-gap: 16px; row-gap: 5px; }
+.cal-actions button, .cal-manage-link { gap: 5px; color: var(--primary); font-size: .79rem; padding-block: 4px; }
+.cal-actions button:hover, .cal-manage-link:hover, .cm-link:hover, .cm-delete-link:hover { text-decoration: underline; }
+.cal-personal {
+  width: 100%; justify-content: flex-start; padding: 8px 9px; border-radius: 8px;
+  text-align: left; line-height: 1.45; background: var(--soft); font-size: .85rem;
+}
+.cal-personal:hover { background: var(--wash); }
+.cal-personal span { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.cal-personal span, .cal-personal small { text-overflow: ellipsis; overflow: hidden; white-space: nowrap; }
+.cal-personal small { display: block; color: var(--muted); font-size: .73rem; }
+.cal-mark.custom { color: color-mix(in srgb, var(--event-color) 25%, var(--text)); }
+.cal-dots { display: flex; gap: 2px; position: absolute; top: 28px; left: 9px; }
+.cal-dots .dot { width: 5px; height: 4px; }
+.cp-personal { border-top: 1px solid var(--line); padding-top: 7px; max-height: 28vh; overflow: auto; }
+.cp-personal > small { padding: 0 10px; color: var(--muted); }
+.cp-popup .cp-manage {
+  width: 100%; justify-content: flex-start; padding: 9px 10px; border-radius: 7px;
+  font-weight: 600; color: var(--primary); background: var(--soft);
+}
+.cp-manage svg:last-child { margin-left: auto; }
+.cp-popup .cp-manage:hover { background: var(--wash); }
+/* Local calendar manager */
+dialog.calendar-manager { width: min(36rem,94vw); max-height: 93vh; overflow: auto; }
+dialog.calendar-manager:is(.cm-list,.cm-import) { width: min(53rem,94vw); }
+.calendar-manager .modalbody { gap: 16px; padding: 20px 23px 16px; grid-template-columns: minmax(0,1fr); }
+.calendar-manager h2 { font-size: 1.16rem; }
+.calendar-manager h3 { margin: 0; font-size: 1.01rem; }
+.calendar-manager small, .calendar-manager p { font-size: .795rem; line-height: 1.55; color: var(--muted); }
+.cm-layout { display: grid; grid-template-columns: minmax(145px,25%) minmax(0,1fr); height: clamp(285px,53vh,480px); }
+.cm-layout.cm-first { grid-template-columns: 1fr; height: 280px; }
+dialog.calendar-manager.cm-list:has(.cm-first) { width: min(35rem,94vw); }
+.cm-first .cm-empty { padding: 0; }
+.cm-rail {
+  padding: 14px 10px 10px; display: flex; flex-direction: column; min-height: 0;
+  background: var(--sidebar); border-radius: 13px; gap: 4px;
+}
+.cm-rail > strong { padding: 0 10px 7px; font-size: .78rem; color: var(--muted); }
+.cm-rail .cm-list { overflow: auto; flex: 1; min-height: 0; }
+.cm-rail button {
+  color: var(--primary); font-size: .83rem; width: 100%; justify-content: flex-start;
+  padding: 10px; text-align: left; font-weight: 550; border-radius: 8px;
+}
+.cm-rail .cm-list button { color: var(--text); font-weight: 450; }
+.cm-list button .clip { flex: 1; }
+.cm-rail button:hover, .cm-rail button[aria-pressed=true] { background: var(--wash); }
+.cm-rail button[aria-pressed=true] { color: var(--primary); font-weight: 600; }
+.cm-rail .cm-list small { font-size: .73rem; }
+.cm-empty, .cm-pane { min-height: 0; min-width: 0; display: flex; flex-direction: column; padding-left: 21px; gap: 13px; }
+.cm-empty { justify-content: center; align-items: center; text-align: center; }
+.cm-pane > .cm-empty { flex: 1; padding-left: 0; }
+.cm-empty > svg { color: var(--primary); }
+.cm-bar, .cm-pages, .cm-actions, .cm-search, .cm-colors, .cm-preview, .cm-success, .cm-privacy {
+  display: flex; align-items: center; gap: 9px;
+}
+.cm-bar > strong { flex: 1; font-size: 1rem; }
+.cm-bar .icon { width: 1.8rem; height: 1.8rem; }
+.cm-search, .cm-field :is(input,select), .cm-field > select {
+  border: 1px solid var(--stroke); background: var(--light); border-radius: 8px;
+  font-size: .85rem; padding: 9px 11px; width: 100%; color: var(--text); min-height: 2.35rem;
+}
+.cm-search { color: var(--muted); background: var(--soft); border-color: transparent; }
+.cm-search input { flex: 1; color: var(--text); }
+.cm-search:focus-within, .cm-field :is(input,select):focus {
+  border-color: var(--primary); box-shadow: 0 0 0 3px var(--wash);
+}
+.cm-rows { min-height: 0; overflow: auto; }
+.cm-pane .cm-rows { flex: 1; }
+.cm-entry {
+  display: grid; grid-template-columns: 6.2em minmax(0,1fr) 6em 6.3em 15px;
+  gap: 8px; align-items: center; width: 100%; padding: 12px 6px; text-align: left;
+  border-bottom: 1px solid var(--line); font-size: .82rem;
+}
+.cm-entry strong { font-weight: 550; }
+.cm-entry time { font-size: .76rem; font-variant-numeric: tabular-nums; color: var(--muted); }
+.cm-entry > svg { color: var(--muted); }
+button.cm-entry:hover { background: var(--soft); border-radius: 6px; }
+.cm-entry [data-kind] { justify-self: start; border-radius: 6px; padding: 3px 6px; font-size: .72rem; background: color-mix(in srgb,currentColor 9%,transparent); color: var(--ocean); }
+.cm-entry [data-kind=holiday] { color: var(--mint); }
+.cm-entry [data-kind=work] { color: var(--amber); }
+.cm-entry [data-kind=anniversary] { color: var(--violet); }
+.cm-pages { font-size: .78rem; justify-content: center; color: var(--muted); }
+.cm-pages button { padding: 4px; }
+.cm-privacy { color: var(--muted); font-size: .755rem; line-height: 1.45; border-top: 1px solid var(--line); padding-top: 12px; }
+.cm-privacy svg { flex: none; color: var(--mint); }
+.calendar-manager fieldset { display: grid; grid-template-columns: minmax(0,1fr); gap: 17px; border: 0; padding: 0; margin: 0; min-width: 0; }
+.cm-field { display: grid; gap: 7px; color: var(--muted); font-size: .79rem; font-weight: 550; min-width: 0; }
+.cm-field :is(input,select) { font-weight: 400; }
+.cm-fields { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 12px; }
+.cm-field select { padding-inline: 8px; }
+.cm-colors { gap: 10px; flex-wrap: wrap; }
+.cm-colors button { border-radius: 50%; width: 24px; height: 24px; color: white; }
+.cm-colors button[aria-pressed=true] { box-shadow: 0 0 0 2px var(--content), 0 0 0 4px var(--primary); }
+.cm-colors button[aria-pressed=true]:focus-visible { outline-offset: 6px; }
+.cm-colors input[type=color] { padding: 0 3px; width: 34px; height: 28px; min-height: 0; cursor: pointer; }
+.cm-actions { justify-content: flex-end; border-top: 1px solid var(--line); padding-top: 14px; }
+.cm-delete-link { margin-right: auto; color: var(--danger); font-size: .83rem; }
+.calendar-manager .btn.cm-danger { background: var(--danger); border-color: var(--danger); color: var(--button-text); }
+.cm-error, .cm-success, .cm-note { border-radius: 9px; padding: 10px 12px; font-size: .81rem; }
+.cm-error { background: color-mix(in srgb,var(--danger) 9%,transparent); color: var(--danger); }
+.cm-success { background: color-mix(in srgb,var(--mint) 8%,transparent); color: var(--mint); }
+.cm-note { background: var(--soft); }
+.cm-file { background: var(--soft); padding: 13px; border-radius: 10px; font-size: .8rem; flex-wrap: wrap; }
+.cm-file span { flex: 1; min-width: 6rem; }
+.cm-link { color: var(--primary); padding: 4px; font-weight: 550; font-size: .8rem; }
+.cm-import-fields { display: grid; grid-template-columns: 1fr 1.25fr; gap: 20px; }
+.cm-preview { gap: 14px; font-size: .8rem; color: var(--muted); flex-wrap: wrap; }
+.cm-preview button { padding: 7px 10px; border-radius: 7px; }
+.cm-preview button[aria-pressed=true] { color: var(--primary); background: var(--wash); font-weight: 600; }
+.cm-import .cm-rows { max-height: 25vh; }
+.cm-import .cm-entry { grid-template-columns: 7em minmax(0,1fr) 7em 8em; }
+.cm-example > .cm-entry { color: var(--muted); font-weight: 550; }
+.cm-example p { margin-top: 10px; }
+@media(max-height:720px) {
+  .calendar-manager .modalbody { padding: 14px 18px; gap: 10px; }
+  .calendar-manager fieldset { gap: 10px; }
+  .cm-file, .cm-entry { padding-block: 7px; }
+  .cm-import .cm-rows { max-height: 15vh; }
+}
+@media(max-width:1000px) {
+  .cm-bar { gap: 5px; }
+  .cm-pane { padding-left: 12px; }
+  .cm-entry { font-size: .76rem; grid-template-columns: 6em minmax(0,1fr) 5.6em 5.8em 14px; }
+  .cm-fields { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .cm-fields .cm-field:first-child { grid-column: 1/-1; }
+}

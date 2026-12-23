@@ -1,0 +1,2 @@
+# Use Cargo's portable default. The Windows release script sets CARGO_TARGET_DIR
+# outside OneDrive and remaps machine-specific paths for distribution.

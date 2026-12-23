@@ -1,0 +1,784 @@
+/* The title's hit area covers the row. Controls above it keep separate targets. */
+.taskline .tasktext:after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  cursor: pointer;
+  border-radius: 9px;
+}
+.taskline > .check,
+.taskline > .star,
+.taskline > .task-delete,
+.taskline > .btn {
+  position: relative;
+  z-index: 2;
+}
+.check:after,
+.taskline .star:after,
+.addsign:after {
+  content: "";
+  position: absolute;
+  inset: -8px;
+}
+.addsign {
+  position: relative;
+}
+.taskline .star:after {
+  inset: -4px;
+}
+.taskline .task-delete {
+  flex: 0 0 34px;
+  height: 34px;
+  margin-inline: -4px;
+  color: var(--faint);
+}
+.taskline .task-delete:is(:hover, :focus-visible) {
+  color: var(--danger);
+  background: color-mix(in srgb, var(--danger) 10%, var(--content));
+}
+.contextmenu .task-action {
+  gap: 11px;
+  justify-content: flex-start;
+}
+.taskline .check.done,
+.editor .check.done,
+.gname .check.done {
+  background: transparent;
+  border-color: transparent;
+  color: var(--green);
+}
+.check.done svg {
+  height: 20px;
+  width: 20px;
+  flex: none;
+}
+.nav[title="已完成"] svg {
+  stroke-width: 2.5;
+}
+.editor .option {
+  min-height: 44px;
+  padding-inline: 7px;
+  border-radius: 9px;
+}
+.editor .option:hover {
+  background: var(--wash);
+}
+.editor .option > select {
+  flex: 1;
+  height: 44px;
+  cursor: pointer;
+}
+.editor .icon,
+.editor .star {
+  width: 34px;
+  height: 34px;
+  flex-shrink: 0;
+}
+.editor .trash,
+.editor .link,
+.editor .subtle {
+  min-height: 34px;
+}
+.editor .edittitle input {
+  padding-block: 7px;
+}
+.editor .range input {
+  height: 28px;
+  cursor: pointer;
+}
+.edittools input:is([type="date"], [type="time"]),
+.tools input[type="date"] {
+  position: relative;
+  min-height: 34px;
+  cursor: pointer;
+}
+.edittools input::-webkit-calendar-picker-indicator,
+.tools input::-webkit-calendar-picker-indicator {
+  cursor: pointer;
+  padding: 6px;
+  margin: -4px;
+}
+.duechips {
+  gap: 5px;
+  flex-wrap: wrap;
+}
+.duechips .pill {
+  flex: auto;
+  padding: 6px;
+  line-height: 1.4;
+  min-height: 32px;
+  white-space: nowrap;
+}
+.duechips .pill[aria-pressed="true"],
+.duechips .pill:hover {
+  background: var(--primary);
+  color: var(--content);
+}
+.gname .clip {
+  align-self: stretch;
+  text-align: left;
+  justify-content: center;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+.gname .clip small {
+  display: block;
+  margin-top: 3px;
+  font-size: 0.6875rem;
+}
+.gname {
+  gap: 9px;
+}
+.gname .num {
+  cursor: text;
+}
+.gname .num input {
+  height: 100%;
+}
+.foldstep {
+  height: 100%;
+  margin: 0 -4px 0 -9px;
+  width: 21px;
+  color: var(--muted);
+  flex: none;
+}
+.foldstep:hover {
+  background: var(--wash);
+}
+.ganttrow.subrow {
+  height: 51px;
+}
+.subrow .gname {
+  padding-left: 38px;
+  position: relative;
+}
+.subrow .gname:before {
+  content: "";
+  position: absolute;
+  left: 20px;
+  top: 0;
+  width: 10px;
+  height: 50%;
+  border: solid var(--stroke);
+  border-width: 0 0 1px 1px;
+  border-bottom-left-radius: 5px;
+}
+.subrow .gbar {
+  height: 14px;
+  top: calc(50% - 7px);
+}
+.subrow .gname .clip {
+  font-size: 0.78125rem;
+}
+.gbar:before {
+  content: "";
+  position: absolute;
+  inset: -6px 0;
+}
+.gbar .handle {
+  height: calc(100% + 10px);
+  top: -5px;
+}
+.derived {
+  font-weight: 650;
+  color: var(--primary);
+  width: 57px;
+  min-height: 35px;
+  flex: none;
+  background: var(--soft);
+  border-radius: 8px;
+}
+.autoProgress {
+  font-size: 0.75rem;
+  color: var(--primary);
+  height: 30px;
+  gap: 4px;
+}
+.weighted,
+.stepmain,
+.stepopen,
+.stepvalues,
+.pname,
+.portpct,
+.archiveitem,
+.archivecard summary,
+.portlegend,
+.portlegend span {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.weighted {
+  margin-top: 9px;
+  font-size: 0.75rem;
+  color: var(--muted);
+}
+.weighted .meter,
+.archiveitem span {
+  flex: 1;
+}
+.weighted b,
+.stepopen strong {
+  font-size: 0.75rem;
+  color: var(--primary);
+}
+.stephelp {
+  display: block;
+  margin: 6px 0;
+  color: var(--muted);
+}
+.stepmain {
+  padding-inline: 4px;
+}
+.stepmain .check {
+  width: 17px;
+  height: 17px;
+}
+.stepopen {
+  min-height: 56px;
+  flex: 1;
+  justify-content: flex-start;
+  text-align: left;
+  gap: 5px;
+  padding: 7px 0;
+}
+.stepopen span {
+  flex: 1;
+  min-width: 0;
+}
+.stepopen b {
+  font-weight: 550;
+  overflow-wrap: anywhere;
+}
+.stepopen small {
+  display: block;
+  margin-top: 4px;
+  font-size: 0.6875rem;
+}
+.stepopen:hover b {
+  color: var(--primary);
+}
+.stepcard + .stepcard {
+  border-top: 1px solid var(--line);
+}
+.stepbox.edittools {
+  padding: 10px;
+  gap: 8px;
+}
+.stepbox .range {
+  margin: 0;
+}
+.stepvalues {
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+.stepvalues label {
+  gap: 3px;
+}
+.stepbox .stepvalues input {
+  width: 55px;
+  padding-inline: 4px;
+  text-align: center;
+}
+.step input,
+.step button {
+  min-height: 32px;
+}
+.languages {
+  margin: 0 0 20px;
+}
+.portfolio {
+  width: 100%;
+  min-width: 0;
+  container-type: inline-size;
+}
+.project-warnings {
+  margin: 0 0 18px;
+  padding: 12px 15px;
+  border: 1px solid var(--line);
+  background: var(--light);
+  border-radius: 12px;
+  font-size: .8125rem;
+  font-variant-numeric: tabular-nums;
+}
+.warning-toolbar,
+.warning-toolbar > .flex {
+  flex-wrap: wrap;
+}
+.warning-toolbar .switch {
+  flex: none;
+}
+.warning-days {
+  color: var(--muted);
+  margin-inline-start: 5px;
+}
+.warning-days input {
+  color: var(--text);
+  background: var(--content);
+  padding: 5px 6px;
+  text-align: center;
+  width: 3.4rem;
+  border: 1px solid var(--stroke);
+  border-radius: 7px;
+}
+.warning-days input:disabled {
+  opacity: .65;
+}
+.warning-days input[aria-invalid=true] {
+  border-color: var(--danger);
+}
+.project-warnings > small {
+  display: block;
+  margin-block-start: 6px;
+}
+.warning-count {
+  gap: 6px;
+  min-height: 32px;
+  padding: 4px 9px;
+  border-radius: 8px;
+  color: var(--danger);
+  font-weight: 550;
+}
+.warning-count:disabled {
+  color: var(--muted);
+  opacity: 1;
+}
+.warning-count:not(:disabled):hover,
+.warning-count[aria-expanded=true] {
+  background: color-mix(in srgb, var(--danger) 10%, var(--content));
+}
+.warning-tasks {
+  margin-top: 10px;
+  max-height: clamp(145px, 33vh, 320px);
+  background: var(--content);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+.warning-task {
+  width: 100%;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto 16px;
+  text-align: start;
+  gap: 12px;
+  padding: 10px 12px;
+  min-height: 61px;
+  box-shadow: inset 0 -1px var(--line);
+}
+.warning-task:hover {
+  background: var(--soft);
+}
+.warning-task b {
+  overflow-wrap: anywhere;
+  font-weight: 550;
+}
+.warning-task small {
+  margin-block-start: 3px;
+}
+.warning-task time {
+  color: var(--danger);
+  font-size: .75rem;
+}
+.warning-task svg {
+  color: var(--muted);
+}
+.portitem:focus-visible,
+.warning-task:focus-visible {
+  outline-offset: -2px;
+}
+.portitem.due-soon {
+  background: color-mix(in srgb, var(--danger) 6%, var(--content));
+  box-shadow: inset 4px 0 var(--danger);
+}
+.portitem.due-soon:hover {
+  background: color-mix(in srgb, var(--danger) 10%, var(--content));
+}
+.portitem.due-soon .pname b {
+  color: var(--danger);
+}
+.pname .project-due-counts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 3px 10px;
+  color: var(--danger);
+  font-size: .75rem;
+  font-weight: 550;
+}
+.project-due-counts span {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  overflow-wrap: anywhere;
+}
+@container (max-width: 620px) or (max-width: 34rem) {
+  .warning-task {
+    grid-template-columns: minmax(0, 1fr) 16px;
+    gap: 4px 12px;
+  }
+  .warning-task svg {
+    grid-column: 2;
+    grid-row: 1 / 3;
+  }
+  .warning-days {
+    margin-inline-start: 0;
+  }
+  .portfolio .porthead,
+  .portfolio .portitem {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+  .portfolio .porthead {
+    height: auto;
+    row-gap: 8px;
+    padding: 10px 0;
+  }
+  .portfolio .porthead > div,
+  .portfolio .portitem .plane {
+    grid-column: 1 / 3;
+    grid-row: 2;
+  }
+  .portfolio .portitem .plane {
+    min-height: 48px;
+    margin-inline: 10px;
+  }
+  .portfolio .portdates {
+    top: 0;
+    left: 0;
+  }
+  .portfolio .projectbar {
+    top: 24px;
+    height: 12px;
+  }
+  .portfolio .plane > small {
+    padding: 6px 12px;
+  }
+  .portfolio .porthead span {
+    justify-content: center;
+    min-width: 0;
+  }
+  .portfolio .porthead > b:last-child {
+    padding-inline: 10px;
+  }
+}
+@container (max-width: 25rem) {
+  .portfolio .portnav .seg {
+    max-width: 100%;
+  }
+  .portfolio .portnav .seg button {
+    padding-inline: 5px;
+    flex-shrink: 1;
+    white-space: normal;
+  }
+  .portfolio .portnav strong {
+    min-width: 0;
+  }
+  .portfolio .porthead > div:has(span:nth-child(12)) span:nth-child(even) {
+    visibility: hidden;
+  }
+}
+.portnav {
+  margin-bottom: 14px;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.portnav strong {
+  font-size: 0.875rem;
+}
+.portgrid {
+  border: 1px solid var(--line);
+  border-radius: 15px;
+  overflow: hidden;
+}
+.porthead,
+.portitem {
+  display: grid;
+  grid-template-columns: clamp(166px, 21vw, 265px) minmax(0, 1fr) 84px;
+  text-align: left;
+  width: 100%;
+}
+.porthead {
+  background: var(--sidebar);
+  height: 48px;
+  align-items: center;
+  color: var(--muted);
+  font-size: 0.75rem;
+}
+.porthead > b {
+  padding-left: 20px;
+}
+.porthead > b:last-child {
+  text-align: right;
+  padding-inline: 0 10px;
+}
+.porthead > div {
+  display: flex;
+  height: 100%;
+  align-items: center;
+}
+.porthead span {
+  flex: 1;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+  font-size: 0.6875rem;
+}
+.portitem {
+  min-height: 88px;
+  align-items: stretch;
+  border-top: 1px solid var(--line);
+  gap: 0;
+}
+.portitem:hover {
+  background: var(--light);
+}
+.pname {
+  min-width: 0;
+  padding: 13px 16px;
+}
+.pname > div {
+  min-width: 0;
+}
+.pname b,
+.pname small {
+  display: block;
+}
+.pname small {
+  margin-top: 5px;
+}
+.plane {
+  background-image: linear-gradient(to right, var(--line) 1px, transparent 1px);
+  border-right: 1px solid var(--line);
+  position: relative;
+  text-align: left;
+}
+.plane > i {
+  height: 100%;
+  border-left: 1px dashed var(--primary);
+  top: 0;
+  position: absolute;
+  opacity: 0.7;
+}
+.plane > small {
+  display: block;
+  padding: 32px 16px;
+}
+.portdates {
+  position: absolute;
+  top: 19px;
+  left: 10px;
+  font-size: 0.75rem;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+.projectbar {
+  position: absolute;
+  top: 44px;
+  border-radius: 7px;
+  height: 17px;
+  min-width: 4px;
+  max-width: 100%;
+  background: color-mix(in srgb, currentColor 19%, var(--content));
+}
+.projectbar > div {
+  background: currentColor;
+  height: 100%;
+  border-radius: inherit;
+}
+.portpct {
+  justify-content: flex-end;
+  padding-right: 12px;
+  gap: 6px;
+}
+.portpct svg,
+.portlegend {
+  color: var(--muted);
+}
+.portlegend {
+  font-size: 0.75rem;
+  gap: 18px;
+  margin-top: 19px;
+  flex-wrap: wrap;
+}
+.portlegend span {
+  gap: 6px;
+}
+.portlegend i {
+  background: var(--primary);
+  width: 19px;
+  height: 8px;
+  border-radius: 4px;
+}
+.portlegend span:first-child i {
+  opacity: 0.24;
+}
+.portlegend span:nth-child(3) i {
+  height: 14px;
+  width: 1px;
+  background: none;
+  border-left: 1px dashed var(--primary);
+}
+.portlegend small {
+  margin-left: auto;
+}
+.archivecard {
+  border-radius: 13px;
+  position: relative;
+  border: 1px solid var(--line);
+  padding: 0 17px;
+  margin: 12px 0;
+}
+.archivecard summary {
+  padding-right: 130px;
+  min-height: 68px;
+  cursor: pointer;
+}
+.archivecard summary small {
+  white-space: nowrap;
+}
+.archivecard[open] summary,
+.archivecard summary:hover {
+  color: var(--primary);
+}
+.archivecard details[open] summary > svg {
+  transform: rotate(90deg);
+}
+.archivecard > button {
+  position: absolute;
+  right: 15px;
+  top: 17px;
+}
+.archiveitem {
+  padding: 13px 6px;
+  border-top: 1px solid var(--line);
+}
+.archiveitem span {
+  overflow-wrap: anywhere;
+}
+.archiveitem .meter {
+  width: 80px;
+}
+.archiveitem b {
+  min-width: 37px;
+  text-align: right;
+  font-size: 0.75rem;
+}
+@media (max-width: 1040px) {
+  .porthead,
+  .portitem {
+    grid-template-columns: 163px minmax(0, 1fr) 70px;
+  }
+  .pname {
+    padding: 10px;
+  }
+  .porthead span {
+    font-size: 0.625rem;
+  }
+  .chartnav {
+    flex-wrap: wrap;
+    gap: 7px;
+  }
+}
+.stepbox .range input[type="range"] {
+  padding: 0;
+  background: transparent;
+  border: 0;
+}
+.notes textarea {
+  min-height: 68px;
+  field-sizing: content;
+}
+.pagehead:has(.projectprogress) {
+  flex-wrap: wrap;
+}
+.hasdetail .pagehead .projectprogress {
+  display: none;
+}
+.porthead {
+  gap: 0;
+}
+.porthead span {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  padding-left: 4px;
+}
+.nav .clip {
+  flex: 1;
+  text-align: left;
+}
+.nav .clip + small {
+  flex: none;
+}
+.nav svg,
+.projectIcon {
+  flex: none;
+}
+.sidebar footer .nav {
+  height: 35px;
+}
+@media (min-height: 731px) and (max-height: 860px) {
+  .sidebar .nav {
+    height: 34px;
+    margin-bottom: 1px;
+  }
+  .sidebar nav {
+    padding-bottom: 7px;
+    margin-bottom: 8px;
+  }
+  .search {
+    margin-top: 16px;
+    margin-bottom: 10px;
+  }
+  .sidebar footer {
+    padding-top: 7px;
+  }
+}
+@media (max-height: 730px) {
+  .sidebar .nav {
+    height: 31px;
+    margin-bottom: 0;
+  }
+  .sidebar nav {
+    padding-bottom: 5px;
+    margin-bottom: 6px;
+  }
+  .sidebar footer {
+    padding-top: 7px;
+  }
+}
+@media (max-width: 1050px) {
+  .porthead span {
+    padding-left: 0;
+  }
+  .gsummary {
+    gap: 6px;
+  }
+  .projectpage .legend span:last-child {
+    display: none;
+  }
+  .gantt .chartnav .seg button {
+    padding-inline: 8px;
+  }
+}
+html[lang="en"] .option > span {
+  max-width: 63%;
+}
+html[lang="en"] .stepvalues label {
+  font-size: 0.75rem;
+}
+html[lang="en"] .duechips .pill,
+html[lang="ja"] .duechips .pill {
+  font-size: 0.75rem;
+}
+html[lang="ja"] .editor .edithead .link {
+  font-size: 0.8125rem;
+}
+html[lang="ja"] .nav,
+html[lang="en"] .nav {
+  gap: 9px;
+  padding-inline: 10px;
+}
+html[lang="ja"] .btn,
+html[lang="en"] .btn {
+  white-space: nowrap;
+}

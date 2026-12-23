@@ -1,0 +1,23 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "Zhixing",
+  "mainBinaryName": "zhixing",
+  "bundle": {
+    "targets": ["deb"],
+    "category": "Productivity",
+    "shortDescription": "知行 · 个人待办与项目管理工具",
+    "resources": {
+      "icons/icon.ico": "Zhixing-Blue-050.ico",
+      "../LICENSE": "LICENSE.txt",
+      "../PRIVACY.md": "PRIVACY.md",
+      "../public/lucide-LICENSE.txt": "lucide-LICENSE.txt",
+      "../THIRD_PARTY_NOTICES.txt": "THIRD_PARTY_NOTICES.txt",
+      "../THIRD_PARTY_LINUX.txt": "THIRD_PARTY_LINUX.txt"
+    },
+    "linux": {
+      "deb": {
+        "depends": ["libxdo3", "zenity", "fontconfig", "xdg-utils"]
+      }
+    }
+  }
+}
