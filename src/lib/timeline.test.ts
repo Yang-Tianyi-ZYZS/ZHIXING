@@ -2,10 +2,12 @@ import { describe, expect, it } from "vitest";
 import type { ChartRow } from "./timeline";
 import {
   axisDate,
+  dailyView,
   dateAt,
   deadlineChange,
   headerTicks,
   projectSpan,
+  projectView,
   rangeLength,
   timelinePresets,
   timelineWindow,
@@ -16,6 +18,20 @@ import { days, move } from "./dates";
 const now = "2026-12-26";
 
 describe("custom timeline window", () => {
+  it("starts in daily zoom when opening, clearing or discarding an invalid range", () => {
+    for (const range of [undefined, null, { first: "2026-12-20", last: "2026-12-01" }]) {
+      expect(dailyView(range)).toEqual({ zoom: "day", target: "" });
+    }
+  });
+  it("opens a selected month at its first day and lets the user fit it manually", () => {
+    const range = timelinePresets(now).month;
+    const nav = dailyView(range);
+    expect(nav).toEqual({ zoom: "day", target: range.first, range });
+    const length = rangeLength(range);
+    const grid = timeScale(460, 1, nav.zoom, range, now, nav.target, length);
+    expect(grid).toMatchObject({ origin: range.first, viewDays: 10, col: 46 });
+    expect(timeScale(460, 1, "custom", range, now, nav.target, length).viewDays).toBe(length);
+  });
   it("uses calendar weeks, months, quarters and years, including leap days", () => {
     expect(timelinePresets("2028-02-29")).toEqual({
       week: { first: "2028-02-28", last: "2028-03-05" },
@@ -140,6 +156,57 @@ const task = {
   advance: 30,
   repeatRule: "",
 } as ChartRow;
+
+describe("automatic project timeline", () => {
+  const unscheduled = { ...task, planStart: null, planEnd: null, dueDate: null };
+  it("fits the earliest plan through the last deadline, in any task order", () => {
+    const rows = [
+      { ...task, planEnd: "2027-02-05" },
+      { ...unscheduled, dueDate: "2026-11-12" },
+      { ...unscheduled, dueDate: "2027-02-03" },
+      { ...unscheduled, planStart: "2026-12-01", completed: true },
+    ];
+    const range = { first: "2026-12-01", last: "2027-02-03" };
+    for (const project of [rows, rows.slice().reverse()]) {
+      const view = projectView(project, dailyView());
+      expect(view).toEqual({ zoom: "fit", target: range.first, range });
+      const length = rangeLength(view.range!);
+      const grid = timeScale(460, 1, view.zoom, range, now, view.target, length);
+      expect(grid).toMatchObject({ origin: range.first, viewDays: length, extent: 460 });
+    }
+  });
+  it("uses the full step span from summaries or details and skips recurring anchors", () => {
+    const recurring = { ...task, repeatRule: "weekly", dueDate: "2050-02-04" };
+    const first = "2025-12-20", last = "2029-05-01";
+    for (const row of [
+      { ...recurring, stepStart: first, stepEnd: last },
+      { ...recurring, steps: [{ planStart: first, planEnd: last }] } as ChartRow,
+    ]) {
+      expect(projectView([row], dailyView()).range).toEqual({ first, last });
+    }
+    for (const rows of [[], [unscheduled], [recurring]]) {
+      expect(projectView(rows, dailyView())).toEqual({ zoom: "day", target: "" });
+    }
+  });
+  it("falls back to available dates for partial and reversed schedules", () => {
+    const first = "2026-10-03", last = "2027-02-12";
+    const dates = (rows: ChartRow[]) => projectView(rows, dailyView()).range;
+    expect(dates([{ ...unscheduled, planStart: first }])).toEqual({ first, last: first });
+    expect(dates([{ ...unscheduled, planStart: first, planEnd: last }])).toEqual({ first, last });
+    expect(dates([{ ...unscheduled, dueDate: last }, { ...unscheduled, dueDate: first }])).toEqual({ first, last });
+    expect(dates([{ ...unscheduled, planStart: last, dueDate: first }])).toEqual({ first, last });
+  });
+  it("follows edits after zooming, preserves manual limits, and fits again after reset", () => {
+    const saved = dailyView(timelinePresets(now).month);
+    const rows = [{ ...task, dueDate: "2028-03-09" }];
+    const zoomed = { zoom: "week", target: now } as const;
+    expect(projectView([task], zoomed).range?.last).toBe(task.dueDate);
+    expect(projectView(rows, zoomed)).toMatchObject({ ...zoomed, range: { last: rows[0].dueDate } });
+    expect(projectView(rows, saved)).toBe(saved);
+    expect(projectView(rows, dailyView())).toMatchObject({ zoom: "fit", range: { last: rows[0].dueDate } });
+    expect(projectView(rows, dailyView({ first: "bad", last: now }))).toEqual(projectView(rows, dailyView()));
+  });
+});
 
 describe("project timeline deadlines", () => {
   it("preserves the existing plan, time and relative reminder when moving a deadline", () => {

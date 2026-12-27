@@ -257,15 +257,15 @@ fn create_task(
     list_id: Option<String>,
     in_today: Option<bool>,
     patch: Option<TaskPatch>,
+    steps: Option<Vec<steps::NewStep>>,
 ) -> AppResult<TaskDetail> {
-    lock_db(&state)?.atomic(|db| {
-        let t = db.create_task_in_list(&title, list_id.as_deref(), in_today.unwrap_or(false))?;
-        if let Some(p) = patch {
-            db.patch_task(&t.id, p)
-        } else {
-            Ok(t)
-        }
-    })
+    lock_db(&state)?.create_task_with_steps(
+        &title,
+        list_id.as_deref(),
+        in_today.unwrap_or(false),
+        patch,
+        steps.unwrap_or_default(),
+    )
 }
 
 #[tauri::command]
@@ -596,6 +596,7 @@ pub fn run() {
             list_today_tasks,
             create_today_task,
             complete_task,
+            schedule::jump_to_today,
             schedule_test_reminder,
             pending_test_reminder,
             acknowledge_close_hint,

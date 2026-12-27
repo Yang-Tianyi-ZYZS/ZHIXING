@@ -2,19 +2,20 @@ import { displayTime } from "./lib/regional";
 import { tr } from "./locale";
 import { useEffect, useMemo, useState, useRef, type CSSProperties, type ReactNode, type FormEvent } from "react";
 import { shares } from "./lib/project";
-import type { ListItem, TaskDetail, TaskPatch, StepItem, StepPatch } from "./api";
+import type { ListItem, NewStep, TaskDetail, TaskPatch, StepItem, StepPatch } from "./api";
 import { iso, localTime, previewTaskInput, short } from "./lib/dates";
-import { changePlanStart, oncePatch, recurringPatch, planError } from "./lib/taskSchedule";
+import { changePlanStart, oncePatch, recurringPatch, planError, type Schedule } from "./lib/taskSchedule";
 import { previewWeights, weightDraft } from "./lib/stepWeights";
+import { blankStep, prepareSteps, type StepDraft } from "./lib/newSteps";
 import { StepSubmission } from "./lib/edits";
 import type { RepeatOptions } from "./lib/recurrence";
-import { Check, Star, I, IconBtn, Field, Range, Progress, Modal } from "./ui";
+import { Check, Star, I, IconBtn, Field, Range, Progress, Modal, JumpToToday } from "./ui";
 import { TaskCalendar } from "./TaskCalendar";
 import { TaskNotes } from "./TaskNotes";
 import { TaskKind, RepeatFields, DateFields, DateInput, ReminderFields } from "./TaskScheduleFields";
 import "./task-editor.css";
 
-export type NewTask = (title: string, listId: string, patch: TaskPatch) => Promise<boolean>;
+export type NewTask = (title: string, listId: string, patch: TaskPatch, steps?: NewStep[]) => Promise<boolean>;
 
 function ProjectSelect({ lists, value, label, change }: {
   lists: ListItem[];
@@ -107,6 +108,9 @@ export function Composer({
     [manualRepeat, repeat] = useState<boolean>(),
     [list, listTo] = useState("");
   const [custom, customize] = useState<TaskPatch>({});
+  const [stepRows, setStepRows] = useState(() => [blankStep(0)]);
+  const [weightTarget, editWeights] = useState("");
+  const draft = useMemo(() => prepareSteps(stepRows), [stepRows]);
   const [recurrence, configure] = useState<Partial<RepeatOptions>>({});
   const [writing, write] = useState(false);
   const ref = useRef<HTMLInputElement>(null);
@@ -146,7 +150,7 @@ export function Composer({
   const change = (p: TaskPatch) => customize((v) => ({ ...v, ...p }));
   const issue = !repeating && planError(patch);
   const error = issue ? tr(issue)
-    : !repeating && patch.remindAt && patch.remindAt < localTime() ? tr("请选择未来的时间") : "";
+    : !repeating && patch.remindAt && patch.remindAt < localTime() ? tr("请选择未来的时间") : tr(draft.error);
   async function submit() {
     const input = value.trim();
     if (warn || error || !input || busy) return;
@@ -157,7 +161,7 @@ export function Composer({
       delete final.planEnd;
     }
     wait(true);
-    const ok = await save(parsed.title, listId, final);
+    const ok = await save(parsed.title, listId, final, draft.steps.length ? draft.steps : undefined);
     wait(false);
     if (ok && ref.current?.value === value) {
       set("");
@@ -168,6 +172,7 @@ export function Composer({
       repeat(undefined);
       configure({});
       customize({});
+      setStepRows([blankStep(0)]);
       listTo("");
       requestAnimationFrame(() => ref.current?.focus());
     }
@@ -261,6 +266,7 @@ export function Composer({
     repeat(undefined);
     configure({});
     customize({});
+    setStepRows([blankStep(0)]);
     listTo("");
     requestAnimationFrame(() => ref.current?.focus());
   }
@@ -294,6 +300,8 @@ export function Composer({
                 <ReminderFields task={patch} change={change} draft />
               </>
             )}
+            <StepDrafts rows={stepRows} count={draft.filled.length} busy={busy}
+              day={start} change={setStepRows} weights={() => editWeights(draft.filled[0].id)} />
             <TaskNotes value={custom.notes || ""} full={writing} toggle={write}
               draft={(notes) => change({ notes })} />
           </div>
@@ -313,8 +321,94 @@ export function Composer({
           {add}
         </footer>
       </form>
+      {weightTarget && (
+        <WeightEditor steps={draft.filled} focus={weightTarget} close={() => editWeights("")}
+          save={({ weights }) => {
+            if (weights) setStepRows(stepRows.map((s, i) => weights[i] ? { ...s, weight: weights[i].weight } : s));
+          }} />
+      )}
       {message}
     </TaskDialog>
+  );
+}
+
+function StepDrafts({ rows, count, day, busy, change, weights }: {
+  rows: StepDraft[];
+  count: number;
+  day: string;
+  busy: boolean;
+  change: (rows: StepDraft[]) => void;
+  weights: () => void;
+}) {
+  const [expanded, expand] = useState("");
+  const last = useRef<HTMLInputElement>(null);
+  function add() {
+    const tail = rows[rows.length - 1];
+    if (tail.title.trim() && Array.from(tail.title.trim()).length <= 300) {
+      change([...rows, blankStep(Number(tail.id) + 1)]);
+      expand("");
+    }
+    requestAnimationFrame(() => last.current?.focus());
+  }
+  function remove(id: string) {
+    const next = rows.filter((row) => row.id !== id);
+    change(next.length ? next : [blankStep(0)]);
+    if (expanded === id) expand("");
+  }
+  return (
+    <fieldset className="editblock draft-steps" disabled={busy} aria-label={tr("步骤")}>
+      <div className="between">
+        <div className="flex"><b>{tr("步骤")}</b>{count > 0 && <small>{count}</small>}</div>
+        {count > 0 && <button type="button" className="link edit-weights" onClick={weights}>
+          {tr("调整占比")}
+        </button>}
+      </div>
+      {rows.map((s, i) => {
+        const tail = i === rows.length - 1;
+        const open = expanded === s.id;
+        const update = (p: Partial<StepDraft>) => change(rows.map((item) => item === s ? { ...s, ...p } : item));
+        return (
+          <div key={s.id}>
+            <div className="step">
+              {tail ? (
+                <button type="button" title={tr("添加步骤")} onClick={add}><I name="Plus" /></button>
+              ) : <small>{i + 1}</small>}
+              <input ref={tail ? last : null} value={s.title}
+                aria-label={tail ? tr("添加步骤") : tr("步骤名称") + " " + (i + 1)}
+                placeholder={tr(tail ? "添加步骤" : "步骤名称")}
+                onChange={(e) => update({ title: e.target.value })}
+                onKeyDown={(e) => {
+                  if (e.key !== "Enter") return;
+                  e.preventDefault();
+                  if (e.nativeEvent.isComposing || e.keyCode === 229) return;
+                  if (tail) add();
+                  else e.currentTarget.blur();
+                }} />
+              {i < count && (
+                <>
+                  <button type="button" className={"icon " + (open || s.planStart ? "on" : "")}
+                    aria-expanded={open} title={tr("步骤排期")} aria-label={tr("步骤排期") + " · " + s.title}
+                    onClick={() => expand(open ? "" : s.id)}>
+                    <I name="CalendarPlus" size={17} />
+                  </button>
+                  <IconBtn name="X" label={tr("移除步骤") + " · " + s.title} onClick={() => remove(s.id)} />
+                </>
+              )}
+            </div>
+            {(s.planStart || s.weight !== null) && (
+              <small className="stephelp">
+                {stepScheduleLabel(s)}{s.weight !== null && <> {tr("· 占比")} {s.weight}%</>}
+              </small>
+            )}
+            {open && i < count && (
+              <div className="stepbox edittools">
+                <StepSchedule s={s} schedule={update} day={day} />
+              </div>
+            )}
+          </div>
+        );
+      })}
+    </fieldset>
   );
 }
 
@@ -326,6 +420,7 @@ type EditProps = {
   lists: ListItem[];
   save: (p: TaskPatch) => void;
   toggle: () => void;
+  jumpToToday?: () => void;
   focus: () => void;
   remove: () => void;
   close: () => void;
@@ -341,6 +436,7 @@ export function Detail({
   lists,
   save,
   toggle,
+  jumpToToday,
   focus,
   remove,
   close,
@@ -463,7 +559,10 @@ export function Detail({
             save(on ? recurringPatch(t) : oncePatch());
           }} />
           {repeating ? (
-            <RepeatFields task={t} change={(p) => save(recurringPatch(t, p))} />
+            <>
+              <RepeatFields task={t} change={(p) => save(recurringPatch(t, p))} />
+              {jumpToToday && <JumpToToday task={t} onClick={jumpToToday} />}
+            </>
           ) : (
             <TaskCalendar task={t} change={schedule} />
           )}
@@ -494,7 +593,7 @@ export function Detail({
 }
 
 function WeightEditor({ steps, focus, close, save, message }: {
-  steps: StepItem[];
+  steps: Pick<StepItem, "id" | "title" | "weight">[];
   focus: string;
   close: () => void;
   save: (p: StepPatch) => void | Promise<boolean>;
@@ -566,6 +665,50 @@ function WeightEditor({ steps, focus, close, save, message }: {
   );
 }
 
+function stepScheduleLabel(s: Schedule) {
+  return s.planStart
+    ? short(s.planStart) +
+      (s.planEnd && s.planEnd !== s.planStart ? " – " + short(s.planEnd) : "") +
+      (s.planFrom ? " " + displayTime(s.planFrom) + (s.planUntil ? "–" + displayTime(s.planUntil) : "") : "")
+    : tr("未排期");
+}
+
+function StepSchedule({ s, schedule, day, error }: {
+  s: Schedule;
+  schedule: (p: Pick<StepPatch, "planStart" | "planEnd" | "planFrom" | "planUntil">) => void;
+  day?: string;
+  error?: string;
+}) {
+  return (
+    <>
+      <label>
+        {tr("开始")}
+        <DateInput label={tr("步骤开始日期")} type="date" value={s.planStart}
+          save={(d) => schedule(changePlanStart(s, d))} />
+      </label>
+      <label>
+        {tr("结束")}
+        <DateInput label={tr("步骤结束日期")} type="date" min={s.planStart || ""} value={s.planEnd}
+          save={(d) => schedule({ ...(!s.planStart ? { planStart: d } : {}), planEnd: d || s.planStart || "" })} />
+      </label>
+      <div className="timepair">
+        <DateInput label={tr("步骤开始时刻")} type="time" value={s.planFrom}
+          save={(h) => schedule({ ...(!s.planStart && h ? changePlanStart(s, day || iso()) : {}),
+            planFrom: h, ...(!h ? { planUntil: "" } : {}) })} />
+        {tr("至")}
+        <DateInput label={tr("步骤结束时刻")} type="time" disabled={!s.planFrom}
+          value={s.planUntil} save={(h) => schedule({ planUntil: h })} />
+      </div>
+      {error && <small role="alert" className="danger">{error}</small>}
+      <button type="button" className="subtle"
+        disabled={!s.planStart && !s.planEnd && !s.planFrom && !s.planUntil}
+        onClick={() => schedule(changePlanStart(s, ""))}>
+        {tr("清除排期")}
+      </button>
+    </>
+  );
+}
+
 function Step({
   s,
   weight,
@@ -600,11 +743,7 @@ function Step({
           <span>
             <b className={s.done ? "strike" : ""}>{s.title}</b>
             <small>
-              {s.planStart
-                ? short(s.planStart) +
-                  (s.planEnd && s.planEnd !== s.planStart ? " – " + short(s.planEnd) : "") +
-                  (s.planFrom ? " " + displayTime(s.planFrom) + (s.planUntil ? "–" + displayTime(s.planUntil) : "") : "")
-                : tr("未排期")}{" "}
+              {stepScheduleLabel(s)}{" "}
               {tr("· 占比")} {+weight.toFixed(1)}%
             </small>
           </span>
@@ -649,30 +788,7 @@ function Step({
             </label>
           </div>
           <Range n={s.progress} save={(progress) => save({ progress })} />
-          <label>
-            {tr("开始")}
-            <DateInput label={tr("步骤开始日期")} type="date" value={s.planStart}
-              save={(d) => schedule(changePlanStart(s, d))} />
-          </label>
-          <label>
-            {tr("结束")}
-            <DateInput label={tr("步骤结束日期")} type="date" min={s.planStart || ""} value={s.planEnd}
-              save={(d) => schedule({ ...(!s.planStart ? { planStart: d } : {}), planEnd: d || s.planStart || "" })} />
-          </label>
-          <div className="timepair">
-            <DateInput label={tr("步骤开始时刻")} type="time" value={s.planFrom}
-              save={(h) => schedule({ ...(!s.planStart && h ? changePlanStart(s, iso()) : {}),
-                planFrom: h, ...(!h ? { planUntil: "" } : {}) })} />
-            {tr("至")}
-            <DateInput label={tr("步骤结束时刻")} type="time" disabled={!s.planFrom}
-              value={s.planUntil} save={(h) => schedule({ planUntil: h })} />
-          </div>
-          {error && <small role="alert" className="danger">{error}</small>}
-          <button type="button" className="subtle"
-            disabled={!s.planStart && !s.planEnd && !s.planFrom && !s.planUntil}
-            onClick={() => schedule(changePlanStart(s, ""))}>
-            {tr("清除排期")}
-          </button>
+          <StepSchedule s={s} schedule={schedule} error={error} />
         </div>
       )}
     </div>

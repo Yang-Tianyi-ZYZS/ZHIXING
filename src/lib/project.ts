@@ -1,6 +1,7 @@
 import type { TaskRow, StepItem, ListItem } from "../api";
 import { date, days, deadlineDate, iso, mean, move, overdue, mondayOf } from "./dates";
 import { defaultWarningDays } from "./projectWarnings";
+import { projectSpan } from "./timeline";
 export const nextMonday = (s = iso()) => move(mondayOf(s), 7);
 // 'line' is an insertion boundary measured in the original list.
 export function moveProject(ids: string[], id: string, line: number) {
@@ -46,14 +47,7 @@ export function projectsWithRange(
         if (overdue(t, now)) lateTasks.push(t);
         else if (through && due <= through) soonTasks.push(t);
       }
-      const dates = rows
-        .flatMap((t) => [
-          ...(t.repeatRule ? [] : [t.planStart, t.planEnd, t.dueDate]),
-          t.stepStart, t.stepEnd,
-          ...(t.steps || []).flatMap((s) => [s.planStart, s.planEnd]),
-        ])
-        .filter((d): d is string => !!d)
-        .sort();
+      const { first, last } = projectSpan(rows);
       return {
         list: l,
         total: rows.length,
@@ -63,8 +57,8 @@ export function projectsWithRange(
         soon: soonTasks.length,
         lateTasks,
         soonTasks,
-        start: dates[0],
-        end: dates[dates.length - 1],
+        start: first || undefined,
+        end: last || undefined,
       };
     });
 }

@@ -8,6 +8,18 @@ use crate::{
 use rusqlite::params;
 use serde::Deserialize;
 use std::collections::HashMap;
+use uuid::Uuid;
+
+#[derive(Deserialize)]
+#[serde(rename_all = "camelCase", deny_unknown_fields)]
+pub struct NewStep {
+    title: String,
+    weight: Option<i64>,
+    plan_start: Option<String>,
+    plan_end: Option<String>,
+    plan_from: Option<String>,
+    plan_until: Option<String>,
+}
 
 #[derive(Deserialize)]
 #[serde(deny_unknown_fields)]
@@ -124,6 +136,47 @@ fn percent(items: &[StepItem]) -> i64 {
 }
 
 impl Database {
+    pub fn create_task_with_steps(
+        &mut self,
+        title: &str,
+        list_id: Option<&str>,
+        in_today: bool,
+        patch: Option<TaskPatch>,
+        steps: Vec<NewStep>,
+    ) -> AppResult<TaskDetail> {
+        self.atomic(|db| {
+            let task = db.create_task_in_list(title, list_id, in_today)?;
+            let has_steps = !steps.is_empty();
+            if has_steps {
+                validate_weights(steps.iter().map(|s| s.weight))?;
+                let mut insert = db.conn.prepare(
+                    "INSERT INTO steps (id, task_id, title, done, sort_order, weight,
+                                        plan_start, plan_end, plan_from, plan_until)
+                     VALUES (?1, ?2, ?3, 0, ?4, ?5, ?6, ?7, ?8, ?9)",
+                )?;
+                for (i, step) in steps.into_iter().enumerate() {
+                    let title = validated_title(&step.title)?;
+                    let start = nonempty(step.plan_start);
+                    let end = nonempty(step.plan_end).or_else(|| start.clone());
+                    let from = nonempty(step.plan_from);
+                    let until = nonempty(step.plan_until);
+                    validate_plan(&start, &end, &from, &until)?;
+                    insert.execute(params![
+                        Uuid::new_v4().to_string(), task.id, title, i as i64 + 1,
+                        step.weight, start, end, from, until
+                    ])?;
+                }
+            }
+            // Apply progress after inserting all steps so an initial completion
+            // also covers the steps and any successor receives the full set.
+            match patch {
+                Some(p) => db.patch_task(&task.id, p),
+                None if has_steps => db.get_task(&task.id),
+                None => Ok(task),
+            }
+        })
+    }
+
     pub fn migrate_steps(&self) -> AppResult<()> {
         let legacy = !self.conn.query_row(
             "SELECT EXISTS(SELECT 1 FROM pragma_table_info('steps') WHERE name='progress')",

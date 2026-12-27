@@ -1,6 +1,6 @@
 # 知行 · 隐私说明
 
-适用于 Windows 和 Linux 桌面版 1.0.0。更新于 2026 年 12 月 23 日。
+适用于 Windows 和 Linux 桌面版 1.0.1。更新于 2026 年 12 月 27 日。
 
 ## 地区设置
 
@@ -21,7 +21,7 @@
 - 同步文件含项目、任务、备注、子步骤、日程、今天的选择、回收站、专注标题与时间、设备随机标识及删除标记。自定义日历、草稿和背景图不进入任务同步。同步文件为明文。能读取目录的人可以看到内容，有写权限的人可能使其他设备自动应用更改或删除。摘要校验用于发现数据不一致。请勿把该功能用于不受信任的目录。
 - OneDrive 等外部客户端可能按各自的设置上传目录，云端保留及共享取决于相应服务。暂停或断开不会清除历史文件、其他设备上的副本或云端版本。选择从云盘导入或向云盘导出也可能触发传输。
 - 系统提醒默认隐藏任务标题。可在「设置 → 隐私与本机数据」更改。关闭隐藏后，标题可能出现在锁屏、通知中心或投屏画面。设置仅影响该设备后续发送的通知。过往通知由系统管理。
-- Windows 缺少 WebView2 时，安装程序会尝试从微软下载。系统组件可能独立进行更新、安全检查或诊断。参见 [WebView2 数据和隐私](https://learn.microsoft.com/zh-cn/microsoft-edge/webview2/concepts/data-privacy) 和 [微软隐私声明](https://privacy.microsoft.com/zh-cn/privacystatement)。Linux 的运行库与系统软件更新由发行版和系统设置管理。
+- 知行不联网检查更新。Windows 安装程序只检查本机 WebView2 运行时，缺少时提示先离线安装。系统组件可能独立进行更新、安全检查或诊断。参见 [WebView2 数据和隐私](https://learn.microsoft.com/zh-cn/microsoft-edge/webview2/concepts/data-privacy) 和 [微软隐私声明](https://privacy.microsoft.com/zh-cn/privacystatement)。Linux 的运行库与系统软件更新由发行版和系统设置管理。
 
 ## 查阅、清理和恢复
 
@@ -35,7 +35,7 @@
 
 # Zhixing privacy notice
 
-Windows and Linux 1.0.0 · 23 December 2026
+Windows and Linux 1.0.1 · 27 December 2026
 
 Zhixing reads OS language, region, clock format, week start and time zone on your device. It does not use GPS or IP geolocation. Device settings stay local. The database and its backups may contain your time zone name. Workday rules saved on tasks sync with the tasks.
 
@@ -43,7 +43,7 @@ Zhixing requires no account. It processes tasks on your device and includes no d
 
 Folder sync is optional. Existing connections continue subject to local path checks. Use only an unshared local folder you control. Review the initial counts before connecting. **Sync files are plaintext.** They include task details, notes, schedules, trash, focus titles and times, random IDs and deletion markers. Local calendars, drafts and backgrounds stay out of task sync. Readers can see content. Writers can affect other devices, including deletions. Checksums do not authenticate writers. Cloud clients may upload selected files under their own policies. Disconnecting leaves history and copies in place.
 
-System notifications hide task titles by default. Changing this on a device affects future alerts only. Windows may download WebView2 during installation. OS components may update or send diagnostics independently. See [WebView2 privacy](https://learn.microsoft.com/en-us/microsoft-edge/webview2/concepts/data-privacy).
+System notifications hide task titles by default. Changing this on a device affects future alerts only. Zhixing does not check for updates online. The Windows installer requires a local WebView2 runtime and will prompt you to install it offline if missing. OS components may update or send diagnostics independently. See [WebView2 privacy](https://learn.microsoft.com/en-us/microsoft-edge/webview2/concepts/data-privacy).
 
 Use Settings to back up, restore, clear inactive local drafts or manage focus history. Emptying trash lets you keep focus history, strip all focus titles or clear all sessions in this workspace. Removing titles retains IDs, times, durations and completion state. Deletion retains IDs to prevent replay. Upgrade and sync all devices before using these actions. Unseen sessions, old queued batches, backups, historical files and cloud versions may still contain text. To prevent old queued content from leaving the device, disconnect before cleanup and start in a new empty folder with one cleaned library. Restoring creates a separate local copy. Uninstalling is not secure erasure. Check all copies before sharing a device or reporting an issue.
 
@@ -53,12 +53,12 @@ Use Settings to back up, restore, clear inactive local drafts or manage focus hi
 
 知行は、端末上でシステムの言語、地域、時刻形式、週の開始日とタイムゾーンを参照します。GPS や IP アドレスで位置を推定しません。端末設定は同期しません。データベースとバックアップにはタイムゾーン名が含まれる場合があります。タスクごとの営業日ルールはタスクと一緒に同期されます。
 
-Windows・Linux 1.0.0 · 2026 年 12 月 23 日
+Windows・Linux 1.0.1 · 2026 年 12 月 27 日
 
 登録は不要です。タスクは端末内で処理され、開発者によるデータ収集サーバー、広告、利用状況の解析やクラッシュの自動報告はありません。タスク、メモ、予定、ごみ箱、カレンダー、集中記録は上記の場所の SQLite に保存されます。下書き、タイマー、保存待ちの記録、背景画像や一部の設定は内蔵ブラウザーに保存され、SQLite のバックアップには含まれません。アプリ独自の暗号化はありません。端末のアカウントやディスクを保護してください。
 
 フォルダー同期は任意です。既存の接続はパスの確認後に継続します。自分だけが利用できるローカルフォルダーを選び、接続前に初期件数を確認してください。**同期ファイルは平文です。** タスクの詳細、メモ、予定、ごみ箱、集中時のタイトルや時刻、ランダムな識別子、削除情報が含まれます。個人カレンダー、下書き、背景画像は同期されません。閲覧権限があれば内容を読めます。書き込み権限があると他の端末のデータを変更・削除できる場合があります。チェックサムでは書き込み元を認証できません。外部のクラウドサービスがファイルをアップロードする場合があります。同期を解除しても履歴やコピーは残ります。
 
-システム通知では、初期設定でタスク名を非表示にします。変更はこの端末の今後の通知に適用されます。Windows ではインストール時に WebView2 をダウンロードする場合があります。OS による更新や診断情報の送信については [WebView2 のプライバシー](https://learn.microsoft.com/ja-jp/microsoft-edge/webview2/concepts/data-privacy) をご覧ください。
+システム通知では、初期設定でタスク名を非表示にします。変更はこの端末の今後の通知に適用されます。知行はオンラインで更新を確認しません。Windows 版のインストーラーは端末の WebView2 ランタイムを確認し、見つからない場合はオフラインでのインストールを案内します。OS による更新や診断情報の送信については [WebView2 のプライバシー](https://learn.microsoft.com/ja-jp/microsoft-edge/webview2/concepts/data-privacy) をご覧ください。
 
 設定からバックアップ、復元、未使用の下書きの削除、集中記録の管理ができます。ごみ箱を空にする際、現在のライブラリの集中記録を残す、全タイトルを消す、全記録を削除する、のいずれかを選べます。タイトルを消しても識別子、日時、時間、完了状態は残ります。削除後は再登録を防ぐため識別子を保持します。すべての端末を更新し同期してから操作してください。未受信の記録、送信待ちの旧データ、バックアップ、履歴、クラウドの旧版には原文が残る場合があります。送信を防ぐには先に同期を解除し、整理した一つのライブラリから新しい空のフォルダーで再開してください。復元時は別のライブラリが作成されます。アンインストールだけで完全に消去されるとは限りません。端末の譲渡や不具合の報告前に各コピーを確認してください。

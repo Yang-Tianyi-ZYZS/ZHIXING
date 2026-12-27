@@ -1,4 +1,28 @@
 {
+ "跳转到今天": [
+  "Jump to Today",
+  "今日にジャンプ"
+ ],
+ "跳过今天之前的未完成期次，按原规则排期并加入今天。": [
+  "Skip missed occurrences, keep the repeat schedule and add the task to Today.",
+  "昨日までの未完了分をスキップし、繰り返し設定を維持したまま今日に追加します。"
+ ],
+ "已跳过往期，已加入今天": [
+  "Skipped past occurrences and added to Today",
+  "過去の回をスキップし、今日に追加しました"
+ ],
+ "该任务已有下一期，请在下一期上操作。": [
+  "This task already has a next occurrence. Select it to continue.",
+  "次の回がすでにあります。次の回で操作してください。"
+ ],
+ "移除步骤": [
+  "Remove step",
+  "ステップを削除"
+ ],
+ "从今天移除": [
+  "Remove from Today",
+  "今日から外す"
+ ],
  "隐私与本机数据": [
   "Privacy and local data",
   "プライバシーとローカルデータ"
@@ -2867,9 +2891,9 @@
   "Progress",
   "進捗状況"
  ],
- "点击项目查看推进图": [
-  "Open a project to see its timeline",
-  "プロジェクトをクリックして進捗を表示"
+ "点击查看项目": [
+  "Click to open a project",
+  "クリックしてプロジェクトを開く"
  ],
  "查看归档项目和任务，取消归档后可继续编辑。": [
   "Review archived projects and tasks. Unarchive them to resume editing.",

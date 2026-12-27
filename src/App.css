@@ -771,6 +771,15 @@ nav {
 .taskpercent .meter {
   height: 5px;
 }
+.btn.task-jump {
+  color: var(--primary);
+  background: var(--soft);
+  border-color: transparent;
+}
+.detail-dates .task-jump {
+  width: 100%;
+  margin-bottom: 8px;
+}
 .suggest {
   border-top: 1px solid var(--line);
   margin-top: 19px;
@@ -790,6 +799,19 @@ nav {
 .suggest .taskline {
   min-height: 59px;
 }
+@container (max-width:620px) {
+  .taskline:has(.task-jump) .taskpercent .meter,
+  .taskline:has(.task-jump) .task-today span {
+    display: none;
+  }
+  .taskline:has(.task-jump) .taskpercent {
+    width: auto;
+  }
+  .taskline:has(.task-jump) .task-today {
+    width: 32px;
+    padding-inline: 0;
+  }
+}
 @container (max-width:495px) {
   .taskline {
     gap: 10px;
@@ -799,6 +821,13 @@ nav {
     width: auto;
   }
   .taskpercent .meter {
+    display: none;
+  }
+  .btn.small.task-today {
+    width: 32px;
+    padding-inline: 0;
+  }
+  .task-today span {
     display: none;
   }
   .tasktext b {

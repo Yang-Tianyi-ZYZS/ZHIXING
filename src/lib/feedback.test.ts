@@ -2,6 +2,27 @@ import { afterEach, expect, it, vi } from "vitest";
 
 afterEach(() => { vi.unstubAllGlobals(); vi.resetModules(); });
 
+it("remembers the last view for each project in each workspace across restarts", async () => {
+  const values = new Map<string, string>();
+  vi.stubGlobal("localStorage", {
+    getItem: (k: string) => values.get(k),
+    setItem: (k: string, v: string) => values.set(k, v),
+  });
+  const prefs = await import("../feedback");
+  expect(prefs.projectTab("one", "A")).toBe("gantt");
+  prefs.saveProjectTab("one", "A", "list");
+  prefs.saveProjectTab("one", "B", "list");
+  prefs.saveProjectTab("one", "B", "gantt");
+  vi.resetModules();
+  const again = await import("../feedback");
+  expect(again.projectTab("one", "A")).toBe("list");
+  expect(again.projectTab("one", "B")).toBe("gantt");
+  expect(again.projectTab("two", "A")).toBe("gantt");
+  vi.stubGlobal("localStorage", undefined);
+  again.saveProjectTab("two", "A", "list");
+  expect(again.projectTab("two", "A")).toBe("list");
+});
+
 it("persists task recognition independently of suggestions and completion sound", async () => {
   const values = new Map<string, string>();
   vi.stubGlobal("localStorage", {

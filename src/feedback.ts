@@ -1,4 +1,4 @@
-type Preference = "suggestions" | "completionSound" | "taskRecognition";
+type Preference = "suggestions" | "completionSound" | "taskRecognition" | `projectGantt.${string}.${string}`;
 const session = new Map<Preference, boolean>();
 function key(name: Preference) {
   return "zhixing.ui." + name;
@@ -20,6 +20,16 @@ export function setPreference(name: Preference, enabled: boolean) {
   } catch {
     // A locked WebView profile still supports session-only settings.
   }
+}
+
+export type ProjectTab = "gantt" | "list";
+
+export function projectTab(workspaceId: string, listId: string): ProjectTab {
+  return readPreference(`projectGantt.${workspaceId}.${listId}`) ? "gantt" : "list";
+}
+
+export function saveProjectTab(workspaceId: string, listId: string, tab: ProjectTab) {
+  setPreference(`projectGantt.${workspaceId}.${listId}`, tab === "gantt");
 }
 
 let context: AudioContext | undefined;

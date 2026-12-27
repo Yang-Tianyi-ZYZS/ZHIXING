@@ -229,12 +229,27 @@ export function Range({ n, save }: { n: number; save: (n: number) => void }) {
     </div>
   );
 }
+export function JumpToToday({ task, onClick }: { task: TaskRow | TaskDetail; onClick: () => void }) {
+  const busy = useContext(CompletionPreview).has(task.id);
+  return (
+    <button type="button" className="btn small task-jump" disabled={busy}
+      aria-label={tr("跳转到今天") + " " + task.title}
+      title={tr("跳过今天之前的未完成期次，按原规则排期并加入今天。")}
+      onClick={e => { if (e.detail < 2) onClick(); }}>
+      <I name="Repeat2" size={16} />
+      {tr("跳转到今天")}
+    </button>
+  );
+}
+
 export function TaskLine({
   task: t,
   selected,
   open,
   toggle,
   star,
+  toggleToday,
+  jumpToToday,
   action,
   onContextMenu,
   remove,
@@ -245,6 +260,8 @@ export function TaskLine({
   open: () => void;
   toggle: () => void;
   star: () => void;
+  toggleToday?: () => void;
+  jumpToToday?: () => void;
   action?: ReactNode;
   onContextMenu: MouseEventHandler<HTMLDivElement>;
   remove?: () => void;
@@ -313,6 +330,21 @@ export function TaskLine({
           <Progress value={t.progress} />
           {t.progress}%
         </span>
+      )}
+      {jumpToToday && <JumpToToday task={t} onClick={jumpToToday} />}
+      {toggleToday && (
+        <button
+          type="button"
+          className={"btn small task-today" + (t.inToday ? " chosen" : "")}
+          title={t.inToday ? tr("从今天移除") : tr("加入今天")}
+          aria-label={tr("加入今天") + " " + t.title}
+          aria-pressed={t.inToday}
+          disabled={done}
+          onClick={toggleToday}
+        >
+          <I name="Sun" size={16} fill={t.inToday} />
+          <span>{t.inToday ? tr("已加入") : tr("加入今天")}</span>
+        </button>
       )}
       {action ?? <Star task={t} toggle={star} />}
       {remove && (

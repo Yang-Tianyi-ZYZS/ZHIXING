@@ -21,10 +21,11 @@ import { useCalendars } from "./calendarPreferences";
 import { chartRows, progressAt, progressOrigin, useTaskOrder, type ReorderTasks } from "./lib/ganttRows";
 import {
   axisDate,
+  dailyView,
   dateAt,
   deadlineChange,
   headerTicks,
-  projectSpan,
+  projectView,
   rangeLength,
   timelinePresets,
   timelineWindow,
@@ -57,25 +58,22 @@ export function reschedule(t: TaskRow, kind: Kind, delta: number, start: string)
   if (kind === "start") return { planStart: move(a, Math.min(delta, days(a, b))) };
   return { planEnd: move(b, Math.max(delta, -days(a, b))) };
 }
-type Navigation = { zoom: Zoom; target: string; range?: TimelineRange };
-function initialView(key: string): Navigation {
+function initialView(key: string) {
   try {
-    const range = JSON.parse(localStorage.getItem(key) || "null");
-    if (typeof range?.first === "string" && typeof range.last === "string") {
-      if (rangeLength(range)) return { zoom: "custom", target: range.first, range };
-    }
+    return dailyView(JSON.parse(localStorage.getItem(key) || "null"));
   } catch {
     /* A missing or corrupt local preference must never block the chart. */
+    return dailyView();
   }
-  return { zoom: "day", target: "" };
 }
 
 // Keep step details scoped to the open project. The parent keys this component
 // by workspace and list. Filtering by keyword does not reload the step map.
-export function ProjectGantt({ listId, projectRows, ...props }: React.ComponentProps<typeof Gantt> & {
+export function ProjectGantt({ listId, ...props }: React.ComponentProps<typeof Gantt> & {
   listId: string;
   projectRows: TaskRow[];
 }) {
+  const { projectRows } = props;
   const [loaded, setLoaded] = useState<{ source: TaskRow[]; steps: Record<string, StepItem[]> }>();
   const [failure, fail] = useState("");
   const [attempt, retry] = useState(0);
@@ -100,6 +98,7 @@ export function ProjectGantt({ listId, projectRows, ...props }: React.ComponentP
 export function Gantt({
   rangeKey,
   rows,
+  projectRows = rows,
   reorder,
   step,
   open,
@@ -110,6 +109,7 @@ export function Gantt({
 }: {
   rangeKey: string;
   updating?: boolean;
+  projectRows?: TaskRow[];
   rows: TaskRow[];
   reorder?: ReorderTasks;
   step: (id: string, p: import("./api").StepPatch) => void;
@@ -122,7 +122,9 @@ export function Gantt({
   const { markFor } = useCalendars();
   const [active, setActive] = useState("");
   const [nav, setNav] = useState(() => initialView(rangeKey));
-  const { zoom, range } = nav;
+  // Resolve automatic bounds from the full project, never from search results.
+  // Only explicit ranges belong in nav, so edits can move either end.
+  const { zoom, range, target } = useMemo(() => projectView(projectRows, nav), [projectRows, nav]);
   const activeZoom = zoom === "custom" ? "fit" : zoom;
   const [position, setPosition] = useState({ physical: 0, exact: 0 });
   const [size, setSize] = useState({ width: 850, scale: 1 });
@@ -131,8 +133,8 @@ export function Gantt({
   const [drag, setDrag] = useState<Drag | null>(null);
   const [error, setError] = useState("");
   const sc = useRef<HTMLDivElement>(null);
-  const leftEdge = useRef(nav.target);
-  const appliedNav = useRef(nav);
+  const leftEdge = useRef(target);
+  const appliedNav = useRef({ nav, bounded: !!range });
   const anchor = useRef({ physical: -1, exact: 0 });
   const left = Math.round(Math.min(w * 0.52, (w < 730 ? 243 : 302) * scale));
   const [folded, fold] = useState<Set<string>>(new Set());
@@ -148,11 +150,10 @@ export function Gantt({
   const estimateRow = useMemo(() => (row: ChartRow) => (row.parent ? 52 : 60) * Math.max(1, scale), [scale]);
   const order = useTaskOrder(rows, reorder);
   const orderHint = tr("拖动排序，也可用 Alt + ↑ / ↓ 移动");
-  const span = useMemo(() => projectSpan(rows, now), [rows, now]);
   const available = Math.max(w - left, 1);
   const length = range ? rangeLength(range) : 0;
   const { origin, extent, col, viewDays } = timeScale(
-    available, scale, zoom, span, now, range?.first ?? nav.target, length,
+    available, scale, zoom, range ?? { first: now, last: now }, now, range?.first ?? target, length,
   );
   const viewport = (x: number) => timelineWindow(origin, extent, available, col, x, viewDays);
   const { first: start, last: finish, scroll, step: unit, max, value: slider } = viewport(position.exact);
@@ -166,12 +167,12 @@ export function Gantt({
   const focused = sorted.find((t) => t.id === active) || sorted[0];
   const contextRow = menu && sorted.find((t) => t.id === menu.id);
   const jumpTo = (target: string, next = zoom) => {
-    setNav({ zoom: next, target, range });
+    setNav({ ...nav, zoom: next, target });
     setMenu(undefined);
   };
   const choose = (next: Zoom) => {
     if (range) jumpTo(range.first, next === "fit" ? "custom" : next);
-    else if (next === "fit") jumpTo(move(span.first, -2), next);
+    else if (next === "fit") jumpTo(move(now, -2), next);
     else jumpTo(start, next);
   };
   function applyRange(range?: TimelineRange) {
@@ -184,8 +185,7 @@ export function Gantt({
       /* Session only. */
     }
     setMenu(undefined);
-    setNav(range ? { zoom: "custom", target: range.first, range }
-      : { zoom: "fit", target: move(span.first, -2) });
+    setNav(dailyView(range));
   }
   // Growing the viewport can clamp scrollLeft before ResizeObserver reports
   // the new width. That scroll event must not replace the user's start date.
@@ -208,10 +208,11 @@ export function Gantt({
   // Preserve the visible date if a newly scheduled task extends the range to the left.
   useLayoutEffect(() => {
     if (!measured()) return;
-    const target = (appliedNav.current === nav ? leftEdge.current : nav.target) || move(now, -3);
-    appliedNav.current = nav;
-    scrollToOffset(Math.min(extent - available, Math.max(0, days(origin, target) * col)));
-  }, [origin, col, nav, extent, available]);
+    const keepDate = appliedNav.current.nav === nav && appliedNav.current.bounded === !!range;
+    const startDate = (keepDate ? leftEdge.current : target) || move(now, -3);
+    appliedNav.current = { nav, bounded: !!range };
+    scrollToOffset(Math.min(extent - available, Math.max(0, days(origin, startDate) * col)));
+  }, [origin, col, nav, target, extent, available]);
   const jump = (amount: number) => {
     if (range) scrollToOffset(Math.max(0, Math.min(max, slider + amount)) * col);
     else jumpTo(move(start, amount));
@@ -658,7 +659,7 @@ export function Gantt({
         </div>
       </div>
       <div className="time-scroll" style={{ gridTemplateColumns: left + "px 1fr" }}>
-        <RangePicker first={range?.first ?? start} last={range?.last ?? finish} custom={!!range} apply={applyRange} />
+        <RangePicker first={range?.first ?? start} last={range?.last ?? finish} custom={!!nav.range} apply={applyRange} />
         {range && !max ? (
           <span className="range-fitted">
             {tr("已显示全部日期")}

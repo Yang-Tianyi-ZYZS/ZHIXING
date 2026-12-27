@@ -6,7 +6,7 @@ import { applyAppearance, normalizeMode, normalizeTheme } from "./theme";
 import { Badge, CompletionPreview, Empty, I, IconBtn, Modal, Progress, TaskLine, type IconName } from "./ui";
 import { compareDeadline, deadlineDate, iso, md, mean, move, occurs, overdue, pretty, scheduled, weekday } from "./lib/dates";
 import { useSyncNotice } from "./SyncPanel";
-import { belongsToToday, scheduleOf, scheduleUndo } from "./lib/edits";
+import { belongsToToday, overdueOccurrence, scheduleOf, scheduleUndo } from "./lib/edits";
 import { completedOn, compareTaskOrder } from "./lib/report";
 import { CalendarPreferences, useCalendars } from "./calendarPreferences";
 import { hasVolatileDrafts } from "./lib/noteDraft";
@@ -27,7 +27,7 @@ import { EmptyTrashDialog } from "./EmptyTrash";
 import { usePersonalization } from "./Personalize";
 import { ProjectNav } from "./ProjectNav";
 import "./sunlight.css";
-import { readPreference, setPreference, playCompletion } from "./feedback";
+import { readPreference, setPreference, playCompletion, projectTab, saveProjectTab, type ProjectTab } from "./feedback";
 import { RecoveryCenter, WorkspaceLoading } from "./Recovery";
 import { errorText, readWorkspace, WorkspaceSession, type Snapshot } from "./lib/recovery";
 
@@ -127,7 +127,7 @@ function Workspace({ data, opened, enter, publish }: {
     [matches, found] = useState<Set<string> | null>(null);
   const [selected, select] = useState(""),
     [detail, show] = useState<TaskDetail>();
-  const [tab, setTab] = useState<"list" | "gantt">("gantt");
+  const [tab, setTab] = useState<ProjectTab>("gantt");
   const [order, sort] = useState("default"),
     [menu, options] = useState(false);
   const [dialog, modal] = useState<Dialog>(null),
@@ -246,7 +246,11 @@ function Workspace({ data, opened, enter, publish }: {
     .sort()[0];
   const updates = useRef(Promise.resolve());
   const prev = useRef<Where>({ view: "today", listId: "" });
-  function navigate(v: View, id = "", type: "gantt" | "list" = "gantt") {
+  function chooseTab(next: ProjectTab) {
+    saveProjectTab(boot.workspaceId, listId, next);
+    setTab(next);
+  }
+  function navigate(v: View, id = "") {
     if (view !== "focus") prev.current = where;
     contextAt(undefined);
     jump({ view: v, listId: id });
@@ -254,7 +258,7 @@ function Workspace({ data, opened, enter, publish }: {
     search("");
     options(false);
     modal(null);
-    setTab(type);
+    if (v === "list") setTab(projectTab(boot.workspaceId, id));
     sort("default");
   }
   const go = (v: Nav) => navigate(v);
@@ -303,6 +307,26 @@ function Workspace({ data, opened, enter, publish }: {
       }
       await refreshTask(id).catch(e => failed(e, refreshSafe));
     });
+  }
+  const jumping = useRef(new Set<string>());
+  function jumpAction(t: TaskRow | TaskDetail) {
+    const expected = overdueOccurrence(t, today);
+    if (!expected) return;
+    return () => {
+      if (jumping.current.has(t.id) || completing.current.has(t.id)) return;
+      jumping.current.add(t.id);
+      updates.current = updates.current.then(async () => {
+        try {
+          const saved = await api.jumpToToday(t.id, expected);
+          const due = saved.dueDate;
+          notify(tr("已跳过往期，已加入今天") + (due && due > today ? " · " + pretty(due) + " " + tr("截止") : ""));
+        } catch (e) {
+          failed(e);
+        }
+        await refreshTask(t.id).catch(e => failed(e, refreshSafe));
+        jumping.current.delete(t.id);
+      });
+    };
   }
   function saveNotes(id: string, p: TaskPatch) {
     const write = updates.current.then(() => api.patchTask(id, p));
@@ -405,7 +429,7 @@ function Workspace({ data, opened, enter, publish }: {
     contextAt(undefined);
     void run(() => api.restoreTask(id), tr("任务已恢复"));
   }
-  const create: NewTask = async (title, id, p) => {
+  const create: NewTask = async (title, id, p, steps) => {
     const patch = { ...p };
     if (view === "important") patch.importance = 2;
     if (view === "planned" && !patch.repeatRule && !patch.planStart && !patch.dueDate && !patch.remindAt) {
@@ -417,7 +441,7 @@ function Workspace({ data, opened, enter, publish }: {
     // The create command applies the patch after setting today's membership.
     delete patch.inToday;
     const ok = await run(() =>
-      api.createTask(title, dest, inToday, patch),
+      api.createTask(title, dest, inToday, patch, steps),
     );
     if (ok) {
       modal(null);
@@ -655,6 +679,10 @@ function Workspace({ data, opened, enter, publish }: {
         open={() => view !== "trash" && select(selected === t.id ? "" : t.id)}
         toggle={() => view === "trash" ? restore(t.id) : void toggle(t)}
         star={() => patch(t.id, { importance: t.importance === 2 ? 1 : 2 })}
+        jumpToToday={view === "trash" ? undefined : jumpAction(t)}
+        toggleToday={view === "important" || view === "planned" || view === "all" || inProject
+          ? () => patch(t.id, { inToday: !t.inToday })
+          : undefined}
         hideList={!!listId || t.listId === inbox}
         action={
           view === "trash" ? (
@@ -1019,11 +1047,11 @@ function Workspace({ data, opened, enter, publish }: {
             {inProject && (
               <div className="projecttools between">
                 <div className="tabs">
-                  <button className={!chart ? "current" : ""} onClick={() => setTab("list")}>
+                  <button className={!chart ? "current" : ""} onClick={() => chooseTab("list")}>
                     <I name="List" size={16} />
                     {tr("列表")}
                   </button>
-                  <button className={chart ? "current" : ""} onClick={() => setTab("gantt")}>
+                  <button className={chart ? "current" : ""} onClick={() => chooseTab("gantt")}>
                     <I name="ChartGantt" size={16} />
                     {tr("推进图")}
                   </button>
@@ -1081,6 +1109,7 @@ function Workspace({ data, opened, enter, publish }: {
               lists={lists}
               save={(p) => patch(selected, p)}
               toggle={() => void toggle(selectedTask)}
+              jumpToToday={jumpAction(selectedTask)}
               focus={() => focus(selected)}
               remove={() => remove(selectedTask.id)}
               close={() => select("")}

@@ -1,6 +1,22 @@
 ; This hook file is included before the NSIS template defines MANUFACTURER.
 VIAddVersionKey "CompanyName" "杨天羿 (YANG TIANYI)"
 
+; Tauri's WebView2 section still reads the installed version in skip mode.
+; Leave the install directory untouched when the local runtime is missing.
+!macro NSIS_HOOK_PREINSTALL
+  ${If} $Webview2Version == ""
+  ${OrIf} $Webview2Version == "0.0.0.0"
+    StrCpy $0 "Install Microsoft Edge WebView2 Runtime offline before installing Zhixing."
+    ${If} $LANGUAGE = ${LANG_SIMPCHINESE}
+      StrCpy $0 "本机缺少 Microsoft Edge WebView2 运行时。请先离线安装该组件，再安装知行。"
+    ${ElseIf} $LANGUAGE = ${LANG_JAPANESE}
+      StrCpy $0 "先に Microsoft Edge WebView2 ランタイムをオフラインでインストールしてください。"
+    ${EndIf}
+    MessageBox MB_ICONSTOP|MB_OK "$0" /SD IDOK
+    Abort "$0"
+  ${EndIf}
+!macroend
+
 ; Give Windows a new icon key on a brand change, even when the executable path
 ; is unchanged. Preserve the user's shortcut target, arguments and AppUserModelID.
 !macro ZhixingRefreshIcon shortcut

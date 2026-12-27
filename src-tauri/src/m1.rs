@@ -801,6 +801,72 @@ mod tests {
     }
 
     #[test]
+    fn new_project_task_preserves_step_order_schedule_and_weights() {
+        with_temp_db(|| {
+            let mut db = Database::open().unwrap();
+            let project = db.create_list("发布", None).unwrap();
+            let steps = serde_json::from_value(serde_json::json!([
+                {"title": " 起草 ", "weight": 35, "planStart": "2090-02-09",
+                 "planFrom": "09:00", "planUntil": "10:00"},
+                {"title": "复核", "planStart": "2090-02-10", "planEnd": "2090-02-12"},
+                {"title": "提交"}
+            ])).unwrap();
+            let patch = TaskPatch {
+                plan_start: Some("2090-02-09".into()),
+                plan_end: Some("2090-02-09".into()),
+                notes: Some("备注".into()),
+                ..Default::default()
+            };
+            let task = db.create_task_with_steps(
+                "报告", Some(&project.id), true, Some(patch), steps,
+            ).unwrap();
+            assert_eq!(task.list_id, project.id);
+            assert!(task.in_today);
+            assert_eq!(task.notes, "备注");
+            assert_eq!(task.plan_start.as_deref(), Some("2090-02-09"));
+            assert_eq!(task.steps.len(), 3);
+            drop(db);
+            let mut db = Database::open().unwrap();
+            let tasks = db.project_steps(&project.id).unwrap();
+            let rows = &tasks[&task.id];
+            assert_eq!(rows[0].title, "起草");
+            assert_eq!(rows[0].plan_end.as_deref(), Some("2090-02-09"));
+            assert_eq!(rows[0].plan_from.as_deref(), Some("09:00"));
+            assert_eq!(rows[0].plan_until.as_deref(), Some("10:00"));
+            assert_eq!(rows[1].title, "复核");
+            assert_eq!(rows[1].plan_end.as_deref(), Some("2090-02-12"));
+            assert_eq!(rows[2].title, "提交");
+            assert!(rows[2].plan_start.is_none());
+            assert_eq!(db.toggle_step(&rows[0].id).unwrap().progress, 35);
+        })
+    }
+
+    #[test]
+    fn invalid_new_step_rolls_back_task_today_and_prior_steps() {
+        with_temp_db(|| {
+            let mut db = Database::open().unwrap();
+            for invalid in [
+                serde_json::json!({"title": "  "}),
+                serde_json::json!({"title": "超长".repeat(151)}),
+                serde_json::json!({"title": "占比", "weight": 100}),
+                serde_json::json!({"title": "日期", "planStart": "2090-02-09", "planEnd": "2090-02-08"}),
+                serde_json::json!({"title": "时间", "planStart": "2090-02-09", "planFrom": "10:00", "planUntil": "09:00"}),
+            ] {
+                let steps = serde_json::from_value(serde_json::json!([
+                    {"title": "起草"}, invalid
+                ])).unwrap();
+                assert!(db.create_task_with_steps("报告", None, true, None, steps).is_err());
+            }
+            for table in ["tasks", "today_selections", "steps"] {
+                let count: i64 = db.conn.query_row(
+                    &format!("SELECT COUNT(*) FROM {table}"), [], |r| r.get(0),
+                ).unwrap();
+                assert_eq!(count, 0, "{table}");
+            }
+        })
+    }
+
+    #[test]
     fn step_creation_and_rename_share_a_limit_but_legacy_steps_remain_usable() {
         with_temp_db(|| {
             let mut db = Database::open().unwrap();

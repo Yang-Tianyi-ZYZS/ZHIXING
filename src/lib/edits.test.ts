@@ -1,9 +1,25 @@
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
 import type { TaskPatch } from "../api";
-import { belongsToToday, scheduleUndo, StepSubmission } from "./edits";
+import { belongsToToday, overdueOccurrence, scheduleUndo, StepSubmission } from "./edits";
 import { clearNoteDrafts, NoteDraft } from "./noteDraft";
 
 const storage = new Map<string, string>();
+
+it("only offers to skip earlier, unfinished occurrences and respects the deadline over a reminder", () => {
+  const today = "2026-12-27", earlier = "2026-12-22";
+  const task = { repeatRule: "daily", dueDate: earlier, completed: false, planStart: null, planEnd: null,
+    remindAt: "2026-12-21T11:00" };
+  for (const repeatRule of ["daily", "weekly", "monthly:22", "weekdays", "workdays-cn", "workdays-jp"]) {
+    expect(overdueOccurrence({ ...task, repeatRule }, today)).toBe(earlier);
+  }
+  for (const change of [{ completed: true }, { repeatRule: "" }, { dueDate: today },
+    { dueDate: "2027-01-03" }, { dueDate: null, planStart: earlier, planEnd: today },
+    { dueDate: null, remindAt: null }]) {
+    expect(overdueOccurrence({ ...task, ...change }, today)).toBeUndefined();
+  }
+  expect(overdueOccurrence({ ...task, dueDate: null, planStart: earlier }, today)).toBe(earlier);
+  expect(overdueOccurrence({ ...task, dueDate: null }, today)).toBe("2026-12-21");
+});
 
 it("respects the final dates when composing on Today", () => {
   const now = "2026-12-22", next = "2026-12-23", prev = "2026-12-21";

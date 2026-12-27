@@ -1,4 +1,4 @@
-知行 / Zhixing 1.0.0
+知行 / Zhixing 1.0.1
 MIT License
 
 Copyright (c) 2026 杨天羿 (YANG TIANYI)

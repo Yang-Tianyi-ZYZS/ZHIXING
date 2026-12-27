@@ -3,6 +3,16 @@ import { date, days, iso, month, move, week } from "./dates";
 
 export type Zoom = "day" | "week" | "fit" | "custom";
 export type TimelineRange = { first: string; last: string };
+type TimelineNavigation = { zoom: Zoom; target: string; range?: TimelineRange };
+
+// A manually chosen range opens at the daily scale. An empty target means
+// the user has not panned or zoomed since opening or resetting this chart.
+export function dailyView(range?: TimelineRange | null): TimelineNavigation {
+  if (typeof range?.first === "string" && typeof range.last === "string" && rangeLength(range)) {
+    return { zoom: "day", target: range.first, range };
+  }
+  return { zoom: "day", target: "" };
+}
 
 export function timelinePresets(today: string) {
   const monday = week(today);
@@ -31,27 +41,50 @@ export function deadlineChange(row: ChartRow, dueDate: string): TaskPatch | unde
     : { dueDate: "", dueTime: "" };
 }
 
-export function projectSpan(rows: TaskRow[], now: string) {
-  let first = "",
-    last = "";
+function projectDates(rows: TaskRow[]) {
+  let first = "", last = "", firstPlan = "", lastDue = "";
   function include(value?: string | null) {
     if (!value) return;
     if (!first || value < first) first = value;
     if (!last || value > last) last = value;
   }
+  function plan(start?: string | null, end?: string | null) {
+    if (start && (!firstPlan || start < firstPlan)) firstPlan = start;
+    include(start);
+    include(end);
+  }
   for (const t of rows) {
     // Ignore legacy recurrence anchors. Independently planned steps still count.
     if (!t.repeatRule) {
-      include(t.planStart);
-      include(t.planEnd);
+      plan(t.planStart, t.planEnd);
+      if (t.dueDate && t.dueDate > lastDue) lastDue = t.dueDate;
       include(t.dueDate);
     }
-    for (const step of t.steps ?? []) {
-      include(step.planStart);
-      include(step.planEnd);
-    }
+    // Full-project summaries include the step bounds even when a search
+    // hides the task or the user has collapsed its steps.
+    plan(t.stepStart, t.stepEnd);
+    for (const step of t.steps ?? []) plan(step.planStart, step.planEnd);
   }
-  return { first: first || now, last: last || now };
+  return { first, last, firstPlan, lastDue };
+}
+
+export function projectSpan(rows: TaskRow[], fallback = "") {
+  const { first, last } = projectDates(rows);
+  return { first: first || fallback, last: last || fallback };
+}
+
+export function projectView(rows: TaskRow[], navigation: TimelineNavigation): TimelineNavigation {
+  if (navigation.range) return navigation;
+  const { first, last, firstPlan, lastDue } = projectDates(rows);
+  if (!first) return navigation;
+  // Without a start or deadline use the corresponding available date.
+  // If all deadlines precede the first plan, keep both ends in view.
+  const preferred = { first: firstPlan || first, last: lastDue || last };
+  const range = preferred.first <= preferred.last ? preferred : { first, last };
+  if (!rangeLength(range)) return navigation;
+  return navigation.target
+    ? { ...navigation, range }
+    : { zoom: "fit", target: range.first, range };
 }
 
 // Keep days as the unit for click / drag math even in a multi-year overview.

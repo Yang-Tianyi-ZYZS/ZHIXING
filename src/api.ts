@@ -101,6 +101,8 @@ export type StepPatch = Partial<{
   planFrom: string;
   planUntil: string;
 }>;
+export type NewStep = { title: string } &
+  Pick<StepPatch, "weight" | "planStart" | "planEnd" | "planFrom" | "planUntil">;
 export const editStep = (stepId: string, patch: StepPatch) =>
   write<TaskDetail>("edit_step", { stepId, patch });
 export const setLanguage = (language: string) => invoke<void>("set_language", { language });
@@ -211,6 +213,8 @@ export const bootstrap = () => invoke<BootstrapInfo>("bootstrap");
 export const listTodayTasks = () => invoke<TaskItem[]>("list_today_tasks");
 export const createTodayTask = (title: string) => write<TaskItem>("create_today_task", { title });
 export const completeTask = (taskId: string) => write<boolean>("complete_task", { taskId });
+export const jumpToToday = (taskId: string, expectedDate: string) =>
+  write<TaskDetail>("jump_to_today", { taskId, expectedDate });
 export const scheduleTestReminder = (delaySeconds = 60) =>
   write<ReminderJob>("schedule_test_reminder", { delaySeconds });
 export const pendingTestReminder = () => invoke<ReminderJob | null>("pending_test_reminder");
@@ -235,8 +239,8 @@ export const taskSummary = (taskId: string) => invoke<TaskRow | null>("task_summ
 export const projectSteps = (listId: string) => invoke<Record<string, StepItem[]>>("project_steps", { listId });
 export const searchTaskIds = (search: string) => invoke<string[]>("search_task_ids", { search });
 export const getTask = (taskId: string) => invoke<TaskDetail>("get_task", { taskId });
-export const createTask = (title: string, listId?: string, inToday?: boolean, patch?: TaskPatch) =>
-  write<TaskDetail>("create_task", { title, listId, inToday, patch });
+export const createTask = (title: string, listId?: string, inToday?: boolean, patch?: TaskPatch, steps?: NewStep[]) =>
+  write<TaskDetail>("create_task", { title, listId, inToday, patch, steps });
 export const patchTask = (taskId: string, patch: TaskPatch) =>
   write<TaskDetail>("patch_task", { taskId, patch });
 export const addStep = (taskId: string, title: string) =>

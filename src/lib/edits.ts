@@ -1,4 +1,14 @@
-import type { TaskPatch } from "../api";
+import type { TaskPatch, TaskRow } from "../api";
+
+type Occurrence = Pick<TaskRow, "repeatRule" | "completed" | "dueDate" | "planStart" | "planEnd" | "remindAt">;
+
+// Older recurring tasks can have only a plan or a reminder. An elapsed
+// reminder on the current day does not mean there is a day to skip.
+export function overdueOccurrence(task: Occurrence, today: string) {
+  if (task.completed || !task.repeatRule) return;
+  const day = task.dueDate || task.planEnd || task.planStart || task.remindAt?.slice(0, 10);
+  return day && day < today ? day : undefined;
+}
 
 // A parsed "today" flag can become stale after editing dates in the full
 // composer. Decide from the final schedule, including spans covering today.

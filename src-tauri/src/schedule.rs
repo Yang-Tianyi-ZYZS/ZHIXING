@@ -1,6 +1,7 @@
 use crate::{
-    db::{Database, ReminderJob, now_utc},
+    db::{Database, ReminderJob, now_utc, today_key},
     error::{AppError, AppResult},
+    m1::{TaskDetail, TaskPatch},
 };
 use chrono::{Datelike, Duration, Local, NaiveDate, NaiveDateTime, NaiveTime, SecondsFormat, Utc};
 use rusqlite::params;
@@ -192,22 +193,81 @@ fn next_interval(
     Ok(next - anchor)
 }
 
+fn repeat_anchor(task: &TaskDetail) -> AppResult<NaiveDate> {
+    day(task
+        .plan_start
+        .as_deref()
+        .or(task.due_date.as_deref())
+        .or_else(|| task.remind_at.as_deref()?.get(..10))
+        .ok_or_else(invalid)?)
+}
+
+// Unlike completion, skipping keeps today's occurrence even after its alert.
+// Preserve the offset between a legacy plan's start and its deadline.
+fn jump_interval(anchor: NaiveDate, rule: &str, elapsed: Duration) -> AppResult<Duration> {
+    let target = anchor.checked_add_signed(elapsed).ok_or_else(invalid)?;
+    let next = match rule {
+        "weekly" => return Ok(Duration::weeks((elapsed.num_days() + 6) / 7)),
+        rule if rule.starts_with("monthly:") => {
+            let previous = target
+                .with_day(1)
+                .and_then(|d| d.pred_opt())
+                .ok_or_else(invalid)?;
+            let candidate = next_day(previous, rule)?;
+            if candidate < target {
+                next_day(candidate, rule)?
+            } else {
+                candidate
+            }
+        }
+        _ => next_day(target.pred_opt().ok_or_else(invalid)?, rule)?,
+    };
+    Ok(next - anchor)
+}
+
+fn shifted_date(value: Option<String>, delta: Duration) -> AppResult<Option<String>> {
+    value
+        .map(|s| {
+            Ok(day(&s)?
+                .checked_add_signed(delta)
+                .ok_or_else(invalid)?
+                .to_string())
+        })
+        .transpose()
+}
+
+fn shifted_alert(value: Option<String>, delta: Duration) -> AppResult<Option<String>> {
+    value
+        .map(|s| {
+            Ok(stamp(&s)?
+                .checked_add_signed(delta)
+                .ok_or_else(invalid)?
+                .format("%Y-%m-%dT%H:%M")
+                .to_string())
+        })
+        .transpose()
+}
+
+#[tauri::command]
+pub fn jump_to_today(
+    state: tauri::State<crate::AppState>,
+    task_id: String,
+    expected_date: String,
+) -> AppResult<TaskDetail> {
+    let task = crate::lock_db(&state)?.jump_to_today(&task_id, &expected_date)?;
+    state.reminder.wake();
+    Ok(task)
+}
+
 impl Database {
     pub fn complete_with_status(&mut self, id: &str) -> AppResult<(bool, bool)> {
         self.atomic(|d| {
-            let existing = |db: &Database| -> AppResult<bool> {
-                Ok(db.conn.query_row(
-                    "SELECT EXISTS(SELECT 1 FROM tasks WHERE previous_id=?1)",
-                    [id],
-                    |r| r.get(0),
-                )?)
-            };
             if d.get_task(id)?.completed {
                 return Ok((false, false));
             }
-            let prior = existing(d)?;
+            let prior = d.has_successor(id)?;
             d.complete_task(id)?;
-            Ok((true, !prior && existing(d)?))
+            Ok((true, !prior && d.has_successor(id)?))
         })
     }
 
@@ -322,37 +382,80 @@ impl Database {
         Ok(self.conn.execute("UPDATE reminder_jobs SET status='missed' WHERE status='pending' AND kind LIKE 'task:%' AND fire_at<?1",[limit])?)
     }
 
-    pub fn repeat_next(&mut self, id: &str) -> AppResult<()> {
-        if self.conn.query_row(
+    fn has_successor(&self, id: &str) -> AppResult<bool> {
+        Ok(self.conn.query_row(
             "SELECT EXISTS(SELECT 1 FROM tasks WHERE previous_id=?1)",
             [id],
             |r| r.get::<_, bool>(0),
-        )? {
+        )?)
+    }
+
+    // Move the open occurrence in place. No artificial completions, new task
+    // IDs or reset step progress when several intervals have been missed.
+    fn jump_to_today(&mut self, id: &str, expected_date: &str) -> AppResult<TaskDetail> {
+        self.atomic(|db| {
+            let t = db.get_task(id)?;
+            let current = t.due_date.as_deref()
+                .or(t.plan_end.as_deref())
+                .or(t.plan_start.as_deref())
+                .or_else(|| t.remind_at.as_deref()?.get(..10));
+            let today = day(&today_key())?;
+            let due = day(expected_date)?;
+            if t.completed || t.repeat_rule.is_empty() || current != Some(expected_date)
+                || due >= today
+                || !db.conn.query_row(
+                    "SELECT EXISTS(SELECT 1 FROM tasks t JOIN lists l ON l.id=t.list_id
+                     WHERE t.id=?1 AND t.deleted_at IS NULL AND l.deleted_at IS NULL AND l.archived_at IS NULL)",
+                    [id], |r| r.get::<_, bool>(0),
+                )?
+            {
+                return Err(AppError::Message("时间设置已变更，已取消本次操作。".into()));
+            }
+            if db.has_successor(id)? {
+                return Err(AppError::Message("该任务已有下一期，请在下一期上操作。".into()));
+            }
+            let delta = jump_interval(repeat_anchor(&t)?, &t.repeat_rule, today - due)?;
+            let shift = |value| shifted_date(value, delta);
+            for step in t.steps {
+                if step.plan_start.is_some() || step.plan_end.is_some() {
+                    db.conn.execute(
+                        "UPDATE steps SET plan_start=?1, plan_end=?2 WHERE id=?3 AND task_id=?4",
+                        params![shift(step.plan_start)?, shift(step.plan_end)?, step.id, id],
+                    )?;
+                }
+            }
+            let task = db.patch_inner(id, TaskPatch {
+                plan_start: shift(t.plan_start)?,
+                plan_end: shift(t.plan_end)?,
+                due_date: shift(t.due_date)?,
+                remind_at: shifted_alert(t.remind_at, delta)?,
+                in_today: Some(true),
+                ..Default::default()
+            })?;
+            // Preserve the configured time for future periods, without replaying
+            // an elapsed reminder or immediately reporting it as missed.
+            db.conn.execute(
+                "UPDATE reminder_jobs SET status='cancelled'
+                 WHERE kind=?1 AND status='pending' AND fire_at<=?2",
+                params![format!("task:{id}"), now_utc()],
+            )?;
+            Ok(task)
+        })
+    }
+
+    pub fn repeat_next(&mut self, id: &str) -> AppResult<()> {
+        if self.has_successor(id)? {
             return Ok(());
         }
         let prev = self.get_task(id)?;
-        let base = prev
-            .plan_start
-            .as_deref()
-            .or(prev.due_date.as_deref())
-            .or_else(|| prev.remind_at.as_deref()?.get(..10))
-            .ok_or_else(invalid)?;
-        let anchor = day(base)?;
         let delta = next_interval(
-            anchor,
+            repeat_anchor(&prev)?,
             &prev.repeat_rule,
             prev.remind_at.as_deref(),
             Local::now().naive_local(),
         )?;
-        let shift = |d: Option<String>| -> AppResult<Option<String>> {
-            d.map(|v| Ok((day(&v)? + delta).to_string())).transpose()
-        };
-        let alert = prev
-            .remind_at
-            .map(|v| -> AppResult<String> {
-                Ok((stamp(&v)? + delta).format("%Y-%m-%dT%H:%M").to_string())
-            })
-            .transpose()?;
+        let shift = |value| shifted_date(value, delta);
+        let alert = shifted_alert(prev.remind_at, delta)?;
         let new_id = successor(id);
         if self.was_purged_task(&new_id)? {
             return Ok(());
@@ -369,6 +472,125 @@ impl Database {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn jump_keeps_the_first_matching_occurrence_on_or_after_today() {
+        for (rule, from, today, expected) in [
+            ("daily", "2021-01-01", "2026-12-19", "2026-12-19"),
+            ("weekdays", "2026-12-11", "2026-12-19", "2026-12-21"),
+            ("weekly", "2026-12-11", "2026-12-25", "2026-12-25"),
+            ("weekly", "2026-12-11", "2026-12-19", "2026-12-25"),
+            ("monthly:31", "2027-12-31", "2028-02-29", "2028-02-29"),
+            ("monthly:31", "2028-02-29", "2028-03-01", "2028-03-31"),
+            ("monthly:10", "2028-01-10", "2028-04-11", "2028-05-10"),
+            ("workdays-cn", "2026-02-02", "2026-02-14", "2026-02-14"),
+            ("workdays-cn", "2026-02-02", "2026-02-18", "2026-02-24"),
+            ("workdays-jp", "2026-04-01", "2026-05-04", "2026-05-07"),
+        ] {
+            let anchor = day(from).unwrap();
+            let delta = jump_interval(anchor, rule, day(today).unwrap() - anchor).unwrap();
+            assert_eq!(anchor + delta, day(expected).unwrap(), "{rule} {today}");
+        }
+    }
+
+    #[test]
+    fn jump_moves_one_open_task_and_its_steps_without_replaying_alerts() {
+        let _guard = crate::TEST_ENV.lock().unwrap_or_else(|e| e.into_inner());
+        let dir = std::env::temp_dir().join(format!("zhixing-jump-{}", Uuid::new_v4()));
+        unsafe { std::env::set_var("ZHIXING_DATA_DIR", &dir) };
+        let mut db = Database::open().unwrap();
+        unsafe { std::env::remove_var("ZHIXING_DATA_DIR") };
+        let today = day(&today_key()).unwrap();
+        let old = (today - Duration::days(9)).to_string();
+        let yesterday = (today - Duration::days(1)).to_string();
+        let before = (today - Duration::days(10)).to_string();
+        let id = db.create_task_in_list("Daily", None, false).unwrap().id;
+        let step = db.add_step(&id, "Step").unwrap().steps.remove(0);
+        db.update_step(
+            &step.id,
+            crate::steps::StepPatch {
+                plan_start: Some(before.clone()),
+                plan_end: Some(old.clone()),
+                progress: Some(42),
+                ..Default::default()
+            },
+        )
+        .unwrap();
+        db.patch_task(
+            &id,
+            TaskPatch {
+                due_date: Some(old.clone()),
+                due_time: Some("09:00".into()),
+                advance: Some(1440),
+                ..Default::default()
+            },
+        )
+        .unwrap();
+        assert!(db.jump_to_today(&id, &old).is_err()); // one-off
+        db.patch_task(
+            &id,
+            TaskPatch {
+                plan_start: Some(before.clone()),
+                plan_end: Some(old.clone()),
+                repeat_rule: Some("daily".into()),
+                ..Default::default()
+            },
+        )
+        .unwrap();
+        db.collect_missed().unwrap();
+        assert_eq!(db.alerts().unwrap().len(), 1);
+        assert!(db.jump_to_today(&id, &yesterday).is_err()); // stale date
+        db.conn
+            .execute_batch(
+                "CREATE TEMP TRIGGER fail_selection BEFORE INSERT ON today_selections
+             BEGIN SELECT raise(ABORT, 'simulated failure'); END;",
+            )
+            .unwrap();
+        assert!(db.jump_to_today(&id, &old).is_err());
+        let original = db.get_task(&id).unwrap();
+        assert_eq!(original.due_date.as_ref(), Some(&old));
+        assert_eq!(original.steps[0].plan_start, Some(before));
+        assert!(!original.in_today);
+        db.conn
+            .execute_batch("DROP TRIGGER fail_selection")
+            .unwrap();
+
+        let moved = db.jump_to_today(&id, &old).unwrap();
+        assert!(moved.in_today && !moved.completed);
+        assert_eq!(moved.progress, 42);
+        assert_eq!(moved.plan_start.as_ref(), Some(&yesterday));
+        assert_eq!(moved.due_date, Some(today.to_string()));
+        assert_eq!(moved.due_time.as_deref(), Some("09:00"));
+        assert_eq!(moved.remind_at, Some(format!("{yesterday}T09:00")));
+        assert_eq!(moved.steps[0].id, step.id);
+        assert_eq!(moved.steps[0].plan_start, Some(yesterday));
+        assert_eq!(moved.steps[0].plan_end, moved.due_date);
+        assert!(db.alerts().unwrap().is_empty());
+        assert_eq!(db.collect_missed().unwrap(), 0);
+        assert!(db.jump_to_today(&id, &old).is_err());
+        assert!(db.jump_to_today(&id, &today.to_string()).is_err());
+        let snapshot = db.task_snapshot().unwrap();
+        assert_eq!(snapshot.open.len(), 1);
+        assert!(snapshot.done.is_empty());
+
+        let other = db.create_task_in_list("Repeat", None, false).unwrap().id;
+        db.patch_task(
+            &other,
+            TaskPatch {
+                repeat_rule: Some("daily".into()),
+                due_date: Some(old.clone()),
+                ..Default::default()
+            },
+        )
+        .unwrap();
+        db.complete_task(&other).unwrap();
+        assert!(db.jump_to_today(&other, &old).is_err());
+        db.reopen_task(&other).unwrap();
+        assert!(db.jump_to_today(&other, &old).is_err()); // successor exists
+        drop(db);
+        let _ = std::fs::remove_dir_all(dir);
+    }
+
     #[test]
     fn japan_rule_skips_substitute_holidays_and_falls_back_to_weekdays() {
         assert_eq!(next_day(day("2026-05-01").unwrap(),"workdays-jp").unwrap(), day("2026-05-07").unwrap());

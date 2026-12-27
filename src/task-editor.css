@@ -690,6 +690,33 @@ dialog.editor.task-detail[open] {
 .task-detail .step:focus-within {
   border-bottom-color: var(--primary);
 }
+.task-builder .draft-steps {
+  min-width: 0;
+  margin: 0;
+  padding: 13px 0;
+  border: 0;
+  border-top: 1px solid var(--line);
+}
+.draft-steps .step {
+  gap: 6px;
+  color: var(--primary);
+}
+.draft-steps .step > :first-child {
+  width: 1.4em;
+  text-align: center;
+}
+.draft-steps .step > input {
+  min-width: 0;
+}
+.draft-steps .step .icon {
+  flex: none;
+}
+.draft-steps .step .icon:last-child:hover {
+  color: var(--danger);
+}
+.draft-steps .stepbox {
+  margin-top: 8px;
+}
 .task-detail .stepmain {
   padding-inline: 1px;
 }

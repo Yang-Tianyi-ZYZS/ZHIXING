@@ -182,7 +182,7 @@ export function Portfolio({
               <i />
               {tr("今天")}
             </span>
-            <small>{tr("点击项目查看推进图")}</small>
+            <small>{tr("点击查看项目")}</small>
           </div>
         </>
       )}
