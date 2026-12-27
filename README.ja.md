@@ -1,21 +1,33 @@
-# <img src="src-tauri/icons/128x128.png" alt="" width="42" height="42" align="absmiddle"> 知行 · Zhixing
+<h1 align="center">
+  <img src="src-tauri/icons/128x128.png" alt="" width="42" height="42" align="absmiddle">
+  知行 · Zhixing
+</h1>
 
-**今日の予定からプロジェクトの進み具合、一週間の振り返りまで。**
+<p align="center"><a href="README.md">简体中文</a> · <a href="README.en.md">English</a> · <strong>日本語</strong></p>
 
-知行は Windows と Linux で使える個人向けのタスク管理アプリです。アカウント登録は不要で、オフラインでも使えます。表示言語は日本語、簡体字中国語、英語から選べます。
+<p align="center">
+  <strong>プロジェクトごとのタスクを「今日」にまとめ、今週の進み具合をひと目で確認。</strong><br>
+  無料・オープンソース · 登録不要 · オフライン対応 · データは端末に保存
+</p>
 
-[简体中文](README.md) · [English](README.en.md) · **日本語**　|　[プライバシー](PRIVACY.md) · [セキュリティ](SECURITY.md)
+<p align="center">
+  <strong><a href="https://github.com/Yang-Tianyi-ZYZS/ZHIXING/releases/download/v1.0.0/Zhixing_1.0.0_x64-setup.exe">Windows 版をダウンロード (x64 .exe)</a></strong>
+  &nbsp; · &nbsp;
+  <strong><a href="https://github.com/Yang-Tianyi-ZYZS/ZHIXING/releases/download/v1.0.0/zhixing_1.0.0_amd64.deb">Linux 版をダウンロード (amd64 .deb)</a></strong><br>
+  インストーラーは未署名です。実行前に<a href="https://github.com/Yang-Tianyi-ZYZS/ZHIXING/releases/download/v1.0.0/SHA256SUMS.txt">SHA-256 を照合</a>してください。
+</p>
 
-## 1.0.0 のダウンロード
+![「今日」の画面に複数のプロジェクトのタスク、進捗、集中タイマー、完了したタスクを表示](docs/images/today.png)
 
-[v1.0.0 のリリースページ](https://github.com/Yang-Tianyi-ZYZS/ZHIXING/releases/tag/v1.0.0)を開きます。 **Assets** から、お使いの環境に合うファイルと [`SHA256SUMS.txt`](https://github.com/Yang-Tianyi-ZYZS/ZHIXING/releases/download/v1.0.0/SHA256SUMS.txt) を選んでください。
+<p align="center">「今日」には複数のプロジェクトのタスクが並びます。画面例は中国語表示で、架空のデータを使っています。</p>
 
-| 環境 | インストーラー |
-| --- | --- |
-| Windows x64 | [`Zhixing_1.0.0_x64-setup.exe`](https://github.com/Yang-Tianyi-ZYZS/ZHIXING/releases/download/v1.0.0/Zhixing_1.0.0_x64-setup.exe) |
-| Linux amd64 | [`zhixing_1.0.0_amd64.deb`](https://github.com/Yang-Tianyi-ZYZS/ZHIXING/releases/download/v1.0.0/zhixing_1.0.0_amd64.deb) |
+<p align="center"><a href="https://github.com/Yang-Tianyi-ZYZS/ZHIXING/releases/tag/v1.0.0">リリースノート</a> · <a href="PRIVACY.md">プライバシー</a> · <a href="SECURITY.md">セキュリティ</a></p>
 
-正式版のインストーラーには電子署名がありません。実行前に SHA-256 を照合してください。ハッシュ値だけでは発行元を確認できません。Windows では発行元が不明と表示される場合があります。WebView2 がない場合、インストーラーがダウンロードを試みます。Linux 版は Ubuntu 24.04 向けです。実機での動作は未確認です。
+## インストールと更新
+
+[知行 1.0.0](https://github.com/Yang-Tianyi-ZYZS/ZHIXING/releases/tag/v1.0.0) は日本語、簡体字中国語、英語に対応しています。
+
+ハッシュ値だけでは発行元を確認できません。Windows では発行元が不明と表示される場合があります。WebView2 がない場合、インストーラーがダウンロードを試みます。Linux 版は Ubuntu 24.04 向けです。実機での動作は未確認です。
 
 更新前にバックアップを取ってください。複数の端末を同期している場合、集中記録のタイトル削除や記録の消去は、すべての端末を 1.0.0 以降に更新し、同期が完了してから行ってください。
 
@@ -31,33 +43,25 @@
 
 ## 知行で過ごす一週間
 
-中国語の画面に架空のデータを表示しています。
-
-### 1. 今日の予定
-
-今日取り組むタスクと、完了した時刻を一緒に確認できます。
-
-![今日の予定](docs/images/today.png)
-
-### 2. カレンダー
+### 1. カレンダー
 
 月表示で日付を選ぶと、その日の予定とリマインダーが右側に表示されます。
 
 ![カレンダー](docs/images/calendar.png)
 
-### 3. プロジェクト概要
+### 2. プロジェクト概要
 
 5 件の予定を見比べ、書店イベントの期限切れタスクを確認できます。
 
 ![プロジェクト概要](docs/images/projects.png)
 
-### 4. スケジュール調整
+### 3. スケジュール調整
 
 バーをドラッグして日程を調整します。ひし形は期限を示します。
 
 ![スケジュール調整](docs/images/timeline.png)
 
-### 5. 週の振り返り
+### 4. 週の振り返り
 
 写真展の項目を開いて、今週の計画と実績を見比べます。
 

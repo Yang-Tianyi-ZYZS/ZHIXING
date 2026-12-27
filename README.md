@@ -1,20 +1,31 @@
-# <img src="src-tauri/icons/128x128.png" alt="" width="42" height="42" align="absmiddle"> 知行 · Zhixing
+<h1 align="center">
+  <img src="src-tauri/icons/128x128.png" alt="" width="42" height="42" align="absmiddle">
+  知行 · Zhixing
+</h1>
 
-**知行合一。**
-**把今天的待办放进项目里，看清这周还有哪些事要做。**
+<p align="center"><strong>简体中文</strong> · <a href="README.en.md">English</a> · <a href="README.ja.md">日本語</a></p>
 
-知行是一款本地优先的个人任务与项目管理工具。无需注册，离线也能录入任务、排期、专注和查看周报。支持 Windows 和 Linux，界面可切换简体中文、英文和日文。
+<p align="center">
+  <strong>把各个项目的待办放进「今天」，在时间轴上看清这周的进度。</strong><br>
+  免费开源 · 无需注册 · 离线可用 · 数据保存在本机
+</p>
 
-[下载与安装](docs/install.md) · [使用指南](docs/guide.md) · [隐私说明](PRIVACY.md)　|　[English](README.en.md) · [日本語](README.ja.md)
+<p align="center">
+  <strong><a href="https://github.com/Yang-Tianyi-ZYZS/ZHIXING/releases/download/v1.0.0/Zhixing_1.0.0_x64-setup.exe">下载 Windows 版 (x64 .exe)</a></strong>
+  &nbsp; · &nbsp;
+  <strong><a href="https://github.com/Yang-Tianyi-ZYZS/ZHIXING/releases/download/v1.0.0/zhixing_1.0.0_amd64.deb">下载 Linux 版 (amd64 .deb)</a></strong><br>
+  安装包未签名。运行前请<a href="https://github.com/Yang-Tianyi-ZYZS/ZHIXING/releases/download/v1.0.0/SHA256SUMS.txt">核对 SHA-256</a>。
+</p>
 
-## 下载 1.0.0
+![知行的「今天」视图，汇总各项目的待办、进度、专注计时和已完成事项](docs/images/today.png)
 
-打开 [v1.0.0 发布页](https://github.com/Yang-Tianyi-ZYZS/ZHIXING/releases/tag/v1.0.0)。 **正式版安装包未签名。** 请先[核对 SHA-256 并查看升级说明](docs/install.md)。
+<p align="center">「今天」汇总了摄影展、书店沙龙等项目的任务。示例数据均为虚构。</p>
 
-| 系统 | 在 Assets 里选择 |
-| --- | --- |
-| Windows x64 | [`Zhixing_1.0.0_x64-setup.exe`](https://github.com/Yang-Tianyi-ZYZS/ZHIXING/releases/download/v1.0.0/Zhixing_1.0.0_x64-setup.exe) |
-| Linux amd64 | [`zhixing_1.0.0_amd64.deb`](https://github.com/Yang-Tianyi-ZYZS/ZHIXING/releases/download/v1.0.0/zhixing_1.0.0_amd64.deb) |
+<p align="center"><a href="docs/install.md">安装与升级</a> · <a href="docs/guide.md">使用指南</a> · <a href="PRIVACY.md">隐私说明</a></p>
+
+## 安装与升级
+
+[查看 1.0.0 发布说明](https://github.com/Yang-Tianyi-ZYZS/ZHIXING/releases/tag/v1.0.0) · 界面支持简体中文、英语和日语。
 
 Windows 缺少 WebView2 时安装程序会尝试下载。Linux 包面向 Ubuntu 24.04，实机兼容性仍待验证。升级前请备份。已启用同步时，先升级全部设备并等同步完成，再移除专注标题或清除专注记录。
 
@@ -42,33 +53,25 @@ Windows 缺少 WebView2 时安装程序会尝试下载。Linux 包面向 Ubuntu 
 
 ## 用知行筹备一场摄影展
 
-以下五张截图使用虚构数据。点击图片可查看原图。
-
-### 1. 安排今天
-
-把今天要做的事放在一起。完成两件后，右侧会列出完成时间，方便接着安排下一件。
-
-![安排今天](docs/images/today.png)
-
-### 2. 对照日历
+### 1. 对照日历
 
 选中 12 月 23 日，就能看到当天的安排。下午核对路线、参加彩排，傍晚顺路还书。
 
 ![对照日历](docs/images/calendar.png)
 
-### 3. 查看项目概览
+### 2. 查看项目概览
 
 把五个项目放在同一条时间轴上。书店沙龙有一件事逾期了，点红色提示就能找到它。
 
 ![查看项目概览](docs/images/projects.png)
 
-### 4. 调整推进图
+### 3. 调整推进图
 
 冬日摄影展还有一周开幕。拖动色条调整排期，拖动圆点更新进度，菱形标出截止日。
 
 ![调整推进图](docs/images/timeline.png)
 
-### 5. 回顾这一周
+### 4. 回顾这一周
 
 本周已经完成六件事。展开摄影展，核对哪些按计划完成，哪些还需要跟进。
 
