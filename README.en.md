@@ -17,9 +17,9 @@
   Installers are unsigned. <a href="https://github.com/Yang-Tianyi-ZYZS/ZHIXING/releases/download/v1.0.0/SHA256SUMS.txt">Check the SHA-256 digest</a> before installing.
 </p>
 
-![Zhixing’s Today view with tasks from several projects, progress bars, a focus timer and completed tasks](docs/images/today.png)
+![Zhixing’s Today view with tasks from several projects, progress bars, a focus timer and completed tasks](docs/images/en/today.png)
 
-<p align="center">Today brings tasks from several projects together. Screenshots show sample data in the Chinese interface.</p>
+<p align="center">Today brings tasks from several projects together. All screenshots use sample data.</p>
 
 <p align="center"><a href="https://github.com/Yang-Tianyi-ZYZS/ZHIXING/releases/tag/v1.0.0">Release notes</a> · <a href="PRIVACY.md">Privacy</a> · <a href="SECURITY.md">Security</a></p>
 
@@ -45,27 +45,27 @@ You can also import personal calendars from XLSX, CSV or ICS, focus on a task wi
 
 ### 1. Check the calendar
 
-Select a date to see the day’s tasks and reminders next to the monthly plan.
+Select December 23 to see the day’s tasks alongside the monthly schedule.
 
-![Check the calendar](docs/images/calendar.png)
+![December calendar with the tasks for December 23 on the right](docs/images/en/calendar.png)
 
 ### 2. Compare projects
 
-Compare five schedules and open the overdue item for the bookshop event.
+Compare five project schedules and spot the overdue task in Bookshop Talk.
 
-![Compare projects](docs/images/projects.png)
+![Project overview with five timelines, progress percentages and deadline alerts](docs/images/en/projects.png)
 
 ### 3. Adjust the timeline
 
 Drag a bar to reschedule a task or move the progress handle. Diamonds mark deadlines.
 
-![Adjust the timeline](docs/images/timeline.png)
+![Winter Photo Show timeline with the exhibit labels 75% proofread](docs/images/en/timeline.png)
 
 ### 4. Review the week
 
 Expand the exhibition to compare planned work with completed tasks.
 
-![Review the week](docs/images/report.png)
+![Weekly report showing 6 of 17 planned tasks completed, with Winter Photo Show expanded](docs/images/en/report.png)
 
 ## Your data
 

@@ -17,9 +17,9 @@
   インストーラーは未署名です。実行前に<a href="https://github.com/Yang-Tianyi-ZYZS/ZHIXING/releases/download/v1.0.0/SHA256SUMS.txt">SHA-256 を照合</a>してください。
 </p>
 
-![「今日」の画面に複数のプロジェクトのタスク、進捗、集中タイマー、完了したタスクを表示](docs/images/today.png)
+![「今日」の画面に複数のプロジェクトのタスク、進捗、集中タイマー、完了したタスクを表示](docs/images/ja/today.png)
 
-<p align="center">「今日」には複数のプロジェクトのタスクが並びます。画面例は中国語表示で、架空のデータを使っています。</p>
+<p align="center">「今日」には複数のプロジェクトのタスクが並びます。画面例にはすべて架空のデータを使っています。</p>
 
 <p align="center"><a href="https://github.com/Yang-Tianyi-ZYZS/ZHIXING/releases/tag/v1.0.0">リリースノート</a> · <a href="PRIVACY.md">プライバシー</a> · <a href="SECURITY.md">セキュリティ</a></p>
 
@@ -45,27 +45,27 @@
 
 ### 1. カレンダー
 
-月表示で日付を選ぶと、その日の予定とリマインダーが右側に表示されます。
+月表示で 12 月 23 日を選ぶと、右側にその日のタスクが表示されます。
 
-![カレンダー](docs/images/calendar.png)
+![12 月のカレンダーと 23 日のタスク一覧](docs/images/ja/calendar.png)
 
 ### 2. プロジェクト概要
 
-5 件の予定を見比べ、書店イベントの期限切れタスクを確認できます。
+5 つのプロジェクトの予定を見比べると、「書店トーク」に期限切れのタスクが 1 件あるとわかります。
 
-![プロジェクト概要](docs/images/projects.png)
+![プロジェクトごとの期間、進捗率、期限の警告を一覧表示](docs/images/ja/projects.png)
 
 ### 3. スケジュール調整
 
 バーをドラッグして日程を調整します。ひし形は期限を示します。
 
-![スケジュール調整](docs/images/timeline.png)
+![「冬の写真展」の進捗チャート。「キャプションを校正」の進捗率は 75%](docs/images/ja/timeline.png)
 
 ### 4. 週の振り返り
 
 写真展の項目を開いて、今週の計画と実績を見比べます。
 
-![週の振り返り](docs/images/report.png)
+![予定した 17 件のうち 6 件が完了したプロジェクト週報。「冬の写真展」の内訳を表示](docs/images/ja/report.png)
 
 ## データの扱い
 
