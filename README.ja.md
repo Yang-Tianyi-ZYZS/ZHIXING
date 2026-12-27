@@ -11,27 +11,34 @@
 </p>
 
 <p align="center">
-  <strong><a href="https://github.com/Yang-Tianyi-ZYZS/ZHIXING/releases/download/v1.0.0/Zhixing_1.0.0_x64-setup.exe">Windows 版をダウンロード (x64 .exe)</a></strong>
+  <strong><a href="https://github.com/Yang-Tianyi-ZYZS/ZHIXING/releases/download/v1.0.1/Zhixing_1.0.1_x64-setup.exe">Windows 版をダウンロード (x64 .exe)</a></strong>
   &nbsp; · &nbsp;
-  <strong><a href="https://github.com/Yang-Tianyi-ZYZS/ZHIXING/releases/download/v1.0.0/zhixing_1.0.0_amd64.deb">Linux 版をダウンロード (amd64 .deb)</a></strong><br>
-  インストーラーは未署名です。実行前に<a href="https://github.com/Yang-Tianyi-ZYZS/ZHIXING/releases/download/v1.0.0/SHA256SUMS.txt">SHA-256 を照合</a>してください。
+  <strong><a href="https://github.com/Yang-Tianyi-ZYZS/ZHIXING/releases/download/v1.0.1/zhixing_1.0.1_amd64.deb">Linux 版をダウンロード (amd64 .deb)</a></strong><br>
+  インストーラーは未署名です。実行前に<a href="https://github.com/Yang-Tianyi-ZYZS/ZHIXING/releases/download/v1.0.1/SHA256SUMS.txt">SHA-256 を照合</a>してください。
 </p>
 
 ![「今日」の画面に複数のプロジェクトのタスク、進捗、集中タイマー、完了したタスクを表示](docs/images/ja/today.png)
 
 <p align="center">「今日」には複数のプロジェクトのタスクが並びます。画面例にはすべて架空のデータを使っています。</p>
 
-<p align="center"><a href="https://github.com/Yang-Tianyi-ZYZS/ZHIXING/releases/tag/v1.0.0">リリースノート</a> · <a href="PRIVACY.md">プライバシー</a> · <a href="SECURITY.md">セキュリティ</a></p>
+<p align="center"><a href="https://github.com/Yang-Tianyi-ZYZS/ZHIXING/releases/tag/v1.0.1">リリースノート</a> · <a href="PRIVACY.md">プライバシー</a> · <a href="SECURITY.md">セキュリティ</a></p>
 
 ## インストールと更新
 
-[知行 1.0.0](https://github.com/Yang-Tianyi-ZYZS/ZHIXING/releases/tag/v1.0.0) は日本語、簡体字中国語、英語に対応しています。
+[知行 1.0.1](https://github.com/Yang-Tianyi-ZYZS/ZHIXING/releases/tag/v1.0.1) は日本語、簡体字中国語、英語に対応しています。
 
-ハッシュ値だけでは発行元を確認できません。Windows では発行元が不明と表示される場合があります。WebView2 がない場合、インストーラーがダウンロードを試みます。Linux 版は Ubuntu 24.04 向けです。実機での動作は未確認です。
+ハッシュ値だけでは発行元を確認できません。Windows では発行元が不明と表示される場合があります。知行はオンラインで更新を確認しません。Windows 版のインストーラーは追加のコンポーネントをダウンロードしません。WebView2 がない場合は、先にランタイムをオフラインでインストールしてください。Linux 版は Ubuntu 24.04 向けです。実機での動作は未確認です。
 
 更新前にバックアップを取ってください。複数の端末を同期している場合、集中記録のタイトル削除や記録の消去は、すべての端末を 1.0.0 以降に更新し、同期が完了してから行ってください。
 
-祝日はシステムの地域に合わせるほか、日本と中国の両方を表示できます。日本の営業日で繰り返す場合は、同期するすべての端末を先に 1.0.0 に更新してください。
+祝日はシステムの地域に合わせるほか、日本と中国の両方を表示できます。日本の営業日で繰り返す場合は、同期するすべての端末を先に 1.0.0 以降に更新してください。
+
+## 1.0.1 の新機能
+
+- 「重要」「予定」「すべて」と各プロジェクトのリストから、元の予定を変えずに「今日に追加」できます。
+- 繰り返しタスクの「今日にジャンプ」で、昨日までの未完了分をスキップできます。繰り返し設定は変わらず、スキップした分は完了件数に含まれません。
+- プロジェクトごとに、最後に使った「リスト」または「進捗チャート」が開きます。進捗チャートは、初期設定で最も早い開始予定日から最後の期限までを表示します。
+- 進捗チャートの空白部分を右クリックして「タスクを作成」を選ぶと、保存前にステップを追加し、日程や配分を設定できます。
 
 ## 使い始めるには
 

@@ -11,10 +11,10 @@
 </p>
 
 <p align="center">
-  <strong><a href="https://github.com/Yang-Tianyi-ZYZS/ZHIXING/releases/download/v1.0.0/Zhixing_1.0.0_x64-setup.exe">下载 Windows 版 (x64 .exe)</a></strong>
+  <strong><a href="https://github.com/Yang-Tianyi-ZYZS/ZHIXING/releases/download/v1.0.1/Zhixing_1.0.1_x64-setup.exe">下载 Windows 版 (x64 .exe)</a></strong>
   &nbsp; · &nbsp;
-  <strong><a href="https://github.com/Yang-Tianyi-ZYZS/ZHIXING/releases/download/v1.0.0/zhixing_1.0.0_amd64.deb">下载 Linux 版 (amd64 .deb)</a></strong><br>
-  安装包未签名。运行前请<a href="https://github.com/Yang-Tianyi-ZYZS/ZHIXING/releases/download/v1.0.0/SHA256SUMS.txt">核对 SHA-256</a>。
+  <strong><a href="https://github.com/Yang-Tianyi-ZYZS/ZHIXING/releases/download/v1.0.1/zhixing_1.0.1_amd64.deb">下载 Linux 版 (amd64 .deb)</a></strong><br>
+  安装包未签名。运行前请<a href="https://github.com/Yang-Tianyi-ZYZS/ZHIXING/releases/download/v1.0.1/SHA256SUMS.txt">核对 SHA-256</a>。
 </p>
 
 ![知行的「今天」视图，汇总各项目的待办、进度、专注计时和已完成事项](docs/images/today.png)
@@ -25,11 +25,18 @@
 
 ## 安装与升级
 
-[查看 1.0.0 发布说明](https://github.com/Yang-Tianyi-ZYZS/ZHIXING/releases/tag/v1.0.0) · 界面支持简体中文、英语和日语。
+[查看 1.0.1 发布说明](https://github.com/Yang-Tianyi-ZYZS/ZHIXING/releases/tag/v1.0.1) · 界面支持简体中文、英语和日语。
 
-Windows 缺少 WebView2 时安装程序会尝试下载。Linux 包面向 Ubuntu 24.04，实机兼容性仍待验证。升级前请备份。已启用同步时，先升级全部设备并等同步完成，再移除专注标题或清除专注记录。
+知行不联网检查更新。Windows 安装程序不会下载组件，缺少 WebView2 时请先离线安装运行时。Linux 包面向 Ubuntu 24.04，实机兼容性仍待验证。升级前请备份。已启用同步时，先升级全部设备并等同步完成，再移除专注标题或清除专注记录。
 
-在「设置 → 节假日与地区」中，可跟随系统地区或同时显示中国和日本的节假日。工作日规则单独设置。启用日本工作日之前，请将全部同步设备升级到 1.0.0。
+在「设置 → 节假日与地区」中，可跟随系统地区或同时显示中国和日本的节假日。工作日规则单独设置。启用日本工作日之前，请将全部同步设备升级到 1.0.0 或更新版本。
+
+## 1.0.1 新功能
+
+- 在「重要」「计划中」「全部」和各项目的列表中，点「加入今天」即可安排今天的工作，原排期不变。
+- 重复任务漏做了几天？点「跳转到今天」跳过往期，保留原来的重复规律。跳过的任务不计入完成记录。
+- 每个项目分别记住上次使用的「列表」或「推进图」。推进图默认从最早的计划开始日显示到最晚的截止日。
+- 在推进图空白处右键选「新建任务」，可以直接添加步骤、安排时间和调整占比。
 
 ## 从一句话开始
 

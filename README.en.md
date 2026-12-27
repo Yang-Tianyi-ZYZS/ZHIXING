@@ -11,27 +11,34 @@
 </p>
 
 <p align="center">
-  <strong><a href="https://github.com/Yang-Tianyi-ZYZS/ZHIXING/releases/download/v1.0.0/Zhixing_1.0.0_x64-setup.exe">Download for Windows (x64 .exe)</a></strong>
+  <strong><a href="https://github.com/Yang-Tianyi-ZYZS/ZHIXING/releases/download/v1.0.1/Zhixing_1.0.1_x64-setup.exe">Download for Windows (x64 .exe)</a></strong>
   &nbsp; · &nbsp;
-  <strong><a href="https://github.com/Yang-Tianyi-ZYZS/ZHIXING/releases/download/v1.0.0/zhixing_1.0.0_amd64.deb">Download for Linux (amd64 .deb)</a></strong><br>
-  Installers are unsigned. <a href="https://github.com/Yang-Tianyi-ZYZS/ZHIXING/releases/download/v1.0.0/SHA256SUMS.txt">Check the SHA-256 digest</a> before installing.
+  <strong><a href="https://github.com/Yang-Tianyi-ZYZS/ZHIXING/releases/download/v1.0.1/zhixing_1.0.1_amd64.deb">Download for Linux (amd64 .deb)</a></strong><br>
+  Installers are unsigned. <a href="https://github.com/Yang-Tianyi-ZYZS/ZHIXING/releases/download/v1.0.1/SHA256SUMS.txt">Check the SHA-256 digest</a> before installing.
 </p>
 
 ![Zhixing’s Today view with tasks from several projects, progress bars, a focus timer and completed tasks](docs/images/en/today.png)
 
 <p align="center">Today brings tasks from several projects together. All screenshots use sample data.</p>
 
-<p align="center"><a href="https://github.com/Yang-Tianyi-ZYZS/ZHIXING/releases/tag/v1.0.0">Release notes</a> · <a href="PRIVACY.md">Privacy</a> · <a href="SECURITY.md">Security</a></p>
+<p align="center"><a href="https://github.com/Yang-Tianyi-ZYZS/ZHIXING/releases/tag/v1.0.1">Release notes</a> · <a href="PRIVACY.md">Privacy</a> · <a href="SECURITY.md">Security</a></p>
 
 ## Installation and upgrades
 
-[Zhixing 1.0.0](https://github.com/Yang-Tianyi-ZYZS/ZHIXING/releases/tag/v1.0.0) supports English, Simplified Chinese and Japanese.
+[Zhixing 1.0.1](https://github.com/Yang-Tianyi-ZYZS/ZHIXING/releases/tag/v1.0.1) supports English, Simplified Chinese and Japanese.
 
-Checksums alone cannot establish publisher identity. Windows may display an unknown publisher warning and may need to download WebView2. The Linux build targets Ubuntu 24.04. Testing on physical hardware is pending.
+Checksums alone cannot establish publisher identity. Windows may display an unknown publisher warning. Zhixing does not check for updates online. The Windows installer does not download components. If WebView2 is missing, install the runtime offline first. The Linux build targets Ubuntu 24.04. Testing on physical hardware is pending.
 
 Back up before upgrading. If you sync across devices, upgrade all of them to 1.0.0 or later and let sync finish before removing focus titles or clearing focus history.
 
-Holiday calendars can follow your system region or show Chinese and Japanese holidays together. Upgrade every synced device to 1.0.0 before using Japanese workday recurrence.
+Holiday calendars can follow your system region or show Chinese and Japanese holidays together. Upgrade every synced device to 1.0.0 or later before using Japanese workday recurrence.
+
+## What’s new in 1.0.1
+
+- Choose **Add to Today** in **Important**, **Planned**, **All tasks** or any project list without changing the task’s schedule.
+- Use **Jump to Today** to skip missed occurrences of a recurring task. The repeat schedule stays intact and skipped dates don’t count as completions.
+- Each project remembers whether you last used **List** or **Timeline**. By default, the timeline fits the earliest planned start through the latest deadline.
+- Right-click an empty spot on the timeline and choose **New task** to add steps, schedule them and set their weights before saving.
 
 ## Try it
 
