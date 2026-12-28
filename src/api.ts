@@ -35,15 +35,6 @@ export type BootstrapInfo = {
   dbPath: string;
 };
 
-export type TaskItem = {
-  id: string;
-  listId: string;
-  listName: string;
-  title: string;
-  completed: boolean;
-  createdAt: string;
-};
-
 export type ReminderJob = {
   id: string;
   kind: string;
@@ -211,29 +202,17 @@ export const recoveryFolder = () => invoke<void>("recovery_folder");
 export const recoveryQuit = () => invoke<void>("recovery_quit");
 
 export const bootstrap = () => invoke<BootstrapInfo>("bootstrap");
-export const listTodayTasks = () => invoke<TaskItem[]>("list_today_tasks");
-export const createTodayTask = (title: string) => write<TaskItem>("create_today_task", { title });
 export const completeTask = (taskId: string) => write<boolean>("complete_task", { taskId });
 export const jumpToToday = (taskId: string, expectedDate: string) =>
   write<TaskDetail>("jump_to_today", { taskId, expectedDate });
-export const scheduleTestReminder = (delaySeconds = 60) =>
-  write<ReminderJob>("schedule_test_reminder", { delaySeconds });
-export const pendingTestReminder = () => invoke<ReminderJob | null>("pending_test_reminder");
 export const acknowledgeCloseHint = () => invoke<void>("acknowledge_close_hint");
-export const hideToTray = () => invoke<void>("hide_to_tray");
 export const requestQuit = () => invoke<void>("request_quit");
-export const sendTestNotification = () => invoke<void>("send_test_notification");
 export const listLists = (includeArchived = false) =>
   invoke<ListItem[]>("list_lists", { includeArchived });
 export const createList = (name: string, color?: string, project = false, description?: string) =>
   write<ListItem>("create_list", { name, color, project, description });
-export const renameList = (listId: string, name: string) => write<void>("rename_list", { listId, name });
-export const setListProject = (listId: string, enabled: boolean) =>
-  write<void>("set_list_project", { listId, enabled });
 export const archiveList = (listId: string, archived: boolean) =>
   write<void>("archive_list", { listId, archived });
-export const queryTasks = (view: string, listId?: string, search?: string) =>
-  invoke<TaskRow[]>("query_tasks", { view, listId, search });
 export type TaskSnapshot = { open: TaskRow[]; done: TaskRow[]; trash: TaskRow[] };
 export const taskSnapshot = () => invoke<TaskSnapshot>("task_snapshot");
 export const taskSummary = (taskId: string) => invoke<TaskRow | null>("task_summary", { taskId });

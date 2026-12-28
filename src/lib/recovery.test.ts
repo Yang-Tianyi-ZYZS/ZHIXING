@@ -39,6 +39,20 @@ it("coalesces concurrent window events and publishes only the latest snapshot", 
   expect(publish).toHaveBeenCalledTimes(1);
 });
 
+it("can retry a failed refresh across midnight without replaying a task creation", async () => {
+  const session = new WorkspaceSession(), publish = vi.fn();
+  ipc.mockResolvedValueOnce({ workspaceId: active, today: "2027-03-15" });
+  await session.refresh(publish);
+  await api.createTask("Review", undefined, true);
+  ipc.mockRejectedValueOnce("busy");
+  await expect(session.refresh(publish)).rejects.toBe("busy");
+  expect(publish).toHaveBeenCalledTimes(1);
+  ipc.mockResolvedValueOnce({ workspaceId: active, today: "2027-03-16" });
+  await session.refresh(publish);
+  expect(publish.mock.calls.map(([data]) => data.boot.today)).toEqual(["2027-03-15", "2027-03-16"]);
+  expect(ipc.mock.calls.filter(([cmd]) => cmd === "create_task")).toHaveLength(1);
+});
+
 it("updates one task, preserving unrelated rows and falling back on completion", async () => {
   const session = new WorkspaceSession();
   const data = await readWorkspace();

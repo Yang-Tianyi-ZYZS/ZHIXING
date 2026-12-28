@@ -380,7 +380,8 @@ impl Database {
         Ok(rows.collect::<Result<Vec<_>, _>>()?)
     }
 
-    // Compatibility path for clients that explicitly request full rows and steps.
+    // Full rows are the reference for snapshot and search regression tests.
+    #[cfg(test)]
     pub fn query_tasks(
         &self,
         view: &str,

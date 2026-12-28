@@ -83,7 +83,6 @@
 }
 .ganttcanvas .glabel,
 .ganttcanvas .ganttrow .gname,
-.ganttcanvas .unscheduled,
 .ganttcanvas .gantt-empty {
   position: sticky;
   left: 0;
@@ -275,7 +274,6 @@
   box-shadow: 0 0 0 4px color-mix(in srgb, currentColor 18%, transparent);
 }
 .ganttcanvas .gname .clip small,
-.ganttcanvas .unscheduled,
 .gantt .legend {
   font-size: calc(12px * var(--g-font));
 }

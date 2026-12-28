@@ -3,7 +3,7 @@ use crate::{
     db::Database,
     error::{AppError, AppResult},
     lock_db,
-    m1::{StepItem, TaskDetail, TaskPatch, TaskRow},
+    m1::{StepItem, TaskDetail, TaskPatch},
 };
 use rusqlite::params;
 use serde::Deserialize;
@@ -228,7 +228,8 @@ impl Database {
 
     // A narrow query should never materialize every other project's steps.
     // Bound parameter counts and the size of the temporary grouping map.
-    pub fn load_task_steps(&self, tasks: &mut [TaskRow]) -> AppResult<()> {
+    #[cfg(test)]
+    pub fn load_task_steps(&self, tasks: &mut [crate::m1::TaskRow]) -> AppResult<()> {
         for chunk in tasks.chunks_mut(500) {
             let placeholders = vec!["?"; chunk.len()].join(",");
             let mut groups = self.steps_by_task(

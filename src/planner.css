@@ -291,13 +291,6 @@
   border-radius: 6px;
   padding: 4px 9px;
 }
-.unscheduled {
-  font-size: 0.75rem;
-  color: var(--muted);
-  border-bottom: 1px solid var(--line);
-  background: var(--detail);
-  padding: 9px 16px;
-}
 .legend {
   gap: 19px;
   color: var(--muted);

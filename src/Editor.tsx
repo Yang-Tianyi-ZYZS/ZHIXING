@@ -151,6 +151,16 @@ export function Composer({
   const issue = !repeating && planError(patch);
   const error = issue ? tr(issue)
     : !repeating && patch.remindAt && patch.remindAt < localTime() ? tr("请选择未来的时间") : tr(draft.error);
+  function resetTaskOptions() {
+    expand(false);
+    write(false);
+    repeat(undefined);
+    configure({});
+    customize({});
+    setStepRows([blankStep(0)]);
+    listTo("");
+    requestAnimationFrame(() => ref.current?.focus());
+  }
   async function submit() {
     const input = value.trim();
     if (warn || error || !input || busy) return;
@@ -167,14 +177,7 @@ export function Composer({
       set("");
       literal(false);
       choose(undefined);
-      expand(false);
-      write(false);
-      repeat(undefined);
-      configure({});
-      customize({});
-      setStepRows([blankStep(0)]);
-      listTo("");
-      requestAnimationFrame(() => ref.current?.focus());
+      resetTaskOptions();
     }
   }
   function onSubmit(e: FormEvent<HTMLFormElement>) {
@@ -261,14 +264,7 @@ export function Composer({
 
   function dismiss() {
     if (close) return close();
-    expand(false);
-    write(false);
-    repeat(undefined);
-    configure({});
-    customize({});
-    setStepRows([blankStep(0)]);
-    listTo("");
-    requestAnimationFrame(() => ref.current?.focus());
+    resetTaskOptions();
   }
   return (
     <TaskDialog title={tr("添加任务")} writing={writing} collapse={() => write(false)} close={dismiss}>

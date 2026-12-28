@@ -727,26 +727,6 @@
   "Minimize to tray",
   "トレイに最小化"
  ],
- "重试保存": [
-  "Retry save",
-  "保存を再試行"
- ],
- "重试刷新": [
-  "Retry refresh",
-  "更新を再試行"
- ],
- "重试完成": [
-  "Retry completion",
-  "完了処理を再試行"
- ],
- "重试安排提醒": [
-  "Retry scheduling",
-  "リマインダーの設定を再試行"
- ],
- "重试发送通知": [
-  "Retry notification",
-  "通知の送信を再試行"
- ],
  "请先说明计划开始或截止的日期和时间": [
   "First specify the planned start or due date and time.",
   "先に開始予定または期限の日時を指定してください。"
@@ -1591,10 +1571,6 @@
   "Open",
   "未完了"
  ],
- "按周一至周日统计，点击项目查看明细。以计划结束日为准，没有计划时用截止日。提前完成计入计划达成，重复任务只计实际完成。": [
-  "Weeks run Monday to Sunday. Select a project for details. Targets use the plan end date or, if unscheduled, the due date. Early finishes meet targets. Recurring tasks count only when completed.",
-  "月曜から日曜までを集計します。プロジェクトを選ぶと明細が表示されます。計画終了日、計画がない場合は期限を基準にします。前倒し完了は達成数に、繰り返しタスクは実績のみに含めます。"
- ],
  "周报按当前未归档项目中的任务及其完成时间计算，重新打开或改期后会更新。": [
   "Reports use current tasks and completion times in active projects. Reopening or rescheduling a task updates the report.",
   "週報は現在の未アーカイブのプロジェクトのタスクと完了日時から集計し、再開や日程変更を反映します。"
@@ -2227,10 +2203,6 @@
   "Day’s tasks",
   "当日のタスク"
  ],
- "当天安排": [
-  "Agenda",
-  "当日の予定"
- ],
  "这一天暂无安排": [
   "Nothing on this day",
   "この日の予定はありません"
@@ -2402,10 +2374,6 @@
  "任务重复": [
   "Repeat task",
   "タスクの繰り返し"
- ],
- "请先添加计划、截止或提醒": [
-  "Add a date or reminder first",
-  "先に予定、期限、通知を設定してください"
  ],
  "不重复": [
   "Never",
@@ -2735,10 +2703,6 @@
   "Tasks and steps",
   "タスクとステップ"
  ],
- "未排期 · 在右侧日期格点击或拖动来安排": [
-  "Unscheduled · Click or drag in the grid to plan",
-  "日程未定 · 日付の欄をクリックまたはドラッグして設定"
- ],
  "展开或折叠步骤": [
   "Expand or collapse steps",
   "ステップを展開・折りたたむ"
@@ -2775,37 +2739,13 @@
   "Add a task, then drag across dates to plan it.",
   "タスクを追加し、日付の欄でドラッグして期間を設定します。"
  ],
- "当前步骤": [
-  "Current step",
-  "選択中のステップ"
- ],
- "当前任务": [
-  "Current task",
-  "選択中のタスク"
- ],
  "计划时间": [
   "Planned dates",
   "予定期間"
  ],
- "未设置": [
-  "Not set",
-  "未設定"
- ],
- "· 按步骤计算": [
-  "· From steps",
-  "· 自動計算"
- ],
  "计划与进度": [
   "Plan and progress",
   "予定と進捗"
- ],
- "拖动横条排期 · 拖动两端调整时长": [
-  "Drag bars to move, ends to resize",
-  "バーをドラッグして移動、両端で期間を調整"
- ],
- "编辑名称与颜色": [
-  "Edit name and color",
-  "名前と色を編集"
  ],
  "归档项目": [
   "Archive project",
@@ -2887,21 +2827,9 @@
   "Back to timer",
   "タイマーに戻る"
  ],
- "近期安排": [
-  "Coming up",
-  "直近の予定"
- ],
- "前往日历": [
-  "Open calendar",
-  "カレンダーを開く"
- ],
  " 截止": [
   " due",
   " 期限"
- ],
- "暂无安排，查看日历": [
-  "No plans · Open calendar",
-  "予定なし · カレンダーを開く"
  ],
  "有": [
   "Pending · ",
@@ -2982,10 +2910,6 @@
  "立即备份": [
   "Back up now",
   "今すぐバックアップ"
- ],
- "当前使用这台电脑上的资料库。预览备份会在独立目录中打开副本。": [
-  "You’re using the local library. Previews open a separate copy.",
-  "この端末のデータを使用中です。プレビュー用に別のコピーを作成します。"
  ],
  "预览备份": [
   "Preview backup",
@@ -3178,14 +3102,6 @@
  " 分钟）": [
   " min)",
   " 分）"
- ],
- "重复 ": [
-  "Repeat ",
-  "繰り返し "
- ],
- "每月 ": [
-  "Monthly on ",
-  "毎月 "
  ],
  "无排期": [
   "No schedule",
@@ -3411,42 +3327,6 @@
   "Empty folder · New library",
   "空のフォルダー · 新しいライブラリ"
  ],
- "初始数据含 ": [
-  "Initial data · ",
-  "初期データ "
- ],
- " 个项目、": [
-  " projects and ",
-  " 件のプロジェクト、"
- ],
- " 项任务。后续变更将自动接收。": [
-  " tasks. Further changes will arrive automatically.",
-  " 件のタスク。その後の変更は自動受信されます。"
- ],
- "将写入本机的 ": [
-  "This device will share ",
-  "この端末から書き込む内容は "
- ],
- " 项任务及专注记录。": [
-  " tasks, and focus history.",
-  " 件のタスクと集中記録です。"
- ],
- "同意将本机已有的": [
-  "Merge this computer’s ",
-  "この端末の "
- ],
- "个项目和": [
-  " projects and ",
-  " 件のプロジェクトと "
- ],
- "项任务一起合并到此资料库。同名任务会分别保留。": [
-  " tasks into this library. Tasks with identical names remain separate.",
-  " 件のタスクを統合します。同じ名前のタスクは別々に残ります。"
- ],
- "首次连接前自动备份。同步文件以明文保存，历史中可能保留已删除内容。请使用未共享的个人文件夹，并在各台电脑上选择「始终保留在此设备上」。": [
-  "A local backup is made before linking. Files are plain text. History may include deleted content. Use a private folder and select “Always keep on this device” on each computer.",
-  "初回接続前に自動バックアップします。同期ファイルは平文で、履歴には削除済みの情報も残ります。非共有の個人用フォルダーを使い、各端末で「このデバイス上で常に保持する」を選択してください。"
- ],
  "该文件夹不属于当前资料库，请重新选择。": [
   "This folder belongs to a different library. Choose another folder.",
   "別のライブラリです。フォルダーを選び直してください。"
@@ -3535,10 +3415,6 @@
   "Multiple tasks found. Add them separately.",
   "複数のタスクを検出しました。個別に追加してください。"
  ],
- "需要先说明截止日期与时间": [
-  "Specify the due date and time first",
-  "先に期限の日時を指定してください"
- ],
  "请选择固定提醒或提前提醒": [
   "Choose a fixed time or an advance reminder",
   "時刻指定か事前通知を選択してください"
@@ -3611,10 +3487,6 @@
   "Check the date, time or repeat rule.",
   "日時と繰り返しの設定を確認してください。"
  ],
- "请输入步骤名称。": [
-  "Enter a step name.",
-  "ステップ名を入力してください。"
- ],
  "步骤名称需为 1–300 个字符。": [
   "Step names must be 1–300 characters long.",
   "ステップ名は1～300文字で入力してください。"
@@ -3643,10 +3515,6 @@
   "Set a due date and time for advance reminders.",
   "事前通知には期限の日時が必要です。"
  ],
- "重复任务需要计划、截止或提醒日期。": [
-  "A repeating task needs a plan, due date or reminder.",
-  "繰り返しには予定、期限、通知のいずれかが必要です。"
- ],
  "向前一周": [
   "Previous week",
   "前の週"
@@ -3655,21 +3523,9 @@
   "Next week",
   "次の週"
  ],
- "重复任务请在详情中调整执行日": [
-  "Change the occurrence date in the recurring task’s details.",
-  "繰り返しタスクの実行日は詳細画面で変更できます。"
- ],
- "执行日": [
-  "Occurrence date",
-  "実行日"
- ],
  "周末": [
   "Weekend",
   "週末"
- ],
- "拖动排期 · 右键设置截止日期": [
-  "Drag to schedule · Right-click to set a due date",
-  "ドラッグで日程を設定 · 右クリックで期限を設定"
  ],
  "设为截止日期": [
   "Set due date",
@@ -3703,10 +3559,6 @@
   "One-time",
   "通常タスク"
  ],
- "执行时刻": [
-  "Time",
-  "実行時刻"
- ],
  "完成本次任务后自动生成下一次": [
   "The next task is created on completion.",
   "完了すると次のタスクが作成されます。"
@@ -3719,17 +3571,9 @@
   "Next month",
   "次の月"
  ],
- "点选执行日": [
-  "Choose the date of this occurrence.",
-  "実行日を選んでください。"
- ],
  "请点选结束日，可切换月份": [
   "Choose the end date in this or another month.",
   "月を切り替えて終了日を選べます。"
- ],
- "拖动选取日期，或依次点击起止日": [
-  "Drag across dates or select a start and end date.",
-  "日付をドラッグするか、開始日と終了日を選びます。"
  ],
  "清空回收站": [
   "Empty trash",
@@ -3747,41 +3591,17 @@
   "Tasks",
   "タスク"
  ],
- "将永久清除回收站中的全部内容，包括搜索结果之外的项目和任务。": [
-  "All items in the trash will be permanently deleted, including projects and tasks outside the search results.",
-  "検索結果に含まれないプロジェクトとタスクも含め、ゴミ箱内のすべての項目を削除します。"
- ],
- "清空前会自动备份。清空后无法从回收站恢复，已移出项目并保留的任务不受影响。": [
-  "A backup will be made before deletion. Items cannot be restored from the trash afterward. Tasks kept outside deleted projects are unaffected.",
-  "削除前に自動でバックアップします。削除後はゴミ箱から復元できません。プロジェクトから取り出して残したタスクには影響しません。"
- ],
- "清空操作会同步，请先更新其他设备上的知行。旧备份和历史同步文件仍可能保留内容。": [
-  "Emptying the trash syncs across devices. Update Zhixing on your other devices first. Older backups and sync files may retain data.",
-  "削除は同期されます。先に他の端末の知行も更新してください。以前のバックアップと同期ファイルには内容が残ることがあります。"
- ],
  "超过 32 MiB 的同步批次会分片传输。请将所有设备升级到知行 0.6.0 或更高版本。": [
   "Sync batches over 32 MiB are split into parts. Update all devices to Zhixing 0.6.0 or later.",
   "32 MiB を超える同期データは分割して送信されます。すべての端末で知行を 0.6.0 以降に更新してください。"
- ],
- "正在核对回收站…": [
-  "Checking the trash…",
-  "ゴミ箱を確認中…"
  ],
  "重新核对": [
   "Check again",
   "再確認"
  ],
- "正在备份并清空…": [
-  "Backing up and deleting…",
-  "バックアップと削除を実行中…"
- ],
  "确认清空": [
   "Empty trash",
   "ゴミ箱を空にする"
- ],
- "回收站内容已变化，请刷新后重新确认。": [
-  "The trash has changed. Refresh and review it again.",
-  "ゴミ箱の内容が変わりました。更新してもう一度確認してください。"
  ],
  "回收站已经为空。": [
   "The trash is already empty.",
@@ -3791,25 +3611,9 @@
   "Backup failed. Nothing was deleted.",
   "バックアップに失敗しました。削除は行われていません。"
  ],
- "清空回收站失败，请重试。": [
-  "Could not empty the trash. Try again.",
-  "ゴミ箱を空にできません。再試行してください。"
- ],
  "执行": [
   "Scheduled",
   "実行"
- ],
- " 执行": [
-  " · Scheduled",
-  " 実行"
- ],
- "重复任务只需一个执行时间，请去掉计划区间或截止日期": [
-  "Choose one occurrence time. Remove the date range or deadline.",
-  "実行日時を1つ指定し、予定期間や期限を外してください。"
- ],
- "请先设置执行日期和时间": [
-  "Set the occurrence date and time first.",
-  "先に実行日時を設定してください。"
  ],
  "自定义颜色": [
   "Custom color",
@@ -3890,14 +3694,6 @@
  "图片无法打开，请换一张。": [
   "Cannot open this image. Choose another.",
   "画像を開けません。別の画像を選んでください。"
- ],
- "添加备注": [
-  "Add notes",
-  "メモを追加"
- ],
- "编辑备注": [
-  "Edit notes",
-  "メモを編集"
  ],
  "展开编辑": [
   "Expand editor",
@@ -4066,10 +3862,6 @@
  "已核对备份，切换到恢复后的资料库": [
   "I checked this backup and want to switch to the restored library.",
   "バックアップを確認しました。復元したライブラリに切り替えます。"
- ],
- "正在恢复…": [
-  "Restoring…",
-  "復元中…"
  ],
  "确认恢复": [
   "Restore",

@@ -88,17 +88,6 @@ pub struct BootstrapInfo {
 
 #[derive(Debug, Clone, Serialize)]
 #[serde(rename_all = "camelCase")]
-pub struct TaskItem {
-    pub id: String,
-    pub list_id: String,
-    pub list_name: String,
-    pub title: String,
-    pub completed: bool,
-    pub created_at: String,
-}
-
-#[derive(Debug, Clone, Serialize)]
-#[serde(rename_all = "camelCase")]
 pub struct ReminderJob {
     pub id: String,
     pub kind: String,
@@ -222,77 +211,19 @@ impl Database {
         })
     }
 
-    pub fn list_today_tasks(&self) -> AppResult<Vec<TaskItem>> {
-        let today = today_key();
-        let mut stmt = self.conn.prepare(
-            "SELECT t.id, t.list_id, l.name, t.title, t.completed_at, t.created_at
-             FROM tasks t
-             JOIN lists l ON l.id = t.list_id
-             JOIN today_selections s ON s.task_id = t.id
-             WHERE s.date = ?1
-               AND s.selected = 1
-               AND t.deleted_at IS NULL
-               AND t.completed_at IS NULL
-             ORDER BY t.sort_order ASC, t.created_at ASC, t.id ASC",
-        )?;
-        let rows = stmt.query_map(params![today], |row| {
-            let completed_at: Option<String> = row.get(4)?;
-            Ok(TaskItem {
-                id: row.get(0)?,
-                list_id: row.get(1)?,
-                list_name: row.get(2)?,
-                title: row.get(3)?,
-                completed: completed_at.is_some(),
-                created_at: row.get(5)?,
-            })
-        })?;
-        let mut tasks = Vec::new();
-        for row in rows {
-            tasks.push(row?);
-        }
-        Ok(tasks)
+    #[cfg(test)]
+    fn list_today_tasks(&self) -> AppResult<Vec<crate::m1::TaskRow>> {
+        Ok(self
+            .task_snapshot()?
+            .open
+            .into_iter()
+            .filter(|task| task.in_today)
+            .collect())
     }
 
-    pub fn create_today_task(&mut self, raw_title: &str) -> AppResult<TaskItem> {
-        let title = raw_title.trim();
-        if title.is_empty() {
-            return Err(AppError::Message("请输入任务名称。".into()));
-        }
-        if title.chars().count() > 300 {
-            return Err(AppError::Message("任务名称不能超过 300 个字符。".into()));
-        }
-
-        let id = Uuid::new_v4().to_string();
-        let now = now_utc();
-        let today = today_key();
-        let sort_order: i64 = self.conn.query_row(
-            "SELECT COALESCE(MAX(sort_order), 0) + 1 FROM tasks WHERE list_id = ?1 AND deleted_at IS NULL",
-            params![self.inbox_id],
-            |row| row.get(0),
-        )?;
-
-        let tx = self.conn.transaction()?;
-        tx.execute(
-            "INSERT INTO tasks (
-                id, list_id, title, importance, description, notes, sort_order,
-                progress, created_at, updated_at, revision
-             ) VALUES (?1, ?2, ?3, 1, '', '', ?4, 0, ?5, ?5, 1)",
-            params![id, self.inbox_id, title, sort_order, now],
-        )?;
-        tx.execute(
-            "INSERT INTO today_selections (task_id, date, selected) VALUES (?1, ?2, 1)",
-            params![id, today],
-        )?;
-        tx.commit()?;
-
-        Ok(TaskItem {
-            id,
-            list_id: self.inbox_id.clone(),
-            list_name: INBOX_NAME.to_string(),
-            title: title.to_string(),
-            completed: false,
-            created_at: now,
-        })
+    #[cfg(test)]
+    pub fn create_today_task(&mut self, title: &str) -> AppResult<crate::m1::TaskDetail> {
+        self.create_task_with_steps(title, None, true, None, Vec::new())
     }
 
     pub fn complete_task(&mut self, task_id: &str) -> AppResult<()> {
@@ -306,6 +237,7 @@ impl Database {
         .map(|_| ())
     }
 
+    #[cfg(test)]
     pub fn schedule_test_reminder(&mut self, delay_seconds: i64) -> AppResult<ReminderJob> {
         if delay_seconds < 5 || delay_seconds > 3600 {
             return Err(AppError::Message(
@@ -412,6 +344,7 @@ impl Database {
         Ok(())
     }
 
+    #[cfg(test)]
     pub fn pending_test_reminder(&self) -> AppResult<Option<ReminderJob>> {
         self.conn
             .query_row(

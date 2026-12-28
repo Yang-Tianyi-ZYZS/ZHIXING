@@ -839,8 +839,7 @@ nav {
     padding-inline: 8px;
   }
 }
-.dismiss,
-.scrim {
+.dismiss {
   position: fixed;
   inset: 0;
   z-index: 5;
@@ -988,27 +987,9 @@ nav {
 }
 
 /* Detail inspector */
-.scrim {
-  display: none;
-  background: #121e381e;
-  position: absolute;
-  z-index: 7;
-}
 .editor {
   padding: 24px 22px;
   width: clamp(317px, 28.4vw, 415px);
-}
-.scrim.float {
-  display: block;
-}
-.scrim.float + .editor {
-  position: absolute;
-  z-index: 8;
-  right: 0;
-  top: 0;
-  height: 100%;
-  box-shadow: var(--shadow);
-  width: min(395px, 75%);
 }
 .edithead {
   gap: 8px;
@@ -1398,18 +1379,6 @@ dialog::backdrop {
   }
   .pagehead .headtools button[title$="概览"] {
     display: none;
-  }
-  .scrim {
-    display: block;
-  }
-  .scrim + .editor {
-    position: absolute;
-    z-index: 8;
-    right: 0;
-    top: 0;
-    height: 100%;
-    box-shadow: var(--shadow);
-    width: 345px;
   }
 }
 @media (max-height: 730px) {

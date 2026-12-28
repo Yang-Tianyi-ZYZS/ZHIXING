@@ -35,8 +35,7 @@ use tauri_plugin_notification::NotificationExt;
 
 use crate::backup::BackupInfo;
 use crate::db::{
-    BootstrapInfo, Database, DevicePrefs, ReminderJob, TaskItem, load_device_prefs,
-    update_device_prefs,
+    BootstrapInfo, Database, DevicePrefs, ReminderJob, load_device_prefs, update_device_prefs,
 };
 use crate::error::AppResult;
 use crate::m1::{ListItem, StepItem, TaskDetail, TaskPatch, TaskRow, TaskSnapshot};
@@ -67,24 +66,6 @@ fn bootstrap(state: tauri::State<AppState>) -> AppResult<BootstrapInfo> {
         .lock()
         .map_err(|_| error::AppError::Message("资料库锁定失败".into()))?;
     db.bootstrap()
-}
-
-#[tauri::command]
-fn list_today_tasks(state: tauri::State<AppState>) -> AppResult<Vec<TaskItem>> {
-    let db = state
-        .db
-        .lock()
-        .map_err(|_| error::AppError::Message("资料库锁定失败".into()))?;
-    db.list_today_tasks()
-}
-
-#[tauri::command]
-fn create_today_task(state: tauri::State<AppState>, title: String) -> AppResult<TaskItem> {
-    let mut db = state
-        .db
-        .lock()
-        .map_err(|_| error::AppError::Message("资料库锁定失败".into()))?;
-    db.create_today_task(&title)
 }
 
 #[tauri::command]
@@ -124,42 +105,12 @@ fn edit_with_feedback(
 }
 
 #[tauri::command]
-fn schedule_test_reminder(
-    state: tauri::State<AppState>,
-    delay_seconds: Option<i64>,
-) -> AppResult<ReminderJob> {
-    let mut db = state
-        .db
-        .lock()
-        .map_err(|_| error::AppError::Message("资料库锁定失败".into()))?;
-    let job = db.schedule_test_reminder(delay_seconds.unwrap_or(60))?;
-    state.reminder.wake();
-    Ok(job)
-}
-
-#[tauri::command]
-fn pending_test_reminder(state: tauri::State<AppState>) -> AppResult<Option<ReminderJob>> {
-    let db = state
-        .db
-        .lock()
-        .map_err(|_| error::AppError::Message("资料库锁定失败".into()))?;
-    db.pending_test_reminder()
-}
-
-#[tauri::command]
 fn acknowledge_close_hint(app: AppHandle) -> AppResult<()> {
     update_device_prefs(|prefs| prefs.close_hint_acknowledged = true)?;
     if let Some(window) = app.get_webview_window("main") {
         let _ = window.hide();
     }
     Ok(())
-}
-
-#[tauri::command]
-fn hide_to_tray(app: AppHandle) {
-    if let Some(window) = app.get_webview_window("main") {
-        let _ = window.hide();
-    }
 }
 
 #[tauri::command]
@@ -199,32 +150,8 @@ fn create_list(
 }
 
 #[tauri::command]
-fn rename_list(state: tauri::State<AppState>, list_id: String, name: String) -> AppResult<()> {
-    lock_db(&state)?.rename_list(&list_id, &name)
-}
-
-#[tauri::command]
-fn set_list_project(
-    state: tauri::State<AppState>,
-    list_id: String,
-    enabled: bool,
-) -> AppResult<()> {
-    lock_db(&state)?.set_list_project(&list_id, enabled)
-}
-
-#[tauri::command]
 fn archive_list(state: tauri::State<AppState>, list_id: String, archived: bool) -> AppResult<()> {
     lock_db(&state)?.archive_list(&list_id, archived)
-}
-
-#[tauri::command]
-fn query_tasks(
-    state: tauri::State<AppState>,
-    view: String,
-    list_id: Option<String>,
-    search: Option<String>,
-) -> AppResult<Vec<TaskRow>> {
-    lock_db(&state)?.query_tasks(&view, list_id.as_deref(), search.as_deref())
 }
 
 #[tauri::command]
@@ -386,17 +313,6 @@ fn create_backup(state: tauri::State<AppState>) -> AppResult<BackupInfo> {
 #[tauri::command]
 fn list_backups() -> AppResult<Vec<BackupInfo>> {
     backup::list_backups()
-}
-
-#[tauri::command]
-fn send_test_notification(app: AppHandle) -> AppResult<()> {
-    let lang = system_language();
-    app.notification()
-        .builder()
-        .title(localized(&lang, "知行", "Zhixing", "知行"))
-        .body(localized(&lang, "这是一条即时测试通知。点击后应回到知行。", "This is a test notification. Click to return to Zhixing.", "テスト通知です。クリックすると知行に戻ります。"))
-        .show()
-        .map_err(|e| error::AppError::Message(e.to_string()))
 }
 
 fn system_language() -> String {
@@ -603,20 +519,12 @@ pub fn run() {
             dismiss_alert,
             focus_chime,
             bootstrap,
-            list_today_tasks,
-            create_today_task,
             complete_task,
             schedule::jump_to_today,
-            schedule_test_reminder,
-            pending_test_reminder,
             acknowledge_close_hint,
-            hide_to_tray,
             request_quit,
-            send_test_notification,
             list_lists,
             create_list,
-            rename_list,
-            set_list_project,
             archive_list,
             calendars::get_calendars,
             calendars::save_calendars,
@@ -635,7 +543,6 @@ pub fn run() {
             fonts::installed_fonts,
             trash::trash_preview,
             trash::empty_trash,
-            query_tasks,
             task_snapshot,
             task_summary,
             project_steps,

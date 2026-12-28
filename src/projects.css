@@ -684,9 +684,6 @@
 .pagehead:has(.projectprogress) {
   flex-wrap: wrap;
 }
-.hasdetail .pagehead .projectprogress {
-  display: none;
-}
 .porthead {
   gap: 0;
 }
