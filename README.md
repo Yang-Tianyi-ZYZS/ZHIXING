@@ -97,14 +97,12 @@
 ## 反馈与开发
 
 - 发现问题或有功能建议？欢迎在 [Issues](https://github.com/Yang-Tianyi-ZYZS/ZHIXING/issues) 反馈。 请用虚构数据举例。安全问题请[私下报告](SECURITY.md)。
-- [版本记录与测试范围](CHANGELOG.md) · [从源码构建](docs/development.md) · [参与贡献](CONTRIBUTING.md)
+- [版本记录与测试范围](CHANGELOG.md) · [从源码构建](docs/development.md) · [参与贡献](CONTRIBUTING.md) · [Linux 补充声明](THIRD_PARTY_LINUX.txt)
 
 ## 许可与项目立场
 
 知行支持开源社区，拥护人类文明共同进步，反对极端机构垄断公共知识和 AI 研究资源。
 
-知行 1.1.0 的原创代码和文档采用 [MITNC-1.1（No Capture）](LICENSE)。对于使用公开作品训练模型的机构，许可第 2 条关注两类行为。一类是限制公众使用模型开展研究，却对内部团队放宽同类限制。另一类是只向少数特定用户提供前沿模型能力。具体的授权范围和例外以许可原文为准。
+知行采用 [MITNC-1.1（No Capture）](LICENSE) 许可证。
 
-MITNC-1.1 属于源码可用许可，不符合 [OSI 的开源定义](https://opensource.org/osd)。已发布的 [v1.0.1](https://github.com/Yang-Tianyi-ZYZS/ZHIXING/blob/v1.0.1/LICENSE) 仍适用 MIT 许可。第三方组件保留各自的许可证。
-
-© 2026 杨天羿 (YANG TIANYI) · [第三方声明](THIRD_PARTY_NOTICES.txt) · [Linux 补充声明](THIRD_PARTY_LINUX.txt)
+© 2026 杨天羿 (YANG TIANYI) · [第三方声明](THIRD_PARTY_NOTICES.txt)

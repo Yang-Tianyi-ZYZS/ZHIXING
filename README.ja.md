@@ -82,12 +82,12 @@
 
 ご意見や不具合は [Issues](https://github.com/Yang-Tianyi-ZYZS/ZHIXING/issues) へお寄せください。 実際の個人データは添付せず、[セキュリティ上の問題は非公開でご報告ください](SECURITY.md)。
 
+[ビルド手順（中国語）](docs/development.md) · [Linux 補足ライセンス](THIRD_PARTY_LINUX.txt)
+
 ## ライセンスとプロジェクトの立場
 
 知行はオープンソースコミュニティを支持し、人類が共に文明を発展させていくことを擁護し、過激な組織が公共の知識や AI の研究資源を独占することに反対します。
 
-知行 1.1.0 の独自のコードと文書には、[MITNC-1.1（No Capture）](LICENSE) を適用します。第 2 条は、内部の研究者には課さない制限を外部の研究者に課す行為や、最先端モデルの機能を一部の利用者にのみ提供する行為などに基づいて、許諾の対象外となる者を定めています。適用条件と例外はライセンス原文をご確認ください。
+知行は [MITNC-1.1（No Capture）](LICENSE) ライセンスを採用しています。
 
-MITNC-1.1 はソースコードを公開するライセンスであり、[OSI のオープンソースの定義](https://opensource.org/osd) は満たしていません。公開済みの [v1.0.1](https://github.com/Yang-Tianyi-ZYZS/ZHIXING/blob/v1.0.1/LICENSE) には引き続き MIT ライセンスが適用されます。第三者のコンポーネントには、それぞれのライセンスが適用されます。
-
-[ビルド手順（中国語）](docs/development.md) · [第三者ライセンス](THIRD_PARTY_NOTICES.txt) · [Linux 補足](THIRD_PARTY_LINUX.txt)
+© 2026 杨天羿 (YANG TIANYI) · [第三者ライセンス](THIRD_PARTY_NOTICES.txt)

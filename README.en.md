@@ -82,12 +82,12 @@ System notifications hide titles by default. Find the setting in **Settings → 
 
 Send feedback in [Issues](https://github.com/Yang-Tianyi-ZYZS/ZHIXING/issues). Use synthetic examples and [report security issues privately](SECURITY.md).
 
+[Build instructions (Chinese)](docs/development.md) · [Linux notices](THIRD_PARTY_LINUX.txt)
+
 ## License and project values
 
 Zhixing supports the open source community, champions the shared progress of human civilization, and opposes attempts by extremist organizations to monopolize public knowledge and AI research resources.
 
-The original code and documentation in Zhixing 1.1.0 are available under [MITNC-1.1 (No Capture)](LICENSE). Section 2 defines exclusions based on conduct, including restrictions on public research that do not apply to internal teams and selective access to frontier model capabilities. See the license for the exact conditions and exceptions.
+Zhixing uses the [MITNC-1.1 (No Capture)](LICENSE) license.
 
-MITNC-1.1 is a source-available license and does not meet the [OSI Open Source Definition](https://opensource.org/osd). The published [v1.0.1 release](https://github.com/Yang-Tianyi-ZYZS/ZHIXING/blob/v1.0.1/LICENSE) remains under the MIT license. Third-party components retain their own licenses.
-
-[Build instructions (Chinese)](docs/development.md) · [Third-party notices](THIRD_PARTY_NOTICES.txt) · [Linux notices](THIRD_PARTY_LINUX.txt)
+© 2026 杨天羿 (YANG TIANYI) · [Third-party notices](THIRD_PARTY_NOTICES.txt)
