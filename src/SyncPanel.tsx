@@ -27,6 +27,8 @@ const fields: Record<string, string> = {
   today: "加入今天",
   done: "步骤状态",
 };
+const projectIntro = (item: api.SyncConflict) => item.field === "description" && item.key.startsWith("a/");
+const fieldName = (item: api.SyncConflict) => tr(projectIntro(item) ? "项目简介" : fields[item.field] || "");
 const short = (id: string) => id.slice(0, 8).toUpperCase();
 const counts = (lists: number, tasks: number, focus: number) =>
   `${tr("项目")} ${lists} · ${tr("任务")} ${tasks} · ${tr("专注记录")} ${focus}`;
@@ -89,10 +91,11 @@ function Resolution({
   const canEdit = ["title", "notes", "name", "description"].includes(item.field);
   const limit = item.field === "name" ? 80 : item.field === "title" ? 300 : 0;
   const count = limit ? Array.from(merged.trim()).length : 0;
+  const tooLong = pick === -1 && projectIntro(item) && merged.length > 2000;
   const invalid = pick === -1 && limit > 0 &&
     (!count || count > limit || /[\x00-\x1f\x7f-\x9f\u2028\u2029]/.test(merged));
   return (
-    <Modal title={tr("选择要保留的") + (tr(fields[item.field] || "") || tr("版本"))} close={close}>
+    <Modal title={tr("选择要保留的") + (fieldName(item) || tr("版本"))} close={close}>
       <b>{item.title}</b>
       <div className="choices">
         {item.choices.map((v, i) => (
@@ -146,6 +149,7 @@ function Resolution({
           onChange={(e) => edit(e.target.value)}
         />
       ))}
+      {tooLong && <small role="alert" className="danger">{tr("项目简介最多 2000 个字符。")}</small>}
       {error && <small className="danger">{error}</small>}
       <div className="actions">
         <button className="btn" disabled={busy} onClick={close}>
@@ -153,7 +157,7 @@ function Resolution({
         </button>
         <button
           className="btn primary"
-          disabled={busy || pick === undefined || invalid}
+          disabled={busy || pick === undefined || invalid || tooLong}
           onClick={() => save(Math.max(0, pick ?? 0), pick === -1 ? (limit ? merged.trim() : merged) : undefined)}
         >
           {tr("保留并同步")}
@@ -252,9 +256,9 @@ export function SyncPanel({ lists, updated }: { lists: api.ListItem[]; updated: 
     show(true);
   };
   return (
-    <section id="onedrive-sync" className="syncsection">
+    <section id="cloud-folder-sync" className="syncsection">
       <div className="between">
-        <h2>{tr("OneDrive 同步")}</h2>
+        <h2>{tr("网盘文件夹同步")}</h2>
         <span
           className={
             "syncbadge " +
@@ -265,6 +269,11 @@ export function SyncPanel({ lists, updated }: { lists: api.ListItem[]; updated: 
           {heading()}
         </span>
       </div>
+      <small id="sync-folder-help" className="synctip sync-folder-help">
+        {tr("请选择由网盘客户端自动双向同步的文件夹，并在本机保留所有文件。")}
+        <br />
+        {tr("例如，可将 OneDrive 文件夹设为「始终保留在此设备上」，或使用 Google Drive 的镜像模式。")}
+      </small>
       <div className="syncbox">
         <div className="syncrow">
           <div className="cloudmark">
@@ -273,10 +282,11 @@ export function SyncPanel({ lists, updated }: { lists: api.ListItem[]; updated: 
           <div className="syncname">
             <b>{linked ? tr("同步文件夹") : tr("在另一台电脑上接着做")}</b>
             <small>
-              {linked ? s?.path : tr("选择 OneDrive 中的专用文件夹，同步项目、任务和专注记录。")}
+              {linked ? s?.path : tr("使用专用文件夹同步项目、任务和专注记录。")}
             </small>
           </div>
-          <button className={"btn " + (!linked ? "primary" : "")} disabled={!s || busy} onClick={begin}>
+          <button className={"btn " + (!linked ? "primary" : "")} disabled={!s || busy} onClick={begin}
+            aria-describedby="sync-folder-help">
             <I name="FolderOpen" size={16} />
             {linked ? tr("更换路径") : tr("选择文件夹")}
           </button>
@@ -316,7 +326,7 @@ export function SyncPanel({ lists, updated }: { lists: api.ListItem[]; updated: 
               >
                 <I name="TriangleAlert" size={17} />
                 <span className="clip">
-                  {c.title} · {tr(fields[c.field] || "") || tr("内容")}
+                  {c.title} · {fieldName(c) || tr("内容")}
                   {tr("有多个版本")}
                 </span>
                 {tr("处理")}
@@ -327,7 +337,7 @@ export function SyncPanel({ lists, updated }: { lists: api.ListItem[]; updated: 
               <small>
                 {s.paused
                   ? tr("暂停期间仅在本机保存，恢复后继续收发。")
-                  : (last ? tr("已扫描 ") + last + " · " : "") + tr("云端上传进度请查看 OneDrive。")}
+                  : (last ? tr("已扫描 ") + last + " · " : "") + tr("请在网盘客户端查看上传进度。")}
               </small>
               <div className="flex">
                 <button
@@ -385,7 +395,7 @@ export function SyncPanel({ lists, updated }: { lists: api.ListItem[]; updated: 
           <p>
             {linked
               ? tr("请选择同一个资料库的新位置。确认后恢复自动同步。")
-              : tr("首台电脑请选择 OneDrive 下的空文件夹。其他电脑请等文件下载完成，再选同一个文件夹。")}
+              : tr("在第一台电脑上，请在网盘同步目录中选择一个空文件夹。其他电脑请等文件全部下载到本机后，再选择同一个文件夹。")}
           </p>
           <small className="synctip">{tr("仅使用本机磁盘上未共享的私人文件夹。请勿粘贴他人提供的路径。")}</small>
           <div className="flex">

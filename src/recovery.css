@@ -91,6 +91,35 @@
   margin: 16px 0 12px;
   width: max-content;
 }
+.backup-retention {
+  margin-top: 16px;
+  flex-wrap: wrap;
+}
+.backup-retention .flex {
+  flex-wrap: wrap;
+}
+.backup-retention input {
+  width: 5rem;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+  padding: 7px;
+  border: 1px solid var(--stroke);
+  border-radius: var(--radius);
+  background: var(--content);
+}
+.backup-history {
+  margin-top: 14px;
+}
+.backup-history summary {
+  width: fit-content;
+  cursor: pointer;
+  font-weight: 600;
+  padding-block: 5px;
+}
+.backup-history summary::marker,
+.backup-history summary:hover {
+  color: var(--primary);
+}
 .recovery-row {
   border-top: 1px solid var(--line);
   padding: 13px 0;

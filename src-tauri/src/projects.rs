@@ -8,6 +8,14 @@ use rusqlite::params;
 use serde::Serialize;
 use std::collections::HashSet;
 
+pub(crate) fn validate_description(text: &str) -> AppResult<()> {
+    // The editor uses HTML maxlength, which counts UTF-16 code units.
+    if text.encode_utf16().count() > 2000 {
+        return Err(AppError::Message("项目简介最多 2000 个字符。".into()));
+    }
+    Ok(())
+}
+
 #[derive(Serialize)]
 #[serde(rename_all = "camelCase")]
 pub struct RemovedList {
@@ -20,6 +28,39 @@ pub struct RemovedList {
 }
 
 impl Database {
+    pub fn edit_list(
+        &mut self,
+        list_id: &str,
+        name: &str,
+        color: &str,
+        project: bool,
+        description: Option<&str>,
+    ) -> AppResult<()> {
+        if color.len() != 7
+            || !color.starts_with('#')
+            || !color[1..].bytes().all(|c| c.is_ascii_hexdigit())
+        {
+            return Err(AppError::Message("颜色无效".into()));
+        }
+        let description = description.map(str::trim);
+        if let Some(text) = description {
+            validate_description(text)?;
+        }
+        self.atomic(|d| {
+            d.rename_list(list_id, name)?;
+            d.set_list_project(list_id, project)?;
+            // Never manufacture a description field for an untouched project.
+            // Clearing a previously set value must still reach other devices.
+            d.conn.execute(
+                "UPDATE lists SET color=?2, description=CASE
+                    WHEN description IS NULL THEN NULLIF(?3, '')
+                    ELSE COALESCE(?3, description) END WHERE id=?1",
+                params![list_id, color, description],
+            )?;
+            Ok(())
+        })
+    }
+
     pub fn reorder_tasks(
         &mut self,
         list_id: &str,
@@ -174,22 +215,9 @@ pub fn edit_list(
     name: String,
     color: String,
     project: bool,
+    description: Option<String>,
 ) -> AppResult<()> {
-    if color.len() != 7
-        || !color.starts_with('#')
-        || !color[1..].bytes().all(|c| c.is_ascii_hexdigit())
-    {
-        return Err(AppError::Message("颜色无效".into()));
-    }
-    lock_db(&state)?.atomic(|d| {
-        d.rename_list(&list_id, &name)?;
-        d.set_list_project(&list_id, project)?;
-        d.conn.execute(
-            "UPDATE lists SET color=?2 WHERE id=?1",
-            params![list_id, color],
-        )?;
-        Ok(())
-    })
+    lock_db(&state)?.edit_list(&list_id, &name, &color, project, description.as_deref())
 }
 #[tauri::command]
 pub fn remove_list(

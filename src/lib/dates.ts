@@ -1,3 +1,4 @@
+import { isCustomWorkdayRule } from "./workdays";
 import { displayTime, format, sundayFirst } from "./regional";
 import { language, tr } from "../locale";
 import { nextRepeatDate } from "./recurrence";
@@ -77,6 +78,10 @@ export function repeatLabel(t: { repeatRule?: string; dueDate?: string | null; p
   const anchor = t.dueDate || t.planStart || t.remindAt?.slice(0, 10);
   if (kind === "daily") return tr("每天");
   if (kind === "weekdays") return tr("工作日");
+  if (isCustomWorkdayRule(kind)) {
+    const days = [...kind.slice("workdays-".length)].map(d => weekName("2024-01-0" + d));
+    return tr("每周") + " · " + days.join(language() === "en" ? ", " : "、");
+  }
   if (kind === "workdays-jp") return tr("日本工作日");
   if (kind === "workdays-cn") return tr("中国工作日");
   if (kind === "weekly") {
@@ -114,9 +119,10 @@ const timeRE =
   /(?:(凌晨|早上|上午|中午|下午|傍晚|晚上|今晚|明早|早)\s*)?([零〇一二三四五六七八九十两\d]{1,3})(?::(\d{2})|[点时](半|一刻|三刻|[零〇一二三四五六七八九十\d]{1,3}分?)?)/gu;
 const startsWithClock = new RegExp("^" + timeRE.source, "u");
 
-// The storage model has no interval, ordinal-weekday or multi-day rule.
+// Keep unsupported interval, ordinal, regional and multi-day phrases as typed.
 // Reserve an attached clock too, to avoid a spurious one-off reminder today.
 const unsupportedRepeats = [
+  /每个?(?:中国|日本)工作日/,
   /每\s*(?:隔\s*)?[零〇一二三四五六七八九十两\d]+\s*(?:个\s*)?(?:周|星期|礼拜)(?:\s*一次)?(?:\s*(?:的\s*)?(?:周|星期|礼拜)?[一二三四五六日天])?/,
   /每个?月\s*(?:最后|倒数|第)\s*(?:[零〇一二三四五六七八九十两\d]+\s*)?(?:个\s*)?(?:周|星期|礼拜)[一二三四五六日天]/,
   /每个?(?:周|星期|礼拜)\s*[零〇一二三四五六七八九十两\d]+\s*次/,
@@ -242,7 +248,7 @@ export function parseInput(
     let d = "",
       start = "",
       end = "";
-    const recur = part.text.match(/每天|每个?(?:中国|日本)?工作日|每月(\d{1,2})[号日]|每个?(?:周|星期|礼拜)([一二三四五六日天])/);
+    const recur = part.text.match(/每天|每个?工作日|每月(\d{1,2})[号日]|每个?(?:周|星期|礼拜)([一二三四五六日天])/);
     if (recur) {
       if (recur[1]) {
         const n = Number(recur[1]);
@@ -259,7 +265,7 @@ export function parseInput(
         p.repeatRule = "weekly";
         d = dayOfWeek(recur[2]);
       } else {
-        p.repeatRule = recur[0] === "每天" ? "daily" : recur[0].includes("中国") ? "workdays-cn" : recur[0].includes("日本") ? "workdays-jp" : format.workdays;
+        p.repeatRule = recur[0] === "每天" ? "daily" : format.workdays;
         d = nextRepeatDate({rule: p.repeatRule, now});
       }
       part.take(recur);

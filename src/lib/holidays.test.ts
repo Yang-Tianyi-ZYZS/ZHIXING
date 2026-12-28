@@ -42,7 +42,7 @@ describe("offline mainland China calendar", () => {
 });
 
 describe("calendar selections", () => {
-  const none = { cn: false, jp: false, festival: false, term: false };
+  const none = { cn: false, jp: false, festival: false, term: false, us: false, fr: false };
   const jpOnly = { ...none, jp: true };
   const cnOnly = { ...none, cn: true };
   const festivalOnly = { ...none, festival: true };
@@ -108,7 +108,7 @@ describe("calendar selections", () => {
   it("allows every calendar to be disabled at once", () => {
     const disabled = normalizeCalendars(none);
     expect(disabled).toEqual(none);
-    for (const day of ["2026-01-01", "2026-05-05", "2026-09-22", "2027-02-14", "2028-01-26"])
+    for (const day of ["2026-01-01", "2026-05-05", "2026-07-03", "2026-07-14", "2026-09-22", "2027-02-14", "2028-01-26"])
       expect(calendarMark(day, disabled)).toBeUndefined();
   });
 

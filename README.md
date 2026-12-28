@@ -7,14 +7,14 @@
 
 <p align="center">
   <strong>把各个项目的待办放进「今天」，在时间轴上看清这周的进度。</strong><br>
-  免费开源 · 无需注册 · 离线可用 · 数据保存在本机
+  免费使用 · 源码可用 · 无需注册 · 离线可用 · 数据保存在本机
 </p>
 
 <p align="center">
-  <strong><a href="https://github.com/Yang-Tianyi-ZYZS/ZHIXING/releases/download/v1.0.1/Zhixing_1.0.1_x64-setup.exe">下载 Windows 版 (x64 .exe)</a></strong>
+  <strong><a href="https://github.com/Yang-Tianyi-ZYZS/ZHIXING/releases/download/v1.1.0/Zhixing_1.1.0_x64-setup.exe">下载 Windows 版 (x64 .exe)</a></strong>
   &nbsp; · &nbsp;
-  <strong><a href="https://github.com/Yang-Tianyi-ZYZS/ZHIXING/releases/download/v1.0.1/zhixing_1.0.1_amd64.deb">下载 Linux 版 (amd64 .deb)</a></strong><br>
-  安装包未签名。运行前请<a href="https://github.com/Yang-Tianyi-ZYZS/ZHIXING/releases/download/v1.0.1/SHA256SUMS.txt">核对 SHA-256</a>。
+  <strong><a href="https://github.com/Yang-Tianyi-ZYZS/ZHIXING/releases/download/v1.1.0/zhixing_1.1.0_amd64.deb">下载 Linux 版 (amd64 .deb)</a></strong><br>
+  安装包未签名。运行前请<a href="https://github.com/Yang-Tianyi-ZYZS/ZHIXING/releases/download/v1.1.0/SHA256SUMS.txt">核对 SHA-256</a>。
 </p>
 
 ![知行的「今天」视图，汇总各项目的待办、进度、专注计时和已完成事项](docs/images/today.png)
@@ -25,18 +25,22 @@
 
 ## 安装与升级
 
-[查看 1.0.1 发布说明](https://github.com/Yang-Tianyi-ZYZS/ZHIXING/releases/tag/v1.0.1) · 界面支持简体中文、英语和日语。
+[查看 1.1.0 发布说明](https://github.com/Yang-Tianyi-ZYZS/ZHIXING/releases/tag/v1.1.0) · 界面支持简体中文、英语和日语。
 
-知行不联网检查更新。Windows 安装程序不会下载组件，缺少 WebView2 时请先离线安装运行时。Linux 包面向 Ubuntu 24.04，实机兼容性仍待验证。升级前请备份。已启用同步时，先升级全部设备并等同步完成，再移除专注标题或清除专注记录。
+知行不联网检查更新。Windows 安装程序不会下载组件，缺少 WebView2 时请先离线安装运行时。Linux 包面向 Ubuntu 24.04，实机兼容性仍待验证。
 
-在「设置 → 节假日与地区」中，可跟随系统地区或同时显示中国和日本的节假日。工作日规则单独设置。启用日本工作日之前，请将全部同步设备升级到 1.0.0 或更新版本。
+升级前，在「设置 → 本机备份」点「立即备份」，核对备份后从托盘退出。**使用项目简介或自定义工作日前，请先将所有同步设备升级到 1.1.0。** 等各端同步完成后再清理专注记录。
 
-## 1.0.1 新功能
+> **节假日与调休信息仅供参考。** 知行不会自动联网更新应用或内置日历，收录的节假日、调休和补班日期可能有遗漏或偏差。安排工作前，请核对当地政府发布的最新官方日历和所在单位的通知，确认实际工作日和上下班时间。
 
-- 在「重要」「计划中」「全部」和各项目的列表中，点「加入今天」即可安排今天的工作，原排期不变。
-- 重复任务漏做了几天？点「跳转到今天」跳过往期，保留原来的重复规律。跳过的任务不计入完成记录。
-- 每个项目分别记住上次使用的「列表」或「推进图」。推进图默认从最早的计划开始日显示到最晚的截止日。
-- 在推进图空白处右键选「新建任务」，可以直接添加步骤、安排时间和调整占比。
+## 1.1.0 新功能
+
+- 任务栏角标显示今天到期且未完成的任务数。在「已完成」中可逐项勾选或全选，确认后移至回收站。
+- 点项目名称右侧的「项目简介」可展开或收起说明。推进图移除了底部的当前任务栏，为时间轴留出更多空间。
+- 在「设置 → 日历与时间格式 → 节假日」独立选择中国、日本、美国和法国的日历。新增的美国联邦节假日和法国本土全国公共假日覆盖 2025–2030 年。
+- 工作日重复可选周一至周五，或从一周七天中自由组合。已有任务沿用原规则。深色模式下的配色预览也会随之切换。
+- 本机备份列表支持折叠，自动备份保留期可设为 1–3650 天，新安装默认 7 天。关闭自动清理后仍会继续备份。
+- 「网盘文件夹同步」说明了本机完整保存和自动双向同步的要求。
 
 ## 从一句话开始
 
@@ -95,4 +99,12 @@
 - 发现问题或有功能建议？欢迎在 [Issues](https://github.com/Yang-Tianyi-ZYZS/ZHIXING/issues) 反馈。 请用虚构数据举例。安全问题请[私下报告](SECURITY.md)。
 - [版本记录与测试范围](CHANGELOG.md) · [从源码构建](docs/development.md) · [参与贡献](CONTRIBUTING.md)
 
-[MIT 许可证](LICENSE) © 2026 杨天羿 (YANG TIANYI) · [第三方声明](THIRD_PARTY_NOTICES.txt) · [Linux 补充声明](THIRD_PARTY_LINUX.txt)
+## 许可与项目立场
+
+知行支持开源社区，拥护人类文明共同进步，反对极端机构垄断公共知识和 AI 研究资源。
+
+知行 1.1.0 的原创代码和文档采用 [MITNC-1.1（No Capture）](LICENSE)。对于使用公开作品训练模型的机构，许可第 2 条关注两类行为。一类是限制公众使用模型开展研究，却对内部团队放宽同类限制。另一类是只向少数特定用户提供前沿模型能力。具体的授权范围和例外以许可原文为准。
+
+MITNC-1.1 属于源码可用许可，不符合 [OSI 的开源定义](https://opensource.org/osd)。已发布的 [v1.0.1](https://github.com/Yang-Tianyi-ZYZS/ZHIXING/blob/v1.0.1/LICENSE) 仍适用 MIT 许可。第三方组件保留各自的许可证。
+
+© 2026 杨天羿 (YANG TIANYI) · [第三方声明](THIRD_PARTY_NOTICES.txt) · [Linux 补充声明](THIRD_PARTY_LINUX.txt)

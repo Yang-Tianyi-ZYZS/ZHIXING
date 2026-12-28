@@ -18,7 +18,7 @@ it("uses Chinese holidays only for the explicit adjusted workday schedule", () =
   expect(first("2027-02-05")).toBe("2027-02-14");
   expect(first("2028-01-08")).toBe("2028-01-10");
   expect(parseInput("每个中国工作日九点开会", [], new Date("2026-02-15T08:00")).patch)
-    .toMatchObject({repeatRule: "workdays-cn", remindAt: "2026-02-24T09:00"});
+    .toEqual({});
 });
 
 describe("task editor dates", () => {

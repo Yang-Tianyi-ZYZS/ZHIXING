@@ -692,7 +692,7 @@ fn packet_with_stamps(path: &Path, lib: &str) -> AppResult<(Packet, CachedPacket
         for i in 0..count {
             let part = path.with_file_name(index.name(i));
             let (chunk, stamp) = read_checked(&part)
-                .map_err(|_| err("正在等待同步分片，请确认 OneDrive 已下载完整。"))?;
+                .map_err(|_| err("正在等待同步分片，请确认网盘客户端已下载所有分片。"))?;
             let expected = index.part_bytes.min(index.bytes - bytes.len());
             check(chunk.len() == expected)?;
             // Grow only as verified files arrive, never based on an untrusted
@@ -728,7 +728,7 @@ fn packet(path: &Path, lib: &str) -> AppResult<Packet> {
 fn manifest(p: &Path) -> AppResult<Manifest> {
     let m: Manifest = serde_json::from_slice(
         &read(&p.join("manifest.json"))
-            .map_err(|_| err("找不到资料库标识，请确认 OneDrive 已下载同步文件夹。"))?,
+            .map_err(|_| err("找不到资料库标识，请确认同步文件夹已完整下载到本机。"))?,
     )?;
     check(
         matches!(m.version, 1..=4)
@@ -744,7 +744,7 @@ fn inspect(p: &Path) -> AppResult<Option<(Manifest, Batch)>> {
             let name = item?.file_name().to_string_lossy().to_lowercase();
             if name != "desktop.ini" && name != "thumbs.db" {
                 return Err(err(
-                    "请使用空的专用文件夹。如需加入已有资料库，请等待 OneDrive 下载完整。",
+                    "请使用空的专用文件夹。如需加入已有资料库，请等待所有文件下载到本机。",
                 ));
             }
         }
@@ -752,7 +752,7 @@ fn inspect(p: &Path) -> AppResult<Option<(Manifest, Batch)>> {
     }
     let m = manifest(p)?;
     let b = packet(&p.join("baseline.json"), &m.library)
-        .map_err(|_| err("初始化文件尚未下载或校验失败，请等待 OneDrive 后重试。"))?;
+        .map_err(|_| err("初始化文件尚未下载或校验失败，请在网盘客户端确认下载完成后重试。"))?;
     check(
         b.digest == m.baseline
             && b.batch.device == m.owner
@@ -886,7 +886,7 @@ fn scan(s: &Ledger, cache: &mut Cache) -> AppResult<Scan> {
     }
     let base = s.path.join("baseline.json");
     if !regular_entry(&base)? {
-        return Err(err("缺少初始化文件，请等待 OneDrive 下载后重试。"));
+        return Err(err("缺少初始化文件，请等待网盘客户端下载完成后重试。"));
     }
     let mut scan = Scan {
         batches: Vec::new(),
@@ -950,7 +950,7 @@ fn scan(s: &Ledger, cache: &mut Cache) -> AppResult<Scan> {
         if let Err(e) = result {
             if name == "baseline.json" || s.receipts.contains_key(&name) {
                 return Err(err(
-                    "初始化或历史文件校验失败，暂停收发。请检查 OneDrive 文件。",
+                    "初始化文件或历史文件校验失败，已暂停收发。请检查同步文件夹中的文件。",
                 ));
             }
             scan.warning = Some(format!(

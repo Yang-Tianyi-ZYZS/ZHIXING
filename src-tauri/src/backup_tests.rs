@@ -27,6 +27,33 @@ fn database_backups_and_preferences_are_private_even_with_permissive_umask() {
 }
 
 #[test]
+fn project_description_survives_restore_and_upgrades_old_backups_only_on_the_copy() {
+    isolated(|db| {
+        let id = db.create_list("原项目", None).unwrap().id;
+        db.conn.execute("ALTER TABLE lists DROP COLUMN description", []).unwrap();
+        let old = create_manual_backup(db).unwrap();
+        *db = Database::open().unwrap();
+        let key = format!("a/{id}");
+        assert!(!crate::wire_rows::snapshot(db).unwrap()[&key].contains_key("description"));
+        db.edit_list(&id, "新项目", "#123456", true, Some("第一阶段\n验收")).unwrap();
+        let new = create_manual_backup(db).unwrap();
+        let selection = preview(db, &old.path).unwrap();
+        restore(db, &old.path, &selection.token).unwrap();
+        let old_item = &db.list_lists(true).unwrap()[1];
+        assert_eq!(old_item.name, "原项目");
+        assert!(old_item.description.is_empty());
+        assert!(!crate::wire_rows::snapshot(db).unwrap()[&key].contains_key("description"));
+        assert!(read_only(Path::new(&old.path)).unwrap()
+            .prepare("SELECT description FROM lists").is_err());
+        let selection = preview(db, &new.path).unwrap();
+        restore(db, &new.path, &selection.token).unwrap();
+        let restored = &db.list_lists(false).unwrap()[1];
+        assert_eq!(restored.name, "新项目");
+        assert_eq!(restored.description, "第一阶段\n验收");
+    });
+}
+
+#[test]
 fn schema_7_without_focus_markers_opens_and_restores_without_changing_the_source() {
     isolated(|db| {
         let id = Uuid::new_v4().to_string();
@@ -329,33 +356,142 @@ fn stale_backup_or_newer_edits_cannot_be_restored_silently() {
 }
 
 #[test]
-fn rotation_uses_independent_periods_and_keeps_legacy_and_manual_files() {
+fn daily_rotation_uses_local_dates_and_preserves_protected_snapshots() {
     isolated(|db| {
-        let manual = create_manual_backup(db).unwrap();
+        let at = Local.with_ymd_and_hms(2026, 1, 1, 12, 0, 0).unwrap().to_utc();
+        let manual = save(db, "manual", at).unwrap();
+        save(db, "upgrade", at).unwrap();
+        save(db, "restore", at).unwrap();
         let dir = paths::backups_dir().unwrap();
-        let legacy = dir.join("daily-2026-12-21T091011012Z.sqlite3");
+        let legacy = dir.join("daily-2025-12-21T091011012Z.sqlite3");
         fs::copy(&manual.path, &legacy).unwrap();
-        let at = Utc.with_ymd_and_hms(2026, 1, 1, 12, 0, 0).unwrap();
         for offset in 0..9 {
-            let time = at + chrono::Duration::days(offset * 7);
+            let time = at + chrono::Duration::days(offset);
             periodic(db, time).unwrap();
             periodic(db, time).unwrap();
+            if offset == 0 {
+                assert_eq!(get_backup_retention().unwrap(), Some(BackupRetention { days: 7, enabled: true }));
+                assert!(!list_backups().unwrap().iter().any(|b| b.kind == "weekly"));
+                save(db, "weekly", at).unwrap();
+            }
+            save(db, "event", time).unwrap();
             save(db, "event", time).unwrap();
         }
         let files = list_backups().unwrap();
         for (kind, count) in [
             ("manual", 1),
             ("legacy", 1),
+            ("upgrade", 1),
+            ("restore", 1),
             ("daily", 7),
-            ("weekly", 4),
-            ("event", 7),
+            ("weekly", 0),
+            ("event", 14),
         ] {
             assert_eq!(files.iter().filter(|f| f.kind == kind).count(), count);
         }
         let old = files.iter().find(|f| f.kind == "legacy").unwrap();
-        assert_eq!(old.created_at, "2026-12-21T09:10:11.012Z");
+        assert_eq!(old.created_at, "2025-12-21T09:10:11.012Z");
         assert!(Path::new(&manual.path).is_file() && legacy.is_file());
     })
+}
+
+#[test]
+fn first_cleanup_and_shorter_periods_need_confirmation_and_a_new_valid_copy() {
+    isolated(|db| {
+        let prefs = paths::device_prefs_path().unwrap();
+        fs::write(&prefs, r#"{"closeHintAcknowledged":true,"language":"ja"}"#).unwrap();
+        let at = Utc.with_ymd_and_hms(2026, 1, 1, 12, 0, 0).unwrap();
+        let old = save(db, "daily", at).unwrap();
+        let other = old.path.replace(&db.workspace_id, &Uuid::new_v4().to_string());
+        fs::copy(&old.path, &other).unwrap();
+        let future = save(db, "event", at + chrono::Duration::days(100)).unwrap();
+        let today = at + chrono::Duration::days(30);
+        periodic(db, today).unwrap();
+        assert_eq!(get_backup_retention().unwrap(), None);
+        assert!(Path::new(&old.path).is_file());
+        assert!(set_backup_retention(7, true, false).is_err());
+        assert!(set_backup_retention(0, true, true).is_err());
+        assert!(set_backup_retention(3651, true, true).is_err());
+        set_backup_retention(14, true, true).unwrap();
+        set_backup_retention(30, true, false).unwrap();
+        assert!(set_backup_retention(1, true, false).is_err());
+        assert_eq!(get_backup_retention().unwrap(), Some(BackupRetention { days: 30, enabled: true }));
+        set_backup_retention(1, true, true).unwrap();
+        crate::set_appearance("pine".into(), "dark".into()).unwrap();
+        let settings = crate::db::load_device_prefs().unwrap();
+        assert_eq!(settings.language, "ja");
+        assert_eq!(settings.backup_retention_days, Some(1));
+        periodic(db, today).unwrap();
+        assert!(Path::new(&old.path).is_file());
+        periodic(db, today + chrono::Duration::days(1)).unwrap();
+        assert!(!Path::new(&old.path).exists());
+        assert!(Path::new(&other).is_file() && Path::new(&future.path).is_file());
+    });
+}
+
+#[test]
+fn disabling_cleanup_persists_and_keeps_old_and_new_snapshots_until_reconfirmed() {
+    isolated(|db| {
+        let at = Utc.with_ymd_and_hms(2026, 1, 1, 12, 0, 0).unwrap();
+        set_backup_retention(14, true, true).unwrap();
+        periodic(db, at).unwrap();
+        let old = list_backups().unwrap().remove(0);
+        let old_event = save(db, "event", at).unwrap();
+        let old_weekly = save(db, "weekly", at).unwrap();
+        let off = set_backup_retention(14, false, false).unwrap();
+        assert!(!off.enabled);
+        assert_eq!(off.days, 14);
+        crate::set_appearance("pine".into(), "dark".into()).unwrap();
+        assert_eq!(crate::db::load_device_prefs().unwrap().backup_retention_days, None);
+        assert_eq!(get_backup_retention().unwrap(), Some(off));
+        let later = at + chrono::Duration::days(60);
+        periodic(db, later).unwrap();
+        periodic(db, later).unwrap();
+        let files = list_backups().unwrap();
+        assert_eq!(files.iter().filter(|f| f.kind == "daily").count(), 2);
+        for b in [&old, &old_event, &old_weekly] {
+            assert!(Path::new(&b.path).is_file());
+        }
+        // A longer period still needs approval when re-enabling cleanup.
+        assert!(set_backup_retention(30, true, false).is_err());
+        assert!(!get_backup_retention().unwrap().unwrap().enabled);
+        set_backup_retention(30, true, true).unwrap();
+        assert!(Path::new(&old.path).is_file());
+        periodic(db, later + chrono::Duration::days(1)).unwrap();
+        assert!(!Path::new(&old.path).exists());
+        assert_eq!(list_backups().unwrap().len(), 2);
+    })
+}
+
+#[test]
+fn explicit_off_is_not_a_fresh_install_even_when_there_are_no_automatic_files() {
+    isolated(|db| {
+        let at = Utc.with_ymd_and_hms(2026, 1, 1, 12, 0, 0).unwrap();
+        let off = set_backup_retention(1, false, false).unwrap();
+        periodic(db, at).unwrap();
+        periodic(db, at + chrono::Duration::days(70)).unwrap();
+        assert_eq!(get_backup_retention().unwrap(), Some(off));
+        assert_eq!(list_backups().unwrap().len(), 2);
+    })
+}
+
+#[test]
+fn invalid_preferences_or_a_failed_new_snapshot_never_trigger_rotation() {
+    isolated(|db| {
+        let at = Utc.with_ymd_and_hms(2026, 1, 1, 12, 0, 0).unwrap();
+        periodic(db, at).unwrap();
+        let old = list_backups().unwrap().remove(0);
+        crate::db::update_device_prefs(|prefs| prefs.backup_retention_days = Some(0)).unwrap();
+        let today = at + chrono::Duration::days(80);
+        assert!(periodic(db, today).is_err());
+        assert!(Path::new(&old.path).is_file());
+        assert_eq!(list_backups().unwrap().len(), 2);
+        set_backup_retention(7, true, true).unwrap();
+        db.conn.execute_batch("DROP TABLE tasks").unwrap();
+        assert!(periodic(db, today + chrono::Duration::days(1)).is_err());
+        assert!(Path::new(&old.path).is_file());
+        assert_eq!(list_backups().unwrap().len(), 2);
+    });
 }
 
 #[test]

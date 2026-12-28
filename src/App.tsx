@@ -2,7 +2,7 @@ import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { listen } from "@tauri-apps/api/event";
 import * as api from "./api";
 import type { ListItem, TaskPatch, TaskRow, TaskDetail } from "./api";
-import { applyAppearance, normalizeMode, normalizeTheme } from "./theme";
+import { applyAppearance, normalizeMode, normalizeTheme, watchSystemMode } from "./theme";
 import { Badge, CompletionPreview, Empty, I, IconBtn, Modal, Progress, TaskLine, type IconName } from "./ui";
 import { compareDeadline, deadlineDate, iso, md, mean, move, occurs, overdue, pretty, scheduled, weekday } from "./lib/dates";
 import { useSyncNotice } from "./SyncPanel";
@@ -24,6 +24,7 @@ import { Portfolio, Archives } from "./Portfolio";
 import { tr, setLocale } from "./locale";
 import { RemoveGroup, GroupTrash, ListActions } from "./GroupActions";
 import { EmptyTrashDialog } from "./EmptyTrash";
+import { CompletedTasks } from "./CompletedTasks";
 import { usePersonalization } from "./Personalize";
 import { ProjectNav } from "./ProjectNav";
 import "./sunlight.css";
@@ -109,6 +110,23 @@ export default function App() {
   );
 }
 
+function ProjectTitle({ name, description }: { name: string; description: string }) {
+  const [expanded, setExpanded] = useState(false);
+  return (
+    <>
+      <div className="flex project-title">
+        <h1 className="clip" title={name}>{name}</h1>
+        <button type="button" className="project-intro-toggle" aria-expanded={expanded}
+          aria-controls="project-intro" onClick={() => setExpanded(value => !value)}>
+          {tr("项目简介")}
+          <I name={expanded ? "ChevronUp" : "ChevronDown"} size={15} />
+        </button>
+      </div>
+      <div id="project-intro" className="project-intro" hidden={!expanded}>{description}</div>
+    </>
+  );
+}
+
 function Workspace({ data, opened, enter, publish }: {
   data: Snapshot; opened: boolean; enter: (id: string) => void; publish: (next: Snapshot) => void;
 }) {
@@ -124,7 +142,8 @@ function Workspace({ data, opened, enter, publish }: {
   const [where, jump] = useState<Where>({ view: "today", listId: "" });
   const { view, listId } = where;
   const [q, search] = useState(""),
-    [matches, found] = useState<Set<string> | null>(null);
+    [results, found] = useState<{ query: string; ids: Set<string> } | null>(null);
+  const matches = results?.query === q ? results.ids : null;
   const [selected, select] = useState(""),
     [detail, show] = useState<TaskDetail>();
   const [tab, setTab] = useState<ProjectTab>("gantt");
@@ -548,11 +567,9 @@ function Workspace({ data, opened, enter, publish }: {
     };
   }, [today]);
   useEffect(() => {
-    const media = matchMedia("(prefers-color-scheme: dark)");
     const apply = () => applyAppearance(theme, mode);
     apply();
-    media.addEventListener("change", apply);
-    return () => media.removeEventListener("change", apply);
+    if (mode === "system") return watchSystemMode(apply);
   }, [theme, mode]);
   useEffect(() => {
     if (listId && !list && (view === "project" || view === "list")) navigate("today");
@@ -589,7 +606,7 @@ function Workspace({ data, opened, enter, publish }: {
     const id = setTimeout(async () => {
       try {
         const results = await api.searchTaskIds(q.trim());
-        if (live) found(new Set(results));
+        if (live) found({ query: q, ids: new Set(results) });
       } catch (e) {
         if (live) failed(e);
       }
@@ -658,7 +675,7 @@ function Workspace({ data, opened, enter, publish }: {
         onClick={() => {
           go(key);
           if (key === "settings" && syncNotice)
-            requestAnimationFrame(() => document.getElementById("onedrive-sync")?.scrollIntoView({block: "center"}));
+            requestAnimationFrame(() => document.getElementById("cloud-folder-sync")?.scrollIntoView({block: "center"}));
         }}
       >
         <I name={icon} size={19} />
@@ -702,6 +719,7 @@ function Workspace({ data, opened, enter, publish }: {
     );
   }
   function content() {
+    if (view === "completed" && searching && !matches) return null;
     if (!rows.length && searching)
       return (
         <Empty
@@ -778,6 +796,15 @@ function Workspace({ data, opened, enter, publish }: {
           }
         />
       );
+    if (view === "completed") {
+      return <CompletedTasks key={q} rows={rows} searching={searching} renderTask={t => line(t)}
+        move={async selection => {
+          await updates.current;
+          await api.trashCompleted(boot.workspaceId, selection);
+          notify(tr("已移至回收站") + " · " + selection.length);
+          refreshSafe();
+        }} />;
+    }
     if (view === "planned") {
       const groups = [tr("已逾期"), tr("今天"), tr("明天"), tr("未来"), tr("更早安排")];
       return groups.map((text, i) => {
@@ -959,7 +986,9 @@ function Workspace({ data, opened, enter, publish }: {
           <section ref={taskPage} className={"page scroll taskpage " + (chart ? "projectpage" : "")} key={view + listId}>
             <header className="between pagehead">
               <div className="heading">
-                <h1 className="clip">{name}</h1>
+                {inProject && list?.description
+                  ? <ProjectTitle name={name} description={list.description} />
+                  : <h1 className="clip">{name}</h1>}
                 <p className={mark ? "today-events" : undefined} title={mark ? mark.title : undefined}>
                   {view === "today"
                     ? md(today) + "　" + weekday(today) + (mark ? "　·　" + mark.title : "")
@@ -1191,12 +1220,11 @@ function Workspace({ data, opened, enter, publish }: {
         <ListDialog
           list={dialog === "editlist" ? acting : undefined}
           close={() => modal(null)}
-          save={async (n, color, project) => {
+          save={async (n, color, project, description) => {
             let id = actionId;
             try {
-              if (dialog === "editlist") await api.editList(id, n, color, project);
-              else id = (await api.createList(n, color)).id;
-              if (dialog !== "editlist" && project) await api.setListProject(id, project);
+              if (dialog === "editlist") await api.editList(id, n, color, project, description);
+              else id = (await api.createList(n, color, project, description)).id;
               await refresh();
               navigate("list", id);
               return true;

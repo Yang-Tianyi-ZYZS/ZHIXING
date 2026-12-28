@@ -26,6 +26,13 @@ pub struct DevicePrefs {
     pub language: String,
     #[serde(default = "hide_titles_by_default")]
     pub hide_notification_titles: bool,
+    // Older installations need confirmation before applying the age limit.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub backup_retention_days: Option<u16>,
+    // Keep the last chosen period out of the active field while cleanup is off.
+    // Earlier builds see no active policy and preserve the existing history.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub disabled_backup_retention_days: Option<u16>,
 }
 
 fn hide_titles_by_default() -> bool {
@@ -54,6 +61,8 @@ impl Default for DevicePrefs {
             mode: default_mode(),
             language: "system".into(),
             hide_notification_titles: true,
+            backup_retention_days: None,
+            disabled_backup_retention_days: None,
         }
     }
 }
@@ -443,7 +452,8 @@ impl Database {
                 archived_at TEXT,
                 created_at TEXT NOT NULL,
                 updated_at TEXT NOT NULL,
-                deleted_at TEXT
+                deleted_at TEXT,
+                description TEXT
             );
             CREATE TABLE IF NOT EXISTS tasks (
                 id TEXT PRIMARY KEY,
@@ -500,6 +510,15 @@ impl Database {
             return Err(AppError::Message(
                 "资料库版本较新，请使用更新的知行打开。".into(),
             ));
+        }
+        // Additive to schema 7. Preserve NULL for projects that have never
+        // had a description, including those from older restored workspaces.
+        if !self.conn.query_row(
+            "SELECT EXISTS(SELECT 1 FROM pragma_table_info('lists') WHERE name='description')",
+            [],
+            |row| row.get::<_, bool>(0),
+        )? {
+            self.conn.execute("ALTER TABLE lists ADD COLUMN description TEXT", [])?;
         }
         self.migrate_v2()?;
         self.migrate_schedule()?;

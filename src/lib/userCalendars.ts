@@ -73,7 +73,7 @@ export function dayInfo(day: string, enabled: Calendars, custom: Hit[]) {
   return {
     ...(base ?? {
       kind: "custom", flag, label: Array.from(first.name).slice(0, 2).join(""),
-      jpTitle: "", jpLabel: "", jpName: "", localTitle: "",
+      jpTitle: "", jpLabel: "", localTitle: "", regions: [], shared: "",
     }),
     title: [base?.title, ...labels].filter(Boolean).join(" · "), custom,
   };

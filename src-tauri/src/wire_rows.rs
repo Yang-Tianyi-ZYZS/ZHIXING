@@ -38,8 +38,12 @@ fn day(d: &str) -> bool {
 
 pub fn snapshot(d: &Database) -> AppResult<Rows> {
     let mut out = Rows::new();
+    // json_patch omits a NULL description, preserving the legacy list shape
+    // until a user writes one. An explicit empty string syncs a later clear.
     let mut stmt=d.conn.prepare("
-    SELECT 'a/'||id,json_object('name',name,'color',color,'icon',icon,'position',sort_order,'archived',archived_at,'created',created_at,'deleted',deleted_at) FROM lists WHERE is_inbox=0
+    SELECT 'a/'||id,json_patch(
+       json_object('name',name,'color',color,'icon',icon,'position',sort_order,'archived',archived_at,'created',created_at,'deleted',deleted_at),
+       json_object('description',description)) FROM lists WHERE is_inbox=0
     UNION ALL SELECT 'b/'||id,json_object('title',title,'importance',importance,'notes',notes,'description',description,
        'location',json_array(CASE WHEN list_id=?1 THEN 'inbox' ELSE list_id END,removed_from),
        'progress',json_array(progress,progress_before_complete,completed_at),
@@ -63,6 +67,7 @@ pub fn snapshot(d: &Database) -> AppResult<Rows> {
 #[serde(deny_unknown_fields)]
 struct List {
     name: String,
+    description: Text,
     color: Text,
     icon: Text,
     position: u32,
@@ -170,8 +175,12 @@ pub fn apply(d: &Database, key: &str, f: &Fields) -> AppResult<()> {
     match kind {
         "a" => {
             let l: List = serde_json::from_value(serde_json::to_value(f)?)?;
+            if let Some(text) = l.description.as_deref() {
+                crate::projects::validate_description(text)?;
+            }
             check(
-                f.len() == 7
+                f.len() == 7 + usize::from(l.description.is_some())
+                    && f.get("description").is_none_or(Value::is_string)
                     && title(&l.name)
                     && stamp(&l.created)
                     && l.deleted.as_deref().is_none_or(stamp)
@@ -185,9 +194,13 @@ pub fn apply(d: &Database, key: &str, f: &Fields) -> AppResult<()> {
                         .as_deref()
                         .is_none_or(|v| v == "list" || v == "project"),
             )?;
-            d.conn.execute("INSERT INTO lists(id,name,color,icon,sort_order,archived_at,created_at,updated_at,deleted_at) VALUES(?1,?2,?3,?4,?5,?6,?7,?8,?9)
-         ON CONFLICT(id) DO UPDATE SET name=?2,color=?3,icon=?4,sort_order=?5,archived_at=?6,updated_at=?8,deleted_at=?9",
-        params![id,l.name,l.color,l.icon,l.position,l.archived,l.created,now,l.deleted])?;
+            d.conn.execute(
+                "INSERT INTO lists(id,name,color,icon,sort_order,archived_at,created_at,updated_at,deleted_at,description)
+                 VALUES(?1,?2,?3,?4,?5,?6,?7,?8,?9,?10)
+                 ON CONFLICT(id) DO UPDATE SET name=?2,color=?3,icon=?4,sort_order=?5,
+                   archived_at=?6,updated_at=?8,deleted_at=?9,description=COALESCE(?10,lists.description)",
+                params![id,l.name,l.color,l.icon,l.position,l.archived,l.created,now,l.deleted,l.description],
+            )?;
         }
         "b" => {
             let t: Task = serde_json::from_value(serde_json::to_value(f)?)?;

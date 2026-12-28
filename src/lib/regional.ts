@@ -1,10 +1,12 @@
+import { isCustomWorkdayRule, type WorkdayRule } from "./workdays";
+
 export type NativeRegion = {
   language: string; region: string; sunday: boolean | null; twelve: boolean | null; zone: string;
 };
 export type FormatPrefs = {
   firstDay: "system" | "monday" | "sunday";
   clock: "system" | "12" | "24";
-  workdays: "weekdays" | "workdays-cn" | "workdays-jp";
+  workdays: WorkdayRule;
 };
 
 export const formatKey = "zhixing.regional.v1";
@@ -12,13 +14,13 @@ export function normalizeFormat(raw: Partial<FormatPrefs> | null): FormatPrefs {
   return {
     firstDay: raw?.firstDay === "monday" || raw?.firstDay === "sunday" ? raw.firstDay : "system",
     clock: raw?.clock === "12" || raw?.clock === "24" ? raw.clock : "system",
-    workdays: raw?.workdays === "workdays-cn" || raw?.workdays === "workdays-jp" ? raw.workdays : "weekdays",
+    workdays: isCustomWorkdayRule(raw?.workdays) ? raw.workdays : "weekdays",
   };
 }
 
 export function holidaysFor(region: string) {
   const cn = region === "CN";
-  return { cn, jp: region === "JP", festival: cn, term: cn };
+  return { cn, jp: region === "JP", festival: cn, term: cn, us: region === "US", fr: region === "FR" };
 }
 
 export function defaults(info?: NativeRegion) {

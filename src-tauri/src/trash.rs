@@ -11,6 +11,48 @@ use serde::Serialize;
 use sha2::{Digest, Sha256};
 use tauri::Manager;
 
+#[derive(serde::Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub(crate) struct CompletedItem {
+    pub id: String,
+    pub list_id: String,
+    pub completed_at: String,
+}
+
+// Accept the exact selection the user confirmed, never "all completed now".
+// A sync, restore or reopen between selection and confirmation cancels the batch.
+#[tauri::command]
+pub(crate) fn trash_completed(
+    state: tauri::State<AppState>,
+    workspace: String,
+    items: Vec<CompletedItem>,
+) -> AppResult<()> {
+    lock_db(&state)?.trash_completed(&workspace, &items)
+}
+
+impl Database {
+    pub(crate) fn trash_completed(&mut self, workspace: &str, items: &[CompletedItem]) -> AppResult<()> {
+        let changed = || AppError::Message("任务或资料库已变更，请重新选择。".into());
+        if workspace != self.workspace_id || items.is_empty() {
+            return Err(changed());
+        }
+        self.atomic(|db| {
+            for item in items {
+                let eligible: bool = db.conn.prepare_cached(
+                    "SELECT EXISTS(SELECT 1 FROM tasks t JOIN lists l ON t.list_id=l.id
+                     WHERE t.id=?1 AND t.list_id=?2 AND t.completed_at=?3
+                     AND t.deleted_at IS NULL AND l.deleted_at IS NULL AND l.archived_at IS NULL)"
+                )?.query_row([&item.id, &item.list_id, &item.completed_at], |row| row.get(0))?;
+                if !eligible {
+                    return Err(changed());
+                }
+                db.delete_task(&item.id)?;
+            }
+            Ok(())
+        })
+    }
+}
+
 #[derive(Serialize)]
 #[serde(rename_all = "camelCase")]
 pub struct TrashPreview {

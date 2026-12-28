@@ -1,3 +1,4 @@
+import { isCustomWorkdayRule } from "./workdays";
 import { japanHolidays } from "./japanHolidays";
 import { mainlandWorkday } from "./mainland";
 
@@ -26,7 +27,10 @@ export function nextRepeatDate({
   if (reminder && reminder <= pad(now.getHours()) + ":" + pad(now.getMinutes())) {
     day.setDate(day.getDate() + 1);
   }
-  if (rule === "workdays-cn") {
+  if (isCustomWorkdayRule(rule)) {
+    const days = rule.slice("workdays-".length);
+    while (!days.includes(String(day.getDay() || 7))) day.setDate(day.getDate() + 1);
+  } else if (rule === "workdays-cn") {
     while (!mainlandWorkday(day)) day.setDate(day.getDate() + 1);
   } else if (rule === "workdays-jp") {
     const holiday = () => japanHolidays[day.getFullYear() + "-" + pad(day.getMonth()+1) + "-" + pad(day.getDate())];

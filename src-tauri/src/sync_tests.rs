@@ -1525,6 +1525,60 @@ fn project_ids(d: &Database) -> Vec<String> {
 }
 
 #[test]
+fn project_description_syncs_independently_of_renames_and_explicitly_clears() {
+    exercise(|a, b, p| {
+        let id = a.lock().unwrap().create_list_with_details(
+            "示例", None, Some("  "), true,
+        ).unwrap().id;
+        let key = format!("a/{id}");
+        a.lock().unwrap().edit_list(&id, "示例", "#123456", true, Some("")).unwrap();
+        let legacy = wire_rows::snapshot(&a.lock().unwrap()).unwrap()[&key].clone();
+        assert_eq!(legacy.len(), 7);
+        assert!(!legacy.contains_key("description"));
+        pair(&a, &b, &p);
+        a.lock().unwrap().edit_list(&id, "示例", "#123456", true, Some("排期\n交付")).unwrap();
+        b.lock().unwrap().rename_list(&id, "改名").unwrap();
+        poll(&a);
+        poll(&b);
+        poll(&a);
+        equal(&a, &b);
+        assert!(status(&b).unwrap().conflicts.is_empty());
+        let items = b.lock().unwrap().list_lists(true).unwrap();
+        let item = &items[1];
+        assert_eq!(item.name, "改名");
+        assert_eq!(item.description, "排期\n交付");
+        b.lock().unwrap().edit_list(&id, "改名", "#123456", true, Some("")).unwrap();
+        poll(&b);
+        poll(&a);
+        equal(&a, &b);
+        assert_eq!(wire_rows::snapshot(&a.lock().unwrap()).unwrap()[&key]["description"], "");
+    });
+}
+
+#[test]
+fn project_description_import_preserves_legacy_omission_and_rejects_invalid_fields() {
+    exercise(|a, b, p| {
+        let id = a.lock().unwrap().create_list_with_details(
+            "计划", None, Some("交付清单"), true,
+        ).unwrap().id;
+        pair(&a, &b, &p);
+        let db = b.lock().unwrap();
+        let key = format!("a/{id}");
+        let mut row = wire_rows::snapshot(&db).unwrap()[&key].clone();
+        assert_eq!(row.remove("description").unwrap(), "交付清单");
+        row.insert("name".into(), "旧设备改名".into());
+        wire_rows::apply(&db, &key, &row).unwrap();
+        for value in [Value::Null, Value::from(false), Value::from("字".repeat(2001))] {
+            row.insert("description".into(), value);
+            assert!(wire_rows::apply(&db, &key, &row).is_err());
+        }
+        let item = &db.list_lists(false).unwrap()[1];
+        assert_eq!(item.name, "旧设备改名");
+        assert_eq!(item.description, "交付清单");
+    });
+}
+
+#[test]
 fn task_order_preserves_completion_and_rejects_stale_or_partial_drags() {
     exercise(|_, b, _| {
         let foreign = task(&b);
@@ -1713,5 +1767,32 @@ fn project_order_disambiguates_same_name_projects_created_offline() {
         poll(&b);
         assert_eq!(project_ids(&b.lock().unwrap()), new);
         equal(&a, &b);
+    });
+}
+
+#[test]
+fn custom_weekend_repeat_survives_sync_and_completion() {
+    exercise(|a, b, path| {
+        let id = task(&a);
+        a.lock().unwrap().patch_task(&id, TaskPatch {
+            due_date: Some("2030-10-06".into()), // Sunday
+            repeat_rule: Some("workdays-67".into()),
+            ..Default::default()
+        }).unwrap();
+        pair(&a, &b, &path);
+        {
+            let mut db = b.lock().unwrap();
+            assert_eq!(db.get_task(&id).unwrap().repeat_rule, "workdays-67");
+            db.complete_task(&id).unwrap();
+        }
+        poll(&b);
+        poll(&a);
+        equal(&a, &b);
+        let db = a.lock().unwrap();
+        let tasks = db.query_tasks("all", None, None).unwrap();
+        assert_eq!(tasks.len(), 1);
+        let next = db.get_task(&tasks[0].id).unwrap();
+        assert_eq!(next.repeat_rule, "workdays-67");
+        assert_eq!(next.due_date.as_deref(), Some("2030-10-12"));
     });
 }

@@ -1,3 +1,4 @@
+import { WorkdayPicker } from "./WorkdayPicker";
 import { useEffect, useRef, useState } from "react";
 import type { TaskPatch } from "./api";
 import { format } from "./lib/regional";
@@ -212,18 +213,7 @@ export function RepeatFields({ task, change }: RepeatProps) {
           </button>
         ))}
       </div>
-      {frequency === "weekdays" && <>
-        <label className="repeat-line">
-          {tr("工作日规则")}
-          <select value={rule} onChange={e => change({rule: e.target.value})}>
-            <option value="weekdays">{tr("周一至周五")}</option>
-            <option value="workdays-cn">{tr("中国大陆放假调休")}</option>
-            <option value="workdays-jp">{tr("日本工作日")}</option>
-          </select>
-        </label>
-        <small>{tr("超出 2025–2027 年时按周一至周五重复。")}</small>
-      {rule === "workdays-jp" && <small>{tr("使用日本工作日规则前，请先将所有同步设备升级到支持此规则的版本。")}</small>}
-      </>}
+      {frequency === "weekdays" && <WorkdayPicker rule={rule} change={rule => change({ rule })} />}
       {frequency === "weekly" && (
         <div className="repeat-days" role="group" aria-label={tr("每周")}>
           {Array.from({ length: 7 }, (_, i) => {

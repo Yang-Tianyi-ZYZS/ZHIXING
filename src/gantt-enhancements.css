@@ -149,8 +149,7 @@
   font-size: calc(14px * var(--g-font));
 }
 .ganttcanvas .subrow .gname .clip,
-.ganttcanvas .num input,
-.gantt .gsummary b {
+.ganttcanvas .num input {
   font-size: calc(13px * var(--g-font));
 }
 .ganttcanvas .num input {

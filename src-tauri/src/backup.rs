@@ -5,7 +5,7 @@ use crate::{
     error::{AppError, AppResult},
     paths,
 };
-use chrono::{DateTime, Datelike, Local, NaiveDateTime, SecondsFormat, Utc};
+use chrono::{DateTime, Local, NaiveDateTime, SecondsFormat, Utc};
 use rusqlite::{
     Connection, OpenFlags,
     backup::{Backup, StepResult},
@@ -196,20 +196,51 @@ pub fn list_backups() -> AppResult<Vec<BackupInfo>> {
     Ok(items)
 }
 
-fn history(dir: &Path, owner: &str, kind: &str) -> AppResult<Vec<(DateTime<Utc>, PathBuf)>> {
-    let mut files = Vec::new();
-    for entry in fs::read_dir(dir)? {
-        let entry = entry?;
-        if entry.file_type()?.is_file()
-            && let Some(name) = snapshot_name(&entry.path())
-            && name.owner.as_deref() == Some(owner)
-            && name.kind == kind
-        {
-            files.push((name.created, entry.path()));
-        }
+const DEFAULT_RETENTION_DAYS: u16 = 7;
+
+fn validate_retention(days: u16) -> AppResult<u16> {
+    if !(1..=3650).contains(&days) {
+        return Err(err("请输入 1 到 3650 之间的整数。"));
     }
-    files.sort_unstable_by(|a, b| b.cmp(a));
-    Ok(files)
+    Ok(days)
+}
+
+#[derive(Debug, PartialEq, Serialize)]
+pub struct BackupRetention {
+    days: u16,
+    enabled: bool,
+}
+
+// Serialize changes with the actual rotation. Once disabling has succeeded,
+// no background worker can finish deleting files under a stale policy.
+fn retention_lock() -> AppResult<MutexGuard<'static, ()>> {
+    static RETENTION: Mutex<()> = Mutex::new(());
+    RETENTION.lock().map_err(|_| err("设置保存失败。"))
+}
+
+#[tauri::command]
+pub fn get_backup_retention() -> AppResult<Option<BackupRetention>> {
+    let prefs = crate::db::load_device_prefs()?;
+    let disabled = prefs.disabled_backup_retention_days;
+    disabled
+        .or(prefs.backup_retention_days)
+        .map(validate_retention)
+        .transpose()
+        .map(|days| days.map(|days| BackupRetention { days, enabled: disabled.is_none() }))
+}
+
+#[tauri::command]
+pub fn set_backup_retention(days: u16, enabled: bool, confirmed: bool) -> AppResult<BackupRetention> {
+    let days = validate_retention(days)?;
+    let _guard = retention_lock()?;
+    if enabled && !confirmed && get_backup_retention()?.is_none_or(|old| !old.enabled || days < old.days) {
+        return Err(err("请先确认自动备份清理范围。"));
+    }
+    crate::db::update_device_prefs(|prefs| {
+        prefs.backup_retention_days = enabled.then_some(days);
+        prefs.disabled_backup_retention_days = (!enabled).then_some(days);
+    })?;
+    Ok(BackupRetention { days, enabled })
 }
 
 // run_to_completion retries SQLITE_BUSY and SQLITE_LOCKED forever. Limit only
@@ -260,19 +291,7 @@ fn save(db: &Database, kind: &str, now: DateTime<Utc>) -> AppResult<BackupInfo> 
         let _ = fs::remove_file(&temp);
     }
     result?;
-    let info = inspect(&path, name)?;
-    let keep = match kind {
-        "daily" | "event" => 7,
-        "weekly" => 4,
-        _ => return Ok(info),
-    };
-    // A clock rollback must not remove the file just returned to the caller.
-    if let Ok(files) = history(&dir, &db.workspace_id, kind) {
-        for (_, older) in files.into_iter().filter(|(_, p)| p != &path).skip(keep - 1) {
-            let _ = fs::remove_file(older);
-        }
-    }
-    Ok(info)
+    inspect(&path, name)
 }
 
 pub fn create_manual_backup(db: &Database) -> AppResult<BackupInfo> {
@@ -291,19 +310,50 @@ pub fn before_upgrade(db: &Database) -> AppResult<()> {
 fn periodic(db: &Database, now: DateTime<Utc>) -> AppResult<()> {
     let dir = paths::backups_dir()?;
     let today = now.with_timezone(&Local).date_naive();
-    for kind in ["daily", "weekly"] {
-        let exists = history(&dir, &db.workspace_id, kind)?
-            .iter()
-            .any(|(at, _)| {
-                let day = at.with_timezone(&Local).date_naive();
-                if kind == "daily" {
-                    day == today
-                } else {
-                    day.iso_week() == today.iso_week()
-                }
-            });
-        if !exists {
-            save(db, kind, now)?;
+    let mut history = Vec::new();
+    let mut has_automatic = false;
+    for entry in fs::read_dir(dir)? {
+        let entry = entry?;
+        let path = entry.path();
+        if entry.file_type()?.is_file()
+            && let Some(name) = snapshot_name(&path)
+            && matches!(name.kind.as_str(), "daily" | "weekly" | "event")
+        {
+            has_automatic = true;
+            if name.owner.as_deref() != Some(db.workspace_id.as_str()) {
+                continue;
+            }
+            let day = name.created.with_timezone(&Local).date_naive();
+            if name.kind == "daily" && day == today {
+                return Ok(());
+            }
+            history.push((day, path));
+        }
+    }
+    // Previously the first daily backup each week was copied twice. Keep the
+    // existing weekly files under the same age policy without duplicating new ones.
+    save(db, "daily", now)?;
+    // Only prune after the new snapshot passes verification and is published.
+    // A damaged preferences file must not shorten retention to the default.
+    let _guard = retention_lock()?;
+    let Some(policy) = get_backup_retention()? else {
+        // No old automatic files anywhere on the device: start a fresh policy.
+        // Otherwise keep all history until the user approves it in Settings.
+        if !has_automatic {
+            crate::db::update_device_prefs(|prefs| {
+                prefs.backup_retention_days.get_or_insert(DEFAULT_RETENTION_DAYS);
+            })?;
+        }
+        return Ok(());
+    };
+    if !policy.enabled {
+        return Ok(());
+    }
+    for (day, path) in history {
+        if (today - day).num_days() >= i64::from(policy.days)
+            && let Err(e) = fs::remove_file(path)
+        {
+            eprintln!("[backup] could not remove an expired snapshot: {e}");
         }
     }
     Ok(())

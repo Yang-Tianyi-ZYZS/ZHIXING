@@ -1,0 +1,33 @@
+.completed-tools {
+  position: sticky;
+  top: 0;
+  z-index: 3;
+  padding: 10px 0;
+  background: var(--content);
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.completed-tools .flex {
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.completed-tools input,
+.completed-choice input {
+  width: 18px;
+  height: 18px;
+  margin: 0 3px;
+  accent-color: var(--primary);
+  flex: none;
+}
+.completed-choice .tasktext {
+  display: flex;
+  overflow-wrap: anywhere;
+}
+.completed-preview {
+  margin: 0;
+  padding: 0 0 0 1.4em;
+  max-height: 25vh;
+  overflow: auto;
+  color: var(--muted);
+  line-height: 1.75;
+}

@@ -1,4 +1,208 @@
 {
+ "项目简介": [
+  "Project description",
+  "プロジェクトの概要"
+ ],
+ "可选，写下项目目标或需要记住的事项": [
+  "Optional. Add goals or reminders for this project.",
+  "任意で目標や覚えておきたいことを記入できます。"
+ ],
+ "使用项目简介前，请先将所有同步设备升级到支持此功能的版本。": [
+  "Before using project descriptions, update all synced devices to a version that supports them.",
+  "プロジェクトの概要を使用する前に、同期するすべての端末を対応版に更新してください。"
+ ],
+ "项目简介最多 2000 个字符。": [
+  "Project descriptions can contain up to 2,000 characters.",
+  "プロジェクトの概要は 2,000 文字以内で入力してください。"
+ ],
+ "任务或资料库已变更，请重新选择。": [
+  "The tasks or workspace have changed. Select the tasks again.",
+  "タスクまたはライブラリが変更されました。もう一度選択してください。"
+ ],
+ "全选": [
+  "Select all",
+  "すべて選択"
+ ],
+ "全选搜索结果": [
+  "Select all results",
+  "検索結果をすべて選択"
+ ],
+ "已选": [
+  "Selected",
+  "選択済み"
+ ],
+ "批量选择": [
+  "Select tasks",
+  "複数選択"
+ ],
+ "清除全部": [
+  "Clear all",
+  "すべて削除"
+ ],
+ "清除已完成任务": [
+  "Clear completed tasks",
+  "完了したタスクを削除"
+ ],
+ "将 {count} 项已完成任务移至回收站？": [
+  "Move completed tasks to the trash ({count})?",
+  "完了したタスク {count} 件をゴミ箱に移動しますか？"
+ ],
+ "可从回收站恢复。已开启同步时，其他设备也会收到此更改。": [
+  "You can restore them from the trash. If sync is on, this change will also appear on your other devices.",
+  "ゴミ箱から復元できます。同期が有効な場合は、他の端末にも反映されます。"
+ ],
+ "自动备份保留天数（含今天）": [
+  "Days to keep automatic backups, including today",
+  "自動バックアップの保存日数（今日を含む）"
+ ],
+ "每日备份成功后，自动删除当前资料库超期的每日、每周和操作前备份。手动、升级前、恢复前和旧版备份不自动删除。": [
+  "After a successful daily backup, expired daily, weekly and pre-operation backups of the active library are deleted. Manual, pre-upgrade, pre-restore and legacy backups are kept.",
+  "日次バックアップの成功後、使用中のライブラリの保存期限を過ぎた日次・週次・操作前のバックアップを自動削除します。手動・アップグレード前・復元前・旧版のバックアップは残ります。"
+ ],
+ "保留天数已保存": [
+  "Retention period saved",
+  "保存日数を保存しました"
+ ],
+ "请输入 1 到 3650 之间的整数。": [
+  "Enter a whole number from 1 to 3650.",
+  "1～3650 の整数を入力してください。"
+ ],
+ "请先确认自动备份清理范围。": [
+  "Confirm which automatic backups will be deleted first.",
+  "自動削除の対象を先に確認してください。"
+ ],
+ "启用清理": [
+  "Enable cleanup",
+  "自動削除を有効にする"
+ ],
+ "检测到已有自动备份。确认启用前，不会按天清理。": [
+  "Existing automatic backups were found. Age-based cleanup will stay off until you confirm.",
+  "既存の自動バックアップが見つかりました。保存日数による削除は、有効にするまで行いません。"
+ ],
+ "确认自动清理": [
+  "Confirm automatic cleanup",
+  "自動削除の確認"
+ ],
+ "本机将只保留最近 {days} 天的自动备份（含今天）。清理后无法撤销。": [
+  "This device will keep automatic backups for the last {days} days, including today. Deletion cannot be undone.",
+  "この端末では、今日を含む直近 {days} 日分の自動バックアップのみを残します。削除は取り消せません。"
+ ],
+ "确认保存": [
+  "Confirm and save",
+  "確認して保存"
+ ],
+ "备份列表": [
+  "Backup history",
+  "バックアップ一覧"
+ ],
+ "日历与时间格式": [
+  "Calendar and time format",
+  "カレンダーと時刻の形式"
+ ],
+ "手动选择": [
+  "Manual",
+  "手動選択"
+ ],
+ "美国联邦节假日": [
+  "US federal holidays",
+  "米国の連邦祝日"
+ ],
+ "法国本土公共假日": [
+  "Public holidays in metropolitan France",
+  "フランス本土の祝日"
+ ],
+ "美国联邦节假日仅收录 2025–2030 年。": [
+  "US federal holidays are available for 2025–2030 only.",
+  "米国の連邦祝日は 2025～2030 年分のみです。"
+ ],
+ "法国本土公共假日仅收录 2025–2030 年。": [
+  "Public holidays in metropolitan France are available for 2025–2030 only.",
+  "フランス本土の祝日は 2025～2030 年分のみです。"
+ ],
+ "美国": [
+  "United States",
+  "米国"
+ ],
+ "法国": [
+  "France",
+  "フランス"
+ ],
+ "联邦补休": [
+  "Observed federal holiday",
+  "連邦の振替休日"
+ ],
+ "马丁·路德·金纪念日": [
+  "Martin Luther King Jr. Day",
+  "キング牧師記念日"
+ ],
+ "华盛顿诞辰": [
+  "Washington’s Birthday",
+  "ワシントン誕生日"
+ ],
+ "阵亡将士纪念日": [
+  "Memorial Day",
+  "戦没将兵追悼記念日"
+ ],
+ "六月节": [
+  "Juneteenth National Independence Day",
+  "ジューンティーンス"
+ ],
+ "独立日": [
+  "Independence Day",
+  "独立記念日"
+ ],
+ "劳工节": [
+  "Labor Day",
+  "労働者の日"
+ ],
+ "哥伦布日": [
+  "Columbus Day",
+  "コロンブス・デー"
+ ],
+ "退伍军人节": [
+  "Veterans Day",
+  "退役軍人の日"
+ ],
+ "感恩节": [
+  "Thanksgiving Day",
+  "感謝祭"
+ ],
+ "圣诞节": [
+  "Christmas Day",
+  "クリスマス"
+ ],
+ "复活节星期一": [
+  "Easter Monday",
+  "復活祭翌日の月曜日"
+ ],
+ "二战欧洲胜利日": [
+  "Victory in Europe Day",
+  "欧州戦勝記念日"
+ ],
+ "耶稣升天节": [
+  "Ascension Day",
+  "キリスト昇天祭"
+ ],
+ "圣灵降临节星期一": [
+  "Whit Monday",
+  "聖霊降臨祭翌日の月曜日"
+ ],
+ "法国国庆日": [
+  "Bastille Day",
+  "フランス革命記念日"
+ ],
+ "圣母升天节": [
+  "Assumption of Mary",
+  "聖母被昇天祭"
+ ],
+ "诸圣节": [
+  "All Saints’ Day",
+  "諸聖人の日"
+ ],
+ "一战停战纪念日": [
+  "Armistice Day",
+  "第一次世界大戦休戦記念日"
+ ],
  "跳转到今天": [
   "Jump to Today",
   "今日にジャンプ"
@@ -471,14 +675,6 @@
   "Workdays in China",
   "中国の営業日"
  ],
- "未勾选或超出 2025–2027 年时按周一至周五重复。": [
-  "When disabled or outside 2025–2027, repeats Monday to Friday.",
-  "選択を外した場合や2025～2027年以外は、月曜から金曜まで繰り返します。"
- ],
- "按中国大陆放假调休安排": [
-  "Follow the mainland China holiday and workday schedule",
-  "中国本土の祝休日・振替出勤日に合わせる"
- ],
  "中国节日和节气仅收录 2025–2035 年。": [
   "Chinese festivals and solar terms are available for 2025–2035 only.",
   "中国の節日と二十四節気は2025～2035年のみ収録しています。"
@@ -739,9 +935,9 @@
   "A batch with the same name has different contents. The original file was kept.",
   "同名の同期ファイルの内容が異なるため、元のファイルを残しました。"
  ],
- "找不到资料库标识，请确认 OneDrive 已下载同步文件夹。": [
-  "Library ID missing. Check that OneDrive has downloaded the sync folder.",
-  "ライブラリIDが見つかりません。OneDrive の同期フォルダーがダウンロード済みか確認してください。"
+ "找不到资料库标识，请确认同步文件夹已完整下载到本机。": [
+  "Library ID missing. Check that the entire sync folder has been downloaded to this computer.",
+  "ライブラリ ID が見つかりません。同期フォルダー全体がこの端末にダウンロードされているか確認してください。"
  ],
  "文件夹内容已更改，请重新检查。": [
   "The folder contents changed. Check again.",
@@ -763,9 +959,9 @@
   "This folder belongs to another library. Sync has stopped.",
   "別のライブラリのフォルダーのため、同期を停止しました。"
  ],
- "缺少初始化文件，请等待 OneDrive 下载后重试。": [
-  "Initial file missing. Wait for OneDrive to download it and try again.",
-  "初期ファイルが見つかりません。OneDrive のダウンロード後に再試行してください。"
+ "缺少初始化文件，请等待网盘客户端下载完成后重试。": [
+  "Initial file missing. Wait for your cloud storage app to finish downloading it, then try again.",
+  "初期ファイルが見つかりません。クラウドストレージアプリでダウンロードが完了してから再試行してください。"
  ],
  "发现被改名或重复的批次，已保留原文件。": [
   "A renamed or duplicate batch was found. The original file was kept.",
@@ -775,9 +971,9 @@
   "An older batch failed verification. Local data was kept.",
   "過去の同期データを検証できなかったため、この端末のデータを残しました。"
  ],
- "初始化或历史文件校验失败，暂停收发。请检查 OneDrive 文件。": [
-  "An initial or older sync file failed verification. Sync paused. Check the files in OneDrive.",
-  "初期ファイルまたは履歴の検証に失敗し、同期を一時停止しました。OneDrive のファイルを確認してください。"
+ "初始化文件或历史文件校验失败，已暂停收发。请检查同步文件夹中的文件。": [
+  "An initial or older sync file failed verification. Sync paused. Check the files in the sync folder.",
+  "初期ファイルまたは履歴ファイルの検証に失敗したため、同期を一時停止しました。同期フォルダー内のファイルを確認してください。"
  ],
  "已跳过异常文件 {}。{}": [
   "Skipped invalid file “{}”. {}",
@@ -3083,9 +3279,17 @@
   "Local only",
   "この端末のみ"
  ],
- "OneDrive 同步": [
-  "OneDrive sync",
-  "OneDrive 同期"
+ "网盘文件夹同步": [
+  "Cloud folder sync",
+  "クラウドフォルダー同期"
+ ],
+ "请选择由网盘客户端自动双向同步的文件夹，并在本机保留所有文件。": [
+  "Choose a folder that syncs automatically in both directions and keeps all files on this computer.",
+  "クラウドストレージアプリで自動的に双方向同期され、すべてのファイルがこの端末に保存されるフォルダーを選択してください。"
+ ],
+ "例如，可将 OneDrive 文件夹设为「始终保留在此设备上」，或使用 Google Drive 的镜像模式。": [
+  "For example, choose “Always keep on this device” in OneDrive or “Mirror files” in Google Drive.",
+  "たとえば、OneDrive では「このデバイス上に常に保持する」を、Google ドライブでは「ファイルをミラーリングする」を選択します。"
  ],
  "同步文件夹": [
   "Sync folder",
@@ -3095,9 +3299,9 @@
   "Continue on another computer",
   "別の端末で続きを作業"
  ],
- "选择 OneDrive 中的专用文件夹，同步项目、任务和专注记录。": [
-  "Use a dedicated OneDrive folder for projects, tasks and focus history.",
-  "専用の OneDrive フォルダーでプロジェクト、タスク、集中記録を同期します。"
+ "使用专用文件夹同步项目、任务和专注记录。": [
+  "Use a dedicated folder to sync projects, tasks and focus history.",
+  "専用フォルダーでプロジェクト、タスク、集中記録を同期します。"
  ],
  "更换路径": [
   "Change path",
@@ -3155,9 +3359,9 @@
   "Checked ",
   "確認時刻 "
  ],
- "云端上传进度请查看 OneDrive。": [
-  "Check OneDrive for upload status.",
-  "アップロード状況は OneDrive で確認できます。"
+ "请在网盘客户端查看上传进度。": [
+  "Check upload progress in your cloud storage app.",
+  "アップロードの進捗はクラウドストレージアプリで確認できます。"
  ],
  "恢复同步": [
   "Resume sync",
@@ -3183,9 +3387,9 @@
   "Choose the new location of the same library. Sync will resume on confirmation.",
   "同じライブラリの新しい場所を選択してください。確認後に同期を再開します。"
  ],
- "首台电脑请选择 OneDrive 下的空文件夹。其他电脑请等文件下载完成，再选同一个文件夹。": [
-  "Start with an empty OneDrive folder. On other computers, wait for the files to download, then select that same folder.",
-  "最初の端末では OneDrive の空のフォルダーを選択します。他の端末ではダウンロード完了後に同じフォルダーを選択します。"
+ "在第一台电脑上，请在网盘同步目录中选择一个空文件夹。其他电脑请等文件全部下载到本机后，再选择同一个文件夹。": [
+  "On the first computer, choose an empty folder inside your cloud sync folder. On other computers, wait for all files to download before choosing the same folder.",
+  "最初の端末では、クラウドの同期先にある空のフォルダーを選択してください。他の端末では、すべてのファイルのダウンロードが完了してから同じフォルダーを選択してください。"
  ],
  "同步文件夹路径": [
   "Sync folder path",
@@ -3419,13 +3623,13 @@
   "Select an existing dedicated folder.",
   "既存の専用フォルダーを選択してください。"
  ],
- "请使用空的专用文件夹。如需加入已有资料库，请等待 OneDrive 下载完整。": [
-  "Choose an empty folder or wait for OneDrive to finish downloading the library.",
-  "空のフォルダーを選ぶか、OneDrive のダウンロード完了までお待ちください。"
+ "请使用空的专用文件夹。如需加入已有资料库，请等待所有文件下载到本机。": [
+  "Choose an empty, dedicated folder. To join an existing library, wait for all files to download to this computer.",
+  "空の専用フォルダーを選択してください。既存のライブラリに参加する場合は、すべてのファイルのダウンロードが完了するまでお待ちください。"
  ],
- "初始化文件尚未下载或校验失败，请等待 OneDrive 后重试。": [
-  "The initial file is incomplete. Wait for OneDrive, then try again.",
-  "初期ファイルが不完全です。OneDrive の同期後に再試行してください。"
+ "初始化文件尚未下载或校验失败，请在网盘客户端确认下载完成后重试。": [
+  "The initial file is missing or failed verification. Check that the download is complete in your cloud storage app, then try again.",
+  "初期ファイルが未ダウンロードか、検証に失敗しました。クラウドストレージアプリでダウンロードの完了を確認してから再試行してください。"
  ],
  "清单已被移除，请重新选择。": [
   "Project removed. Choose a different project.",
@@ -3775,9 +3979,9 @@
   "Task completion sound",
   "タスク完了音"
  ],
- "开源许可": [
-  "Open source licenses",
-  "オープンソースライセンス"
+ "许可协议": [
+  "Licenses",
+  "ライセンス"
  ],
  "请查看安装目录中的 THIRD_PARTY_NOTICES.txt。": [
   "See THIRD_PARTY_NOTICES.txt in the installation folder.",
@@ -3851,10 +4055,6 @@
   "Before upgrade",
   "更新前"
  ],
- "每个资料库保留最近 7 份每日备份、4 份每周备份和 7 份操作前备份。手动备份、升级前备份和恢复前备份会一直保留。": [
-  "Each library keeps 7 daily, 4 weekly and 7 pre-operation backups. Manual, pre-upgrade and pre-restore backups are retained indefinitely.",
-  "ライブラリごとに日次7件、週次4件、操作前7件のバックアップを保持します。手動、更新前、復元前のバックアップは自動削除されません。"
- ],
  "恢复前会备份当前资料库。恢复后将切换到新的本机资料库并刷新界面，原资料库保留。新资料库不会自动同步。": [
   "Your current library will be backed up and kept. The app will reload with a new local library. Sync will be off.",
   "現在のライブラリをバックアップし、元のデータも保持します。新しいローカルライブラリに切り替え、画面を再読み込みします。自動同期は無効です。"
@@ -3919,9 +4119,9 @@
   "This change is too large to sync. Shorten long notes and try again.",
   "変更が大きすぎるため同期できません。長いメモを短くして再試行してください。"
  ],
- "正在等待同步分片，请确认 OneDrive 已下载完整。": [
-  "Waiting for all parts. Check that OneDrive has finished downloading.",
-  "同期データの受信待ちです。OneDriveのダウンロード完了をご確認ください。"
+ "正在等待同步分片，请确认网盘客户端已下载所有分片。": [
+  "Waiting for sync data. Check that your cloud storage app has downloaded all parts.",
+  "同期データの受信待ちです。クラウドストレージアプリですべての分割ファイルのダウンロードが完了したか確認してください。"
  ],
  "任务已添加到计划中": [
   "Task added to Planned",
@@ -3950,10 +4150,6 @@
  "请输入 0 至 365 的整数": [
   "Enter a whole number from 0 to 365.",
   "0 から 365 までの整数を入力してください。"
- ],
- "节假日与地区": [
-  "Holidays and region",
-  "祝日と地域"
  ],
  "系统地区": [
   "System region",
@@ -3988,12 +4184,8 @@
   "月曜から金曜"
  ],
  "仅影响新选的工作日重复规则。节假日显示不改变已有任务。": [
-  "Applies when choosing a new workday rule. Holiday visibility does not change existing tasks. ",
-  "新たに営業日指定を選ぶときに適用します。祝日の表示は既存のタスクに影響しません。"
- ],
- "超出 2025–2027 年时按周一至周五重复。": [
-  "Outside 2025–2027, workdays are Monday to Friday.",
-  "2025～2027 年以外は月曜から金曜を営業日とします。"
+  "Applies to new workday schedules. Changing holiday calendars does not affect existing tasks.",
+  "新たに設定する営業日の繰り返しに適用します。祝日の表示は既存のタスクに影響しません。"
  ],
  "每周起始日": [
   "First day of the week",
@@ -4031,8 +4223,60 @@
   "Weeks start on your chosen day. Tasks use their planned end date or, if unscheduled, their due date. Early completions count toward the plan. Recurring tasks count only when completed.",
   "設定した週の開始日を基準に、予定終了日または未設定の場合は期限日で集計します。前倒しの完了も計画達成に含み、繰り返しタスクは実績のみ集計します。"
  ],
- "使用日本工作日规则前，请先将所有同步设备升级到支持此规则的版本。": [
-  "Before using Japan workdays, update all connected devices to a version that supports this rule.",
-  "日本の営業日を使う前に、すべての同期端末をこのルールに対応したバージョンに更新してください。"
+ "节假日": [
+  "Holidays",
+  "祝日"
+ ],
+ "2025–2027 年，含放假日和调休补班日。": [
+  "2025–2027. Includes days off and make-up workdays.",
+  "2025～2027 年の連休と振替出勤日を含みます。"
+ ],
+ "2025–2027 年，含法定节假日、振替休日和国民休日。": [
+  "2025–2027. Includes national holidays, substitute holidays and citizens’ holidays.",
+  "2025～2027 年の国民の祝日、振替休日、国民の休日を含みます。"
+ ],
+ "2025–2030 年，另标周一至周五上班的联邦雇员补休日。": [
+  "2025–2030. Includes observed dates for federal employees working Monday to Friday.",
+  "2025～2030 年。月～金勤務の連邦職員の振替休日も表示します。"
+ ],
+ "2025–2030 年，仅含法国本土全国通行的公共假日。": [
+  "2025–2030. Only public holidays common to all of metropolitan France.",
+  "2025～2030 年のフランス本土全域に共通する祝日のみです。"
+ ],
+ "2025–2035 年，含春节、端午节、中秋节等。": [
+  "2025–2035. Includes Lunar New Year, the Dragon Boat Festival and the Mid-Autumn Festival.",
+  "2025～2035 年の春節、端午節、中秋節などを表示します。"
+ ],
+ "2025–2035 年，标注立春、夏至等节气。": [
+  "2025–2035. Marks seasonal dates in the Chinese calendar, such as the start of spring and the summer solstice.",
+  "2025～2035 年の立春、夏至などの二十四節気を表示します。"
+ ],
+ "知行不会联网更新节假日数据，日期可能有遗漏或偏差。请务必核对当地官方日历和单位通知，确认实际工作时间。": [
+  "Zhixing does not update holiday data online. Dates may be missing or incorrect. Check the official calendar for your region and your employer’s notices to confirm your working hours.",
+  "祝日データはオンラインで更新されず、漏れや誤りがある場合があります。各地域の公式カレンダーと勤務先の通知を必ず確認し、実際の勤務日時をご確認ください。"
+ ],
+ "可多选，至少保留一天。同步前请确认所有设备均支持自定义工作日。": [
+  "Select at least one day. Before syncing, make sure all devices support custom workdays.",
+  "曜日を 1 つ以上選択してください。同期前にすべての端末が営業日のカスタマイズに対応していることをご確認ください。"
+ ],
+ "保留原规则": [
+  "Keep existing rule",
+  "従来の設定を維持"
+ ],
+ "此任务仍按旧版规则重复。重新选择后将按星期重复。": [
+  "This task still uses its previous rule. Choose a new rule to repeat on selected weekdays.",
+  "このタスクには旧バージョンの設定が適用されています。選び直すと曜日に基づいて繰り返します。"
+ ],
+ "选择工作日": [
+  "Choose workdays",
+  "営業日を選択"
+ ],
+ "关闭自动清理": [
+  "Turn off automatic cleanup",
+  "自動削除をオフにする"
+ ],
+ "已关闭自动清理。自动备份仍会继续，已有备份不会被自动删除。": [
+  "Automatic cleanup is off. Automatic backups will continue, and existing backups will be kept.",
+  "自動削除はオフです。自動バックアップは継続され、既存のバックアップは自動的に削除されません。"
  ]
 }

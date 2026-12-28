@@ -1,8 +1,32 @@
 .settings .regional { display: grid; gap: 12px; }
 .regional .between { gap: 12px; flex-wrap: wrap; }
 .settings .regional p { margin: 0; font-size: .9em; line-height: 1.6; }
-.regions-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(168px, 1fr)); gap: 10px; }
-.regions-grid label { display: flex; align-items: center; gap: 8px; cursor: pointer; }
-.regions-grid input { accent-color: var(--primary); width: 17px; height: 17px; }
+.holiday-options { border: 1px solid var(--line); border-radius: var(--radius); }
+.holiday-options summary {
+  display: flex; align-items: center; gap: 10px; list-style: none; cursor: pointer;
+  padding: 11px 14px; border-radius: inherit;
+}
+.holiday-options summary::-webkit-details-marker { display: none; }
+.holiday-options summary:is(:hover, :focus-visible) { background: var(--soft); }
+.holiday-options summary span { margin-left: auto; color: var(--muted); font-size: .92em; }
+.holiday-options summary svg { color: var(--primary); flex: none; }
+.holiday-options[open] summary svg { transform: rotate(180deg); }
+.holiday-options-body { display: grid; gap: 10px; padding: 12px 14px; border-top: 1px solid var(--line); }
+.regions-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; padding-block: 4px; }
+.regions-grid label { display: flex; align-items: flex-start; gap: 8px; cursor: pointer; }
+.regions-grid input { accent-color: var(--primary); width: 17px; height: 17px; flex: none; margin: 2px 0 0; }
 .regional select, .repeat-line select { padding: 6px 10px; max-width: 100%; }
 .settings .languages, .settings .languages .seg { flex-wrap: wrap; }
+.regions-grid small { display: block; margin-top: 3px; color: var(--muted); line-height: 1.5; }
+.holiday-notice {
+  display: flex; align-items: flex-start; gap: 8px; padding: 9px 11px;
+  background: var(--soft); border-radius: var(--radius); line-height: 1.6;
+}
+.holiday-notice svg { flex: none; color: var(--primary); margin-top: 2px; }
+.workday-picker { display: grid; gap: 8px; min-width: 0; container-type: inline-size; }
+.workday-picker .repeat-days { width: min(100%, 30rem); }
+.workday-picker small { color: var(--muted); line-height: 1.55; }
+.workday-picker .repeat-days button:disabled { opacity: 1; cursor: default; }
+@media (max-width: 980px) {
+  .regions-grid { grid-template-columns: 1fr; }
+}

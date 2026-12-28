@@ -1,5 +1,5 @@
 /* The title's hit area covers the row. Controls above it keep separate targets. */
-.taskline .tasktext:after {
+.taskline button.tasktext:after {
   content: "";
   position: absolute;
   inset: 0;
@@ -189,12 +189,6 @@
   flex: none;
   background: var(--soft);
   border-radius: 8px;
-}
-.autoProgress {
-  font-size: 0.75rem;
-  color: var(--primary);
-  height: 30px;
-  gap: 4px;
 }
 .weighted,
 .stepmain,
@@ -749,9 +743,6 @@
 @media (max-width: 1050px) {
   .porthead span {
     padding-left: 0;
-  }
-  .gsummary {
-    gap: 6px;
   }
   .projectpage .legend span:last-child {
     display: none;

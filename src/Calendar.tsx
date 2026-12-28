@@ -202,16 +202,16 @@ export function Calendar({ settings, tasks, lists, open, patch, toggle, add }: P
                     >
                       <b>{date(s).getDate()}</b>
                       {mark && (
-                        <span className={"cal-mark " + mark.kind + (mark.jpTitle && mark.localTitle ? " shared" : "")}
+                        <span className={"cal-mark " + mark.kind + (mark.shared ? " shared" : "")}
                           style={mark.kind === "custom" ? { "--event-color": mark.custom[0].color } as CSSProperties : undefined}>
-                          {mark.kind === "jp" ? (
+                          {!mark.localTitle && mark.regions.length > 0 ? (
                             <>
-                              <span className="jp-compact">{mark.jpLabel}</span>
-                              <span className="jp-name">{mark.jpName}</span>
+                              <span className="region-compact">{mark.label}</span>
+                              <span className="region-name">{mark.regions[0].name}</span>
                             </>
                           ) : mark.label !== mark.flag && <span>{mark.label}</span>}
                           {mark.flag && <strong>{mark.flag}</strong>}
-                          {mark.jpTitle && mark.localTitle && <em>{mark.jpLabel}</em>}
+                          {mark.shared && <em>{mark.shared}</em>}
                         </span>
                       )}
                       {!!mark?.custom.length && (
@@ -342,9 +342,11 @@ export function Calendar({ settings, tasks, lists, open, patch, toggle, add }: P
           {md(day)} <span>{weekday(day)}</span>
         </h2>
         {dayMark?.localTitle && <p className={"day-mark " + dayMark.kind}>{dayMark.localTitle}</p>}
-        {dayMark?.jpTitle && <p className="day-mark jp">{dayMark.jpTitle}</p>}
+        {dayMark?.regions.map(region => <p className={"day-mark " + region.code} key={region.code}>{region.title}</p>)}
         {calendars.cn && !hasHolidaySchedule(day) && <small className="no-schedule">{tr("本年未收录中国大陆放假调休安排。")}</small>}
         {calendars.jp && !hasHolidaySchedule(day, "jp") && <small className="no-schedule">{tr("本年未收录日本祝日安排。")}</small>}
+        {calendars.us && !hasHolidaySchedule(day, "us") && <small className="no-schedule">{tr("美国联邦节假日仅收录 2025–2030 年。")}</small>}
+        {calendars.fr && !hasHolidaySchedule(day, "fr") && <small className="no-schedule">{tr("法国本土公共假日仅收录 2025–2030 年。")}</small>}
         {(calendars.festival || calendars.term) && !hasAlmanac(day) &&
           <small className="no-schedule">{tr("中国节日和节气仅收录 2025–2035 年。")}</small>}
         {!!dayMark?.custom.length && <div className="cal-personal-list">

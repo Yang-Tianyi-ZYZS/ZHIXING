@@ -1,6 +1,7 @@
 #[cfg(test)]
 pub(crate) static TEST_ENV: std::sync::Mutex<()> = std::sync::Mutex::new(());
 mod backup;
+mod badge;
 mod calendars;
 #[cfg(desktop)]
 mod cli;
@@ -189,8 +190,12 @@ fn create_list(
     state: tauri::State<AppState>,
     name: String,
     color: Option<String>,
+    project: Option<bool>,
+    description: Option<String>,
 ) -> AppResult<ListItem> {
-    lock_db(&state)?.create_list(&name, color.as_deref())
+    lock_db(&state)?.create_list_with_details(
+        &name, color.as_deref(), description.as_deref(), project.unwrap_or(false),
+    )
 }
 
 #[tauri::command]
@@ -451,6 +456,7 @@ fn set_language(app: AppHandle, language: String) -> AppResult<()> {
         tray.set_tooltip(Some(tray_title(language)))
             .map_err(|e| error::AppError::Message(e.to_string()))?;
     }
+    badge::invalidate();
     Ok(())
 }
 fn build_tray(app: &AppHandle) -> tauri::Result<()> {
@@ -508,6 +514,7 @@ fn build_tray(app: &AppHandle) -> tauri::Result<()> {
             }
         })
         .build(app)?;
+    badge::invalidate();
     Ok(())
 }
 
@@ -574,7 +581,10 @@ pub fn run() {
                     let _ = app.emit("show-close-hint", ());
                 }
             }
+            #[cfg(windows)]
+            WindowEvent::ScaleFactorChanged { .. } => badge::invalidate(),
             WindowEvent::Focused(true) => {
+                badge::invalidate();
                 emit_refresh(window.app_handle(), "focus");
             }
             _ => {}
@@ -639,6 +649,7 @@ pub fn run() {
             regional::regional_defaults,
             set_language,
             delete_task,
+            trash::trash_completed,
             restore_task,
             reopen_task,
             get_appearance,
@@ -647,6 +658,8 @@ pub fn run() {
             create_backup,
             license_notices,
             list_backups,
+            backup::get_backup_retention,
+            backup::set_backup_retention,
             backup::restore_backup_isolated,
             backup::restore_backup
         ])

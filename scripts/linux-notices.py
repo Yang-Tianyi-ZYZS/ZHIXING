@@ -55,13 +55,27 @@ def notices(name, version, license_id):
     if name in ("dlopen2", "dlopen2_derive"):
         if revision(directory) != DLOPEN or license_id != "MIT":
             raise ValueError("Review dlopen2's repository license at its new revision")
-        # At DLOPEN_LICENSE upstream uses the standard MIT grant without blank lines.
-        grant = (ROOT / "LICENSE").read_text("utf-8").split("\n\n", 2)[2].replace("\n\n", "\n")
-        yield "LICENSE", (
-            "MIT License\n\nCopyright (c) 2017 Szymon Wieloch\n"
-            "Copyright (C) 2019 Ahmed Masud <ahmed.masud@saf.ai>\n"
-            "Copyright (C) 2022 OpenByte <development.openbyte@gmail.com>\n" + grant
-        ).rstrip("\n")
+        # Preserve the upstream MIT terms independently of Zhixing’s license.
+        yield "LICENSE", """MIT License
+
+Copyright (c) 2017 Szymon Wieloch
+Copyright (C) 2019 Ahmed Masud <ahmed.masud@saf.ai>
+Copyright (C) 2022 OpenByte <development.openbyte@gmail.com>
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE."""
         return
     files = [p for p in sorted(directory.iterdir()) if p.is_file() and
              p.name.upper().startswith(("LICENSE", "LICENCE", "COPYING", "NOTICE", "COPYRIGHT"))]

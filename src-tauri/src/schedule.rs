@@ -148,6 +148,25 @@ fn next_day(date: NaiveDate, rule: &str) -> AppResult<NaiveDate> {
             }
             Ok(next)
         }
+        // ISO weekdays 1 (Monday) through 7 (Sunday), strictly increasing.
+        // The two legacy region rules above still apply to existing tasks.
+        rule if rule.starts_with("workdays-") => {
+            let days = &rule.as_bytes()[b"workdays-".len()..];
+            if days.is_empty() || days.len() > 7
+                || !days.iter().all(|d| (b'1'..=b'7').contains(d))
+                || days.windows(2).any(|pair| pair[0] >= pair[1])
+            {
+                return Err(invalid());
+            }
+            let mut next = date;
+            for _ in 0..7 {
+                next = next.succ_opt().ok_or_else(invalid)?;
+                if days.contains(&(b'0' + next.weekday().number_from_monday() as u8)) {
+                    return Ok(next);
+                }
+            }
+            Err(invalid())
+        }
         "weekdays" => Ok(date
             + Duration::days(match date.weekday().num_days_from_monday() {
                 4 => 3,
@@ -483,6 +502,8 @@ mod tests {
             ("monthly:31", "2027-12-31", "2028-02-29", "2028-02-29"),
             ("monthly:31", "2028-02-29", "2028-03-01", "2028-03-31"),
             ("monthly:10", "2028-01-10", "2028-04-11", "2028-05-10"),
+            ("workdays-67", "2026-01-10", "2026-02-13", "2026-02-14"),
+            ("workdays-67", "2026-01-10", "2026-02-15", "2026-02-15"),
             ("workdays-cn", "2026-02-02", "2026-02-14", "2026-02-14"),
             ("workdays-cn", "2026-02-02", "2026-02-18", "2026-02-24"),
             ("workdays-jp", "2026-04-01", "2026-05-04", "2026-05-07"),
@@ -589,6 +610,25 @@ mod tests {
         assert!(db.jump_to_today(&other, &old).is_err()); // successor exists
         drop(db);
         let _ = std::fs::remove_dir_all(dir);
+    }
+
+    #[test]
+    fn custom_workdays_validate_and_advance_across_weeks() {
+        let start = day("2026-12-31").unwrap();
+        for (rule, expected) in [
+            ("workdays-4", "2027-01-07"),
+            ("workdays-1234567", "2027-01-01"),
+            ("workdays-67", "2027-01-02"),
+            ("workdays-17", "2027-01-03"),
+        ] {
+            assert_eq!(next_day(start, rule).unwrap(), day(expected).unwrap());
+        }
+        for rule in ["workdays-", "workdays-0", "workdays-8", "workdays-22", "workdays-71", "workdays-６", "workdays-12x"] {
+            assert!(next_day(start, rule).is_err());
+        }
+        let delta = next_interval(start, "workdays-467", Some("2026-12-31T08:00"),
+            stamp("2027-01-02T08:00").unwrap()).unwrap();
+        assert_eq!(start + delta, day("2027-01-03").unwrap());
     }
 
     #[test]

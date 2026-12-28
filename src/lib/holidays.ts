@@ -2,8 +2,10 @@ import { move, pad } from "./dates";
 import { language, tr } from "../locale";
 import { japanHolidays } from "./japanHolidays";
 import { schedules } from "./mainland";
+import { frHolidays, hasNationalSchedule, usHolidays, usObserved } from "./nationalHolidays";
 
-export const defaultCalendars = { cn: true, jp: true, festival: true, term: true };
+// Older explicit choices must not silently opt into additional calendars.
+export const defaultCalendars = { cn: true, jp: true, festival: true, term: true, us: false, fr: false };
 export type Calendars = typeof defaultCalendars;
 
 export function normalizeCalendars(value: unknown): Calendars {
@@ -68,9 +70,9 @@ for (const [year, [solar, lunar]] of Object.entries(almanac)) {
 }
 
 const jpYears = new Set(Object.keys(japanHolidays).map((d) => d.slice(0, 4)));
-export function hasHolidaySchedule(day: string, region: "cn" | "jp" = "cn") {
+export function hasHolidaySchedule(day: string, region: "cn" | "jp" | "us" | "fr" = "cn") {
   const year = day.slice(0, 4);
-  return region === "cn" ? !!schedules[year] : jpYears.has(year);
+  return region === "cn" ? !!schedules[year] : region === "jp" ? jpYears.has(year) : hasNationalSchedule(year);
 }
 
 // The calendar cell is narrow. Keep official Japanese names in full in the
@@ -94,8 +96,11 @@ export function calendarMark(day: string, enabled = defaultCalendars) {
   const off = enabled.cn && info?.off;
   const work = enabled.cn && info?.work;
   const jp = enabled.jp && japanHolidays[day];
-  if (!(festival || term || off || work || jp)) return;
-  const kind = off ? "off" : work ? "work" : festival ? "festival" : term ? "term" : "jp";
+  const observed = enabled.us && usObserved.get(day);
+  const us = enabled.us && usHolidays.get(observed || day);
+  const fr = enabled.fr && frHolidays.get(day);
+  if (!(festival || term || off || work || jp || us || fr)) return;
+  const kind = off ? "off" : work ? "work" : festival ? "festival" : term ? "term" : jp ? "jp" : us ? "us" : "fr";
   const holiday = off || work;
   const occasion = festival || term;
   const flag = off ? tr("休") : work ? tr("班") : "";
@@ -109,7 +114,18 @@ export function calendarMark(day: string, enabled = defaultCalendars) {
   const jpName = jp ? tr(name) : "";
   const jpTitle = jp ? tr("日本") + " · " + (language() === "zh" && jp !== name
     ? name + "（" + jp + "）" : jpName) : "";
-  const title = [localTitle, jpTitle].filter(Boolean).join(" · ");
-  const label = occasion ? occasion.slice(0, 2) : flag || jpLabel;
-  return { kind, title, label, flag, localTitle, jpTitle, jpLabel, jpName } as const;
+  const regions: { code: string; name: string; label: string; title: string }[] = [];
+  if (jp) regions.push({ code: "jp", name: jpName, label: jpLabel, title: jpTitle });
+  if (us) {
+    const title = [tr("美国"), tr(us), observed && tr("联邦补休")].filter(Boolean).join(" · ");
+    regions.push({ code: "us", name: observed ? tr("联邦补休") : tr(us), label: "US", title });
+  }
+  if (fr) regions.push({ code: "fr", name: tr(fr), label: "FR", title: tr("法国") + " · " + tr(fr) });
+  const title = [localTitle, ...regions.map(r => r.title)].filter(Boolean).join(" · ");
+  const label = occasion ? occasion.slice(0, 2) : flag || regions[0].label;
+  // A narrow cell shows at most two marks. The day panel and accessible
+  // label always list every enabled calendar, even on New Year's Day.
+  const extra = localTitle ? regions : regions.slice(1);
+  const shared = extra.length > 1 ? "+" + extra.length : extra[0]?.label || "";
+  return { kind, title, label, flag, localTitle, jpTitle, jpLabel, regions, shared } as const;
 }

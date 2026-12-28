@@ -119,7 +119,6 @@
 .gname,
 .tick,
 .legend,
-.gsummary,
 .ticks {
   display: flex;
   align-items: center;
@@ -299,35 +298,6 @@
   background: var(--detail);
   padding: 9px 16px;
 }
-.gsummary {
-  padding: 16px 20px;
-  background: var(--sidebar);
-  border-radius: 12px;
-  display: grid;
-  grid-template-columns: 1.15fr 1fr 1fr 1.3fr;
-  gap: 18px;
-}
-.gsummary > div {
-  min-width: 0;
-}
-.gsummary > button {
-  text-align: left;
-}
-.gsummary b,
-.gsummary small {
-  display: block;
-}
-.gsummary small {
-  margin-bottom: 6px;
-}
-.gsummary .range {
-  margin: 0;
-}
-.gsummary b {
-  font-size: 0.8125rem;
-  text-overflow: ellipsis;
-  overflow: hidden;
-}
 .legend {
   gap: 19px;
   color: var(--muted);
@@ -476,14 +446,14 @@
 :is(.day-mark, .cal-mark).off { color: var(--danger); }
 :is(.day-mark, .cal-mark).festival { color: var(--orange); }
 .cal-mark em { font-style: normal; font-weight: 600; }
-.cal-mark .jp-name { display: none; }
+.cal-mark .region-name { display: none; overflow: hidden; text-overflow: ellipsis; line-height: 1.35; }
 @container (min-width: 41rem) {
-  .cal-mark:not(:lang(en)) .jp-compact { display: none; }
-  .cal-mark:not(:lang(en)) .jp-name { display: inline; }
+  .cal-mark:not(:lang(en)):not(.shared) .region-compact { display: none; }
+  .cal-mark:not(:lang(en)):not(.shared) .region-name { display: inline; }
 }
-.cal-mark em, :is(.day-mark, .cal-mark).jp,
-.task-detail .tc-days .tc-mark.jp,
-.ganttcanvas .ticks [data-kind="jp"] small { color: var(--violet); }
+.cal-mark em, :is(.day-mark, .cal-mark):is(.jp, .us, .fr),
+.task-detail .tc-days .tc-mark:is(.jp, .us, .fr),
+.ganttcanvas .ticks :is([data-kind="jp"], [data-kind="us"], [data-kind="fr"]) small { color: var(--violet); }
 .also-jp {
   display: inline-block;
   border-radius: 50%;
@@ -632,10 +602,6 @@
   .daypanel {
     width: 205px;
     padding: 26px 14px;
-  }
-  .gsummary {
-    gap: 10px;
-    padding: 12px;
   }
   .legend span:last-child {
     display: none;

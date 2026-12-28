@@ -45,11 +45,19 @@ const palettes: Record<ThemeId, { light: Palette; dark: Palette; label: string }
   },
 };
 
-export const themeOptions = (Object.keys(palettes) as ThemeId[]).map((id) => ({
-  id,
-  label: palettes[id].label,
-  preview: palettes[id].light,
-}));
+export function themeOptions(mode: "dark" | "light") {
+  return (Object.keys(palettes) as ThemeId[]).map((id) => ({
+    id,
+    label: palettes[id].label,
+    preview: palettes[id][mode],
+  }));
+}
+
+export function watchSystemMode(refresh: () => void) {
+  const media = window.matchMedia("(prefers-color-scheme: dark)");
+  media.addEventListener("change", refresh);
+  return () => media.removeEventListener("change", refresh);
+}
 
 export function resolveMode(mode: ModeId) {
   if (mode === "system") {

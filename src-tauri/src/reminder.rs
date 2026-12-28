@@ -3,7 +3,7 @@ use std::sync::{Arc, Mutex};
 use std::thread;
 use std::time::Duration;
 
-use tauri::{AppHandle, Emitter, Manager};
+use tauri::{AppHandle, Emitter};
 use tauri_plugin_notification::NotificationExt;
 
 use crate::db::Database;
@@ -27,10 +27,12 @@ pub fn start_scheduler(app: AppHandle, db: Arc<Mutex<Database>>) -> ReminderHand
         .name("zhixing-reminder".into())
         .spawn(move || {
             let mut last_offset = None;
+            let mut badge = crate::badge::Badge::default();
             loop {
                 if dispatch_due(&app, &db, &mut last_offset).is_err() {
                     let _ = app.emit("reminder-storage-error", ());
                 }
+                badge.update(&app, &db);
                 match rx.recv_timeout(Duration::from_secs(1)) {
                     Ok(()) | Err(RecvTimeoutError::Timeout) => {}
                     Err(RecvTimeoutError::Disconnected) => break,
@@ -145,7 +147,6 @@ fn dispatch_due(app: &AppHandle, db: &Arc<Mutex<Database>>, last_offset: &mut Op
         }
     }
 
-    let _ = app.get_webview_window("main");
     Ok(())
 }
 

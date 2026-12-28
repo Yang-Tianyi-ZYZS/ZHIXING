@@ -7,38 +7,40 @@
 
 <p align="center">
   <strong>プロジェクトごとのタスクを「今日」にまとめ、今週の進み具合をひと目で確認。</strong><br>
-  無料・オープンソース · 登録不要 · オフライン対応 · データは端末に保存
+  無料 · ソースコード公開 · 登録不要 · オフライン対応 · データは端末に保存
 </p>
 
 <p align="center">
-  <strong><a href="https://github.com/Yang-Tianyi-ZYZS/ZHIXING/releases/download/v1.0.1/Zhixing_1.0.1_x64-setup.exe">Windows 版をダウンロード (x64 .exe)</a></strong>
+  <strong><a href="https://github.com/Yang-Tianyi-ZYZS/ZHIXING/releases/download/v1.1.0/Zhixing_1.1.0_x64-setup.exe">Windows 版をダウンロード (x64 .exe)</a></strong>
   &nbsp; · &nbsp;
-  <strong><a href="https://github.com/Yang-Tianyi-ZYZS/ZHIXING/releases/download/v1.0.1/zhixing_1.0.1_amd64.deb">Linux 版をダウンロード (amd64 .deb)</a></strong><br>
-  インストーラーは未署名です。実行前に<a href="https://github.com/Yang-Tianyi-ZYZS/ZHIXING/releases/download/v1.0.1/SHA256SUMS.txt">SHA-256 を照合</a>してください。
+  <strong><a href="https://github.com/Yang-Tianyi-ZYZS/ZHIXING/releases/download/v1.1.0/zhixing_1.1.0_amd64.deb">Linux 版をダウンロード (amd64 .deb)</a></strong><br>
+  インストーラーは未署名です。実行前に<a href="https://github.com/Yang-Tianyi-ZYZS/ZHIXING/releases/download/v1.1.0/SHA256SUMS.txt">SHA-256 を照合</a>してください。
 </p>
 
 ![「今日」の画面に複数のプロジェクトのタスク、進捗、集中タイマー、完了したタスクを表示](docs/images/ja/today.png)
 
 <p align="center">「今日」には複数のプロジェクトのタスクが並びます。画面例にはすべて架空のデータを使っています。</p>
 
-<p align="center"><a href="https://github.com/Yang-Tianyi-ZYZS/ZHIXING/releases/tag/v1.0.1">リリースノート</a> · <a href="PRIVACY.md">プライバシー</a> · <a href="SECURITY.md">セキュリティ</a></p>
+<p align="center"><a href="https://github.com/Yang-Tianyi-ZYZS/ZHIXING/releases/tag/v1.1.0">リリースノート</a> · <a href="PRIVACY.md">プライバシー</a> · <a href="SECURITY.md">セキュリティ</a></p>
 
 ## インストールと更新
 
-[知行 1.0.1](https://github.com/Yang-Tianyi-ZYZS/ZHIXING/releases/tag/v1.0.1) は日本語、簡体字中国語、英語に対応しています。
+[知行 1.1.0](https://github.com/Yang-Tianyi-ZYZS/ZHIXING/releases/tag/v1.1.0) は日本語、簡体字中国語、英語に対応しています。
 
 ハッシュ値だけでは発行元を確認できません。Windows では発行元が不明と表示される場合があります。知行はオンラインで更新を確認しません。Windows 版のインストーラーは追加のコンポーネントをダウンロードしません。WebView2 がない場合は、先にランタイムをオフラインでインストールしてください。Linux 版は Ubuntu 24.04 向けです。実機での動作は未確認です。
 
-更新前にバックアップを取ってください。複数の端末を同期している場合、集中記録のタイトル削除や記録の消去は、すべての端末を 1.0.0 以降に更新し、同期が完了してから行ってください。
+更新前に手動バックアップを作成し、内容を確認してからトレイで知行を終了してください。**プロジェクトの概要や営業日のカスタマイズを使用する前に、同期するすべての端末を 1.1.0 に更新してください。** 集中記録を消去する場合は、同期の完了をお待ちください。
 
-祝日はシステムの地域に合わせるほか、日本と中国の両方を表示できます。日本の営業日で繰り返す場合は、同期するすべての端末を先に 1.0.0 以降に更新してください。
+> **祝日や振替休日の情報は参考としてご利用ください。** 知行には、アプリや内蔵カレンダーをインターネット経由で自動更新する機能がありません。祝日、振替休日、振替出勤日の情報には漏れや誤りがある場合があります。予定を立てる際は、各地域の政府が公表する最新のカレンダーと勤務先の通知を照らし合わせ、実際の出勤日と勤務時間をご確認ください。
 
-## 1.0.1 の新機能
+## 1.1.0 の新機能
 
-- 「重要」「予定」「すべて」と各プロジェクトのリストから、元の予定を変えずに「今日に追加」できます。
-- 繰り返しタスクの「今日にジャンプ」で、昨日までの未完了分をスキップできます。繰り返し設定は変わらず、スキップした分は完了件数に含まれません。
-- プロジェクトごとに、最後に使った「リスト」または「進捗チャート」が開きます。進捗チャートは、初期設定で最も早い開始予定日から最後の期限までを表示します。
-- 進捗チャートの空白部分を右クリックして「タスクを作成」を選ぶと、保存前にステップを追加し、日程や配分を設定できます。
+- タスクバーに本日が期限の未完了タスク数を表示します。完了したタスクは個別に選択するか、すべて選択して、確認後にごみ箱へ移動できます。
+- プロジェクト名の右側で概要を開閉できます。進捗チャートの下部にあったタスク欄を取り除き、表示領域を広げました。
+- 中国、日本、米国、フランスのカレンダーを個別に選択できます。米国の連邦祝日とフランス本土全域に共通する祝日を 2025～2030 年分追加しました。
+- 営業日は月曜から金曜のほか、任意の曜日を組み合わせて指定できます。既存の繰り返し設定は変わりません。配色のプレビューもダークモードに対応しました。
+- バックアップ一覧を折りたためます。自動バックアップの保存期間は 1～3650 日で、新規インストール時は 7 日です。自動削除だけをオフにすることもできます。
+- クラウドフォルダー同期の設定に、全ファイルのローカル保存と自動双方向同期に関する説明を追加しました。
 
 ## 使い始めるには
 
@@ -80,4 +82,12 @@
 
 ご意見や不具合は [Issues](https://github.com/Yang-Tianyi-ZYZS/ZHIXING/issues) へお寄せください。 実際の個人データは添付せず、[セキュリティ上の問題は非公開でご報告ください](SECURITY.md)。
 
-[ビルド手順（中国語）](docs/development.md) · [MIT ライセンス](LICENSE) · [第三者ライセンス](THIRD_PARTY_NOTICES.txt) · [Linux 補足](THIRD_PARTY_LINUX.txt)
+## ライセンスとプロジェクトの立場
+
+知行はオープンソースコミュニティを支持し、人類が共に文明を発展させていくことを擁護し、過激な組織が公共の知識や AI の研究資源を独占することに反対します。
+
+知行 1.1.0 の独自のコードと文書には、[MITNC-1.1（No Capture）](LICENSE) を適用します。第 2 条は、内部の研究者には課さない制限を外部の研究者に課す行為や、最先端モデルの機能を一部の利用者にのみ提供する行為などに基づいて、許諾の対象外となる者を定めています。適用条件と例外はライセンス原文をご確認ください。
+
+MITNC-1.1 はソースコードを公開するライセンスであり、[OSI のオープンソースの定義](https://opensource.org/osd) は満たしていません。公開済みの [v1.0.1](https://github.com/Yang-Tianyi-ZYZS/ZHIXING/blob/v1.0.1/LICENSE) には引き続き MIT ライセンスが適用されます。第三者のコンポーネントには、それぞれのライセンスが適用されます。
+
+[ビルド手順（中国語）](docs/development.md) · [第三者ライセンス](THIRD_PARTY_NOTICES.txt) · [Linux 補足](THIRD_PARTY_LINUX.txt)

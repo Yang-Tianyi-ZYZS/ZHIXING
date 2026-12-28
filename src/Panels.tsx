@@ -3,11 +3,13 @@ import { displayTime } from "./lib/regional";
 import { tr } from "./locale";
 import { readPreference, setPreference, playCompletion } from "./feedback";
 import { version } from "../package.json";
-import { useContext, useEffect, useRef, useState } from "react";
-import { BackupRow, RestoreDialog } from "./Recovery";
+import { useContext, useEffect, useRef, useState, useSyncExternalStore } from "react";
+import { RestoreDialog } from "./Recovery";
+import { BackupHistory, BackupRetention } from "./BackupSettings";
 import { VirtualList } from "./VirtualList";
 import * as api from "./api";
-import { applyAppearance, themeOptions, type ModeId, type ThemeId } from "./theme";
+import { applyAppearance, resolveMode, themeOptions, watchSystemMode, type ModeId, type ThemeId } from "./theme";
+import { useSyncStatus } from "./lib/syncStatus";
 import { Badge, Check, CompletionPreview, Dot, Empty, I, IconBtn, Modal, Progress } from "./ui";
 import { localTime, pretty } from "./lib/dates";
 import type { Timer } from "./Focus";
@@ -224,6 +226,7 @@ export function Settings({
   quit: () => void;
 }) {
   const [sound, setSound] = useState(() => readPreference("completionSound"));
+  const paletteMode = useSyncExternalStore(watchSystemMode, () => resolveMode(mode));
   const [licenses, showLicenses] = useState(false);
   const [clearing, askClear] = useState(false);
   const [cleared, setCleared] = useState<boolean | null>(null);
@@ -235,25 +238,10 @@ export function Settings({
         .catch(() => setNotices(tr("请查看安装目录中的 THIRD_PARTY_NOTICES.txt。")));
     }
   }, [licenses, notices]);
-  const [backups, backup] = useState<api.BackupInfo[]>([]);
+  const [backupRevision, refreshBackups] = useState(0);
   const [preview, show] = useState<api.BackupInfo>();
-  const [manualOnly, filterManual] = useState(false);
   const [creating, save] = useState(false);
-  const [error, bad] = useState("");
-  const listRead = useRef(0);
-  async function loadBackups() {
-    const id = ++listRead.current;
-    try {
-      const items = await api.listBackups();
-      if (id === listRead.current) { backup(items); bad(""); }
-    } catch (e) {
-      if (id === listRead.current) bad(tr(String(e)));
-    }
-  }
-  useEffect(() => {
-    void loadBackups();
-    return () => { ++listRead.current; };
-  }, []);
+  const backupsChanged = () => refreshBackups(n => n + 1);
   const change = (t: ThemeId, m: ModeId) => {
     applyAppearance(t, m);
     void run(() => api.setAppearance(t, m));
@@ -293,9 +281,10 @@ export function Settings({
         </div>
       </div>
       <div className="swatches">
-        {themeOptions.map((t) => (
+        {themeOptions(paletteMode).map((t) => (
           <button
             key={t.id}
+            aria-pressed={t.id === theme}
             className={t.id === theme ? "chosen" : ""}
             onClick={() => change(t.id, mode)}
           >
@@ -342,8 +331,8 @@ export function Settings({
       </div>
       <PrivacySettings workspace={workspace} focus={focus} hideTitles={hideNotificationTitles}
         updateTitles={hide => run(() => api.setHideNotificationTitles(hide))}
-        updated={() => void loadBackups()} />
-      <SyncPanel lists={lists} updated={() => void loadBackups()} />
+        updated={backupsChanged} />
+      <SyncPanel lists={lists} updated={backupsChanged} />
       <section>
         <div className="between">
           <h2>{tr("本机备份")}</h2>
@@ -354,7 +343,7 @@ export function Settings({
               save(true);
               void run(async () => {
                 await api.createBackup();
-                await loadBackups();
+                backupsChanged();
               }, tr("备份已保存")).finally(() => save(false));
             }}
           >
@@ -362,8 +351,8 @@ export function Settings({
             {tr(creating ? "处理中…" : "立即备份")}
           </button>
         </div>
-        <p>{tr("每个资料库保留最近 7 份每日备份、4 份每周备份和 7 份操作前备份。手动备份、升级前备份和恢复前备份会一直保留。")}</p>
         <p>{tr("本机备份包括任务、日历和专注记录。未保存的草稿、背景图片及设备偏好不包含在内。")}</p>
+        <BackupRetention />
         <button className="link" onClick={() => askClear(true)}>{tr("清理旧工作区缓存")}</button>
         {cleared !== null && <p role="status" className={cleared ? "" : "danger"}>
           {cleared ? tr("本机缓存已清理") : tr("无法访问本机缓存")}
@@ -381,27 +370,17 @@ export function Settings({
             </div>
           </Modal>
         )}
-        {error && <p className="danger">{error}</p>}
-        {backups.length > 0 && <div className="seg recovery-filter">
-          <button className={!manualOnly ? "current" : ""} aria-pressed={!manualOnly}
-            onClick={() => filterManual(false)}>{tr("全部备份")}</button>
-          <button className={manualOnly ? "current" : ""} aria-pressed={manualOnly}
-            onClick={() => filterManual(true)}>{tr("手动备份")}</button>
-        </div>}
-        {manualOnly && !backups.some(b => b.kind === "manual") && <p>{tr("暂无手动备份。")}</p>}
-        {backups.filter(b => !manualOnly || b.kind === "manual").map(b => (
-          <BackupRow key={b.path} source={b} disabled={creating} select={() => show(b)} />
-        ))}
+        <BackupHistory revision={backupRevision} disabled={creating} select={show} />
       </section>
       {preview && <RestoreDialog source={preview} blocked={!!focus.session}
         restore={restoreBackup} close={() => show(undefined)} />}
       <div className="between">
         <div>
           <small>{tr("知行")}　{version} · © 2026 杨天羿 (YANG TIANYI)</small>
-          <button className="link" onClick={() => showLicenses(true)}>{tr("开源许可")}</button>
+          <button className="link" onClick={() => showLicenses(true)}>{tr("许可协议")}</button>
         </div>
-        {licenses && <Modal title={tr("开源许可")} close={() => showLicenses(false)}>
-          <p>{tr("知行")} {version} · MIT</p>
+        {licenses && <Modal title={tr("许可协议")} close={() => showLicenses(false)}>
+          <p>{tr("知行")} {version} · MITNC-1.1 (No Capture)</p>
           <pre tabIndex={0} style={{ maxHeight: "54vh", overflow: "auto", whiteSpace: "pre-wrap", overflowWrap: "anywhere", fontSize: 12, userSelect: "text" }}>{notices}</pre>
         </Modal>}
         <button className="subtle" onClick={quit}>
@@ -420,11 +399,15 @@ export function ListDialog({
 }: {
   list?: api.ListItem;
 
-  save: (name: string, color: string, project: boolean) => Promise<boolean>;
+  save: (name: string, color: string, project: boolean, description?: string) => Promise<boolean>;
   close: () => void;
 }) {
   const [name, type] = useState(list?.name || ""),
     [raw, pick] = useState(list?.color || "#4167d5");
+  const initialDescription = useRef(list?.description ?? "").current;
+  const [description, describe] = useState(initialDescription);
+  const changed = description.trim() !== initialDescription;
+  const sync = !!useSyncStatus().status?.library;
   const hex = raw.trim().replace(/^#/, "").toLowerCase();
   const valid = /^[0-9a-f]{6}$/.test(hex);
   const color = valid ? "#" + hex : "#4167d5";
@@ -437,7 +420,7 @@ export function ListDialog({
           e.preventDefault();
           if (name.trim() && valid && !busy) {
             wait(true);
-            if (await save(name.trim(), color, true)) close();
+            if (await save(name.trim(), color, true, changed ? description.trim() : undefined)) close();
             wait(false);
           }
         }}
@@ -449,6 +432,16 @@ export function ListDialog({
           value={name}
           onChange={(e) => type(e.target.value)}
         />
+        <label className="project-description-field">
+          <span className="between">
+            {tr("项目简介")}
+            <small>{description.length} / 2000</small>
+          </span>
+          <textarea rows={3} maxLength={2000} value={description}
+            placeholder={tr("可选，写下项目目标或需要记住的事项")}
+            onChange={e => describe(e.target.value)} />
+          {sync && changed && <small>{tr("使用项目简介前，请先将所有同步设备升级到支持此功能的版本。")}</small>}
+        </label>
         <div className="colors">
           {["#4167d5", "#178775", "#db8b2f", "#9060c8", "#d15b7b", "#477588"].map((c, i) => (
             <button

@@ -156,6 +156,10 @@
 .syncsection {
   scroll-margin-top: 20px;
 }
+.sync-folder-help {
+  display: block;
+  margin-top: 6px;
+}
 .privacy-settings .switch {
   flex-shrink: 0;
 }

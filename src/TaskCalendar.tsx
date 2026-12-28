@@ -160,7 +160,7 @@ export function TaskCalendar({ task, change }: {
                 )}
                 <small aria-hidden className={"tc-mark " + (mark?.kind || "")}>
                   {mark?.label}
-                  {mark?.localTitle && mark.jpTitle && <i className="also-jp" />}
+                  {mark?.shared && <i className="also-jp" />}
                   {!!mark?.custom.length && <i className="also-jp" style={{ background: mark.custom[0].color }} />}
                 </small>
               </span>

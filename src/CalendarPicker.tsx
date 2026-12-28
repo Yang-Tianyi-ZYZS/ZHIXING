@@ -101,7 +101,7 @@ export function CalendarPicker({ manage, settings }: { settings: () => void; man
             <IconBtn label={tr("关闭")} name="X" size={15} onClick={close} />
           </header>
           <button className="cp-manage" onClick={() => { close(); settings(); }}>
-            <I name="Settings2" size={16} />{tr("节假日与地区")}<I name="ChevronRight" size={15} />
+            <I name="Settings2" size={16} />{tr("日历与时间格式")}<I name="ChevronRight" size={15} />
           </button>
           {custom.length > 0 && <div className="cp-personal">
             <small>{tr("我的日历")}</small>

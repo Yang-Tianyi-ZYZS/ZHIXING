@@ -10,6 +10,7 @@ use crate::error::{AppError, AppResult};
 pub struct ListItem {
     pub id: String,
     pub name: String,
+    pub description: String,
     pub color: String,
     pub sort_order: i64,
     pub is_inbox: bool,
@@ -218,13 +219,15 @@ impl Database {
         let sql = if include_archived {
             "SELECT l.id, l.name, COALESCE(l.color, '#315ACB'), l.sort_order, l.is_inbox,
                     COALESCE(l.icon, '') = 'project', l.archived_at IS NOT NULL,
-                    (SELECT COUNT(*) FROM tasks t WHERE t.list_id = l.id AND t.deleted_at IS NULL AND t.completed_at IS NULL)
+                    (SELECT COUNT(*) FROM tasks t WHERE t.list_id = l.id AND t.deleted_at IS NULL AND t.completed_at IS NULL),
+                    COALESCE(l.description, '')
              FROM lists l WHERE l.deleted_at IS NULL
              ORDER BY l.is_inbox DESC, l.sort_order ASC, l.name ASC, l.id ASC"
         } else {
             "SELECT l.id, l.name, COALESCE(l.color, '#315ACB'), l.sort_order, l.is_inbox,
                     COALESCE(l.icon, '') = 'project', l.archived_at IS NOT NULL,
-                    (SELECT COUNT(*) FROM tasks t WHERE t.list_id = l.id AND t.deleted_at IS NULL AND t.completed_at IS NULL)
+                    (SELECT COUNT(*) FROM tasks t WHERE t.list_id = l.id AND t.deleted_at IS NULL AND t.completed_at IS NULL),
+                    COALESCE(l.description, '')
              FROM lists l WHERE l.deleted_at IS NULL AND l.archived_at IS NULL
              ORDER BY l.is_inbox DESC, l.sort_order ASC, l.name ASC, l.id ASC"
         };
@@ -239,16 +242,33 @@ impl Database {
                 is_project: row.get::<_, i64>(5)? == 1,
                 archived: row.get::<_, i64>(6)? == 1,
                 open_count: row.get(7)?,
+                description: row.get(8)?,
             })
         })?;
         Ok(rows.collect::<Result<Vec<_>, _>>()?)
     }
 
+    #[cfg(test)]
     pub fn create_list(&mut self, name: &str, color: Option<&str>) -> AppResult<ListItem> {
+        self.create_list_with_details(name, color, None, false)
+    }
+
+    pub fn create_list_with_details(
+        &mut self,
+        name: &str,
+        color: Option<&str>,
+        description: Option<&str>,
+        project: bool,
+    ) -> AppResult<ListItem> {
         let name = name.trim();
         if name.is_empty() {
             return Err(AppError::Message("请输入清单名称。".into()));
         }
+        let description = description.map(str::trim).filter(|s| !s.is_empty());
+        if let Some(text) = description {
+            crate::projects::validate_description(text)?;
+        }
+        let icon = if project { "project" } else { "list" };
         let id = Uuid::new_v4().to_string();
         let now = now_utc();
         // Keep the positions of archived and recoverable projects available on restore.
@@ -261,16 +281,18 @@ impl Database {
         if color.len() != 7 || !color.starts_with('#') || !color[1..].bytes().all(|b| b.is_ascii_hexdigit()) {
             return Err(AppError::Message("颜色无效".into()));
         }
-        self.conn.execute(
-            "INSERT INTO lists (id, name, color, icon, sort_order, is_inbox, created_at, updated_at)
-             VALUES (?1, ?2, ?3, 'list', ?4, 0, ?5, ?5)",
-            params![id, name, color, sort_order, now],
-        )?;
-        self.record_change(&id, "list.create", name)?;
-        self.list_lists(true)?
-            .into_iter()
-            .find(|item| item.id == id)
-            .ok_or_else(|| AppError::Message("清单创建后未能读取。".into()))
+        self.atomic(|d| {
+            d.conn.execute(
+                "INSERT INTO lists (id, name, color, icon, sort_order, is_inbox, created_at, updated_at, description)
+                 VALUES (?1, ?2, ?3, ?4, ?5, 0, ?6, ?6, ?7)",
+                params![id, name, color, icon, sort_order, now, description],
+            )?;
+            d.record_change(&id, "list.create", name)?;
+            d.list_lists(true)?
+                .into_iter()
+                .find(|item| item.id == id)
+                .ok_or_else(|| AppError::Message("清单创建后未能读取。".into()))
+        })
     }
 
     pub fn rename_list(&mut self, list_id: &str, name: &str) -> AppResult<()> {
@@ -736,6 +758,44 @@ mod tests {
     }
 
     #[test]
+    fn completed_batch_is_scoped_atomic_and_recoverable() {
+        use crate::trash::CompletedItem;
+        with_temp_db(|| {
+            let mut db = Database::open().unwrap();
+            let workspace = db.workspace_id.clone();
+            let project = db.create_list("项目", None).unwrap();
+            let a = db.create_task_in_list("A", None, false).unwrap();
+            let b = db.create_task_in_list("B", Some(&project.id), false).unwrap();
+            let c = db.create_task_in_list("C", None, false).unwrap();
+            db.complete_task(&a.id).unwrap();
+            db.complete_task(&b.id).unwrap();
+            let items: Vec<_> = db.task_snapshot().unwrap().done.into_iter().map(|t| CompletedItem {
+                id: t.id, list_id: t.list_id, completed_at: t.completed_at.unwrap(),
+            }).collect();
+            assert_eq!(items.len(), 2);
+            assert!(db.trash_completed("other", &items).is_err());
+            assert!(db.trash_completed(&workspace, &[]).is_err());
+            db.archive_list(&project.id, true).unwrap();
+            assert!(db.trash_completed(&workspace, &items).is_err());
+            db.archive_list(&project.id, false).unwrap();
+            db.reopen_task(&items[1].id).unwrap();
+            assert!(db.trash_completed(&workspace, &items).is_err());
+            assert!(db.task_snapshot().unwrap().trash.is_empty());
+            db.complete_task(&c.id).unwrap();
+            db.trash_completed(&workspace, &items[..1]).unwrap();
+            let snapshot = db.task_snapshot().unwrap();
+            assert_eq!(snapshot.done[0].id, c.id);
+            assert_eq!(snapshot.open[0].id, items[1].id);
+            assert_eq!(snapshot.trash[0].id, items[0].id);
+            assert!(db.trash_completed(&workspace, &items[..1]).is_err());
+            db.restore_task(&items[0].id).unwrap();
+            let restored = db.task_snapshot().unwrap();
+            assert_eq!(restored.done.len(), 2);
+            assert!(restored.trash.is_empty());
+        });
+    }
+
+    #[test]
     fn stale_note_cannot_replace_an_incoming_edit() {
         with_temp_db(|| {
             let mut db = Database::open().unwrap();
@@ -798,6 +858,34 @@ mod tests {
             assert!(restored.due_date.is_none());
             assert_eq!(restored.notes, "无关修改");
         })
+    }
+
+    #[test]
+    fn project_description_is_optional_bounded_and_saved_with_the_project() {
+        with_temp_db(|| {
+            let mut db = Database::open().unwrap();
+            let long = "📅".repeat(1000);
+            let invalid = format!("{long}末");
+            assert!(db.create_list_with_details("无效", None, Some(&invalid), true).is_err());
+            assert_eq!(db.list_lists(true).unwrap().len(), 1);
+            let item = db.create_list_with_details(
+                "摄影展", None, Some(" 现场布置\n灯光调试 "), true,
+            ).unwrap();
+            assert!(item.is_project);
+            assert_eq!(item.description, "现场布置\n灯光调试");
+            let id = &item.id;
+            db.edit_list(id, "展览", "#123456", true, None).unwrap();
+            assert_eq!(db.list_lists(false).unwrap()[1].description, item.description);
+            assert!(db.edit_list(id, "异常", "#654321", false, Some(&invalid)).is_err());
+            let current = &db.list_lists(false).unwrap()[1];
+            assert_eq!((&current.name[..], &current.color[..]), ("展览", "#123456"));
+            assert!(current.is_project);
+            db.edit_list(id, "展览", "#123456", true, Some(&long)).unwrap();
+            db.archive_list(id, true).unwrap();
+            drop(db);
+            let db = Database::open().unwrap();
+            assert_eq!(db.list_lists(true).unwrap()[1].description, long);
+        });
     }
 
     #[test]

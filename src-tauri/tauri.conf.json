@@ -2,7 +2,7 @@
   "$schema": "https://schema.tauri.app/config/2",
   "productName": "知行",
   "mainBinaryName": "Zhixing",
-  "version": "1.0.1",
+  "version": "1.1.0",
   "identifier": "app.zhixing.desktop",
   "build": {
     "beforeDevCommand": "npm run dev",
@@ -32,7 +32,7 @@
   "bundle": {
     "publisher": "杨天羿 (YANG TIANYI)",
     "copyright": "Copyright © 2026 杨天羿 (YANG TIANYI)",
-    "license": "MIT",
+    "license": "LicenseRef-MITNC-1.1",
     "active": true,
     "targets": ["nsis"],
     "resources": {

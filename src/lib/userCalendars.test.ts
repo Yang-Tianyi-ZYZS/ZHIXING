@@ -7,7 +7,7 @@ import {
   type LocalEvent, type UserCalendar,
 } from "./userCalendars";
 
-const customOnly = { cn: false, jp: false, festival: false, term: false };
+const customOnly = { cn: false, jp: false, festival: false, term: false, us: false, fr: false };
 const festivalsOnly = { ...customOnly, festival: true };
 
 function event(date: string, name: string, repeat: LocalEvent["repeat"] = "none",

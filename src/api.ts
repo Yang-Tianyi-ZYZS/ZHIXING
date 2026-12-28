@@ -56,6 +56,7 @@ export type ReminderJob = {
 export type ListItem = {
   id: string;
   name: string;
+  description?: string;
   color: string;
   sortOrder: number;
   isInbox: boolean;
@@ -224,8 +225,8 @@ export const requestQuit = () => invoke<void>("request_quit");
 export const sendTestNotification = () => invoke<void>("send_test_notification");
 export const listLists = (includeArchived = false) =>
   invoke<ListItem[]>("list_lists", { includeArchived });
-export const createList = (name: string, color?: string) =>
-  write<ListItem>("create_list", { name, color });
+export const createList = (name: string, color?: string, project = false, description?: string) =>
+  write<ListItem>("create_list", { name, color, project, description });
 export const renameList = (listId: string, name: string) => write<void>("rename_list", { listId, name });
 export const setListProject = (listId: string, enabled: boolean) =>
   write<void>("set_list_project", { listId, enabled });
@@ -247,6 +248,11 @@ export const addStep = (taskId: string, title: string) =>
   write<TaskDetail>("add_step", { taskId, title });
 export const toggleStep = (stepId: string) => write<TaskDetail>("toggle_step", { stepId });
 export const deleteTask = (taskId: string) => write<void>("delete_task", { taskId });
+export const trashCompleted = (workspace: string, rows: readonly TaskRow[]) =>
+  write<void>("trash_completed", {
+    workspace,
+    items: rows.map(({ id, listId, completedAt }) => ({ id, listId, completedAt })),
+  });
 export const restoreTask = (taskId: string) => write<void>("restore_task", { taskId });
 export type TrashPreview = {
   tasks: number; projects: number; token: string; focus: number; namedFocus: number; taskIds: string[];
@@ -271,6 +277,11 @@ export const setAppearance = (theme: string, mode: string) =>
 export const createBackup = () => write<BackupInfo>("create_backup");
 export const licenseNotices = () => invoke<string>("license_notices");
 export const listBackups = () => invoke<BackupInfo[]>("list_backups");
+export type BackupRetentionPolicy = { days: number; enabled: boolean };
+// null means no policy has been chosen yet. Explicitly disabled policies keep the saved period.
+export const getBackupRetention = () => invoke<BackupRetentionPolicy | null>("get_backup_retention");
+export const setBackupRetention = (days: number, enabled: boolean, confirmed: boolean) =>
+  write<BackupRetentionPolicy>("set_backup_retention", { days, enabled, confirmed });
 export const restoreBackupIsolated = (backupPath: string) =>
   invoke<RestorePreview>("restore_backup_isolated", { backupPath });
 export async function restoreBackup(backupPath: string, token: string) {
@@ -297,8 +308,8 @@ export type RemovedList = Pick<ListItem, "name" | "color" | "id" | "isProject"> 
   retained: number;
   trashed: number;
 };
-export const editList = (listId: string, name: string, color: string, project: boolean) =>
-  write<void>("edit_list", { listId, name, color, project });
+export const editList = (listId: string, name: string, color: string, project: boolean, description?: string) =>
+  write<void>("edit_list", { listId, name, color, project, description });
 export const removeList = (listId: string, trash: boolean, expected: number) =>
   write<void>("remove_list", { listId, trash, expected });
 export const deletedLists = () => invoke<RemovedList[]>("deleted_lists");

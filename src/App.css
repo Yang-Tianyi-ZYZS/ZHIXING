@@ -405,6 +405,7 @@ button.pill:hover {
 }
 .search,
 .composer,
+.project-description-field textarea,
 .listdialog > input {
   background: var(--content);
   border: 1px solid var(--stroke);
@@ -434,6 +435,7 @@ kbd {
 }
 .search:focus-within,
 .composer:focus-within,
+.project-description-field textarea:focus,
 .listdialog > input:focus {
   border-color: color-mix(in srgb, var(--primary) 60%, var(--content));
   box-shadow: 0 0 0 3px var(--soft);
@@ -1192,8 +1194,51 @@ dialog::backdrop {
 .modalbody p {
   margin: 0;
 }
-.listdialog > input {
+.listdialog > input,
+.project-description-field textarea {
   padding: 12px;
+}
+.project-description-field {
+  display: grid;
+  gap: 7px;
+}
+.project-description-field textarea {
+  width: 100%;
+  resize: vertical;
+  min-height: 62px;
+  max-height: 24vh;
+  line-height: 1.5;
+}
+.heading:has(.project-title) {
+  flex: 1 1 16rem;
+}
+.project-title {
+  gap: 12px;
+}
+.project-intro-toggle {
+  gap: 4px;
+  padding: 5px 8px;
+  border-radius: 7px;
+  white-space: nowrap;
+  font-size: .8125rem;
+  font-weight: 500;
+  color: var(--primary);
+  background: var(--soft);
+}
+.project-intro-toggle:hover,
+.project-intro-toggle[aria-expanded="true"] {
+  background: var(--wash);
+}
+.project-intro {
+  margin-top: 7px;
+  font-size: .8125rem;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  max-height: min(21vh, 10rem);
+  overflow-y: auto;
+  line-height: 1.6;
+  color: var(--muted);
+  user-select: text;
 }
 .listdialog > small {
   margin-top: -11px;

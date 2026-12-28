@@ -8,7 +8,7 @@ export function ListActions({ act }: { act: (op: "editlist" | "archive" | "delet
     <>
       <button onClick={() => act("editlist")}>
         <I name="Palette" size={16} />
-        {tr("编辑名称与颜色")}
+        {tr("编辑项目")}
       </button>
       <button onClick={() => act("archive")}>
         <I name="Archive" size={16} />

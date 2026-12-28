@@ -80,7 +80,7 @@
 .summary .finished-row small, .launchfocus small { font-size: .8125rem; }
 .summary .finished-row:hover { background: var(--soft); border-radius: 10px; }
 .heading > p { color: var(--primary); font-weight: 500; }
-.taskpage .heading > h1 { font-size: 1.875rem; }
+.taskpage .heading h1 { font-size: 1.875rem; }
 .menu { max-width: min(310px,95vw); }
 .task-delete, .check { flex-shrink: 0; }
 .pagehead .headtools { flex-wrap: wrap; justify-content:flex-end; }

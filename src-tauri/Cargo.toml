@@ -1,9 +1,9 @@
 [package]
 name = "zhixing"
-version = "1.0.1"
+version = "1.1.0"
 description = "知行 · 个人待办与项目管理工具"
 authors = ["杨天羿 (YANG TIANYI)"]
-license = "MIT"
+license-file = "../LICENSE"
 edition = "2024"
 
 [lib]

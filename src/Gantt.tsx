@@ -14,8 +14,8 @@ import { createPortal } from "react-dom";
 import type { TaskRow, TaskPatch } from "./api";
 import { projectSteps, type StepItem } from "./api";
 import { VirtualList } from "./VirtualList";
-import { date, days, iso, move, weekName, short, pretty, repeatLabel, ym } from "./lib/dates";
-import { I, Check, Range, Empty } from "./ui";
+import { date, days, iso, move, weekName, short, repeatLabel, ym } from "./lib/dates";
+import { I, Check, Empty } from "./ui";
 import { useCalendars } from "./calendarPreferences";
 
 import { chartRows, progressAt, progressOrigin, useTaskOrder, type ReorderTasks } from "./lib/ganttRows";
@@ -276,7 +276,7 @@ export function Gantt({
     const inChart = chart.contains(target);
     // Portal overlays and text inputs have their own context behavior.
     if (!e.currentTarget.contains(target) || target.closest("input, textarea")) return;
-    if (!inChart && target.closest("button, .time-scroll, .chartnav, .gsummary")) return;
+    if (!inChart && target.closest("button, .time-scroll, .chartnav")) return;
     e.preventDefault();
     if (drag) return;
     const id = target.closest<HTMLElement>(".ganttrow")?.dataset.rowId;
@@ -313,10 +313,6 @@ export function Gantt({
   function cancelDrag(e: PE) {
     if (drag?.pointerId === e.pointerId) setDrag(null);
   }
-  const selected = focused && value(focused);
-  const summaryTime = selected?.repeatRule
-    ? displayTime(selected.remindAt?.slice(11, 16))
-    : selected?.dueDate && pretty(selected.dueDate) + (selected.dueTime ? " " + displayTime(selected.dueTime) : "");
   return (
     <div className="gantt" onContextMenu={context} inert={updating}>
       <div className="chartnav">
@@ -423,7 +419,7 @@ export function Gantt({
                         : interval === 1 ? date(s).getDate() : interval < 30 ? short(s) : s.slice(0, 7)}
                     </b>
                     {mark && col >= 25 * scale && (
-                      <small>{mark.label}{mark.localTitle && mark.jpTitle && <i className="also-jp" />}{mark.custom.length > 0 && <i className="also-jp" style={{ background: mark.custom[0].color }} />}</small>
+                      <small>{mark.label}{mark.shared && <i className="also-jp" />}{mark.custom.length > 0 && <i className="also-jp" style={{ background: mark.custom[0].color }} />}</small>
                     )}
                   </div>
                 );
@@ -462,7 +458,7 @@ export function Gantt({
                   className={
                     "ganttrow " +
                     (t.parent ? "subrow " : "") +
-                    (selected?.id === t.id ? "active" : "")
+                    (focused?.id === t.id ? "active" : "")
                   }
                   style={grid}
                 >
@@ -694,41 +690,6 @@ export function Gantt({
         />
       )}
       {error && <small className="danger">{error}</small>}
-      {selected && (
-        <div className="gsummary">
-          <button className="clip" onClick={() => open(selected.parent || selected.id)}>
-            <small>{selected.parent ? tr("当前步骤") : tr("当前任务")}</small>
-            <b>{selected.title}</b>
-          </button>
-          <div>
-            <small>{selected.repeatRule ? tr("任务重复") : tr("计划时间")}</small>
-            <b>
-              {selected.repeatRule
-                ? repeatLabel(selected)
-                : selected.planStart
-                  ? short(selected.planStart) +
-                    (selected.planEnd && selected.planStart !== selected.planEnd
-                      ? " – " + short(selected.planEnd)
-                      : "")
-                  : tr("未排期")}
-            </b>
-          </div>
-          <div>
-            <small>{selected.repeatRule ? tr("提醒") : tr("截止")}</small>
-            <b>{summaryTime || tr("未设置")}</b>
-          </div>
-          <div>
-            <small>{tr("完成程度")}</small>
-            {selected.steps?.length ? (
-              <button className="autoProgress" onClick={() => open(selected.id)}>
-                <b>{selected.progress}%</b> {tr("· 按步骤计算")}
-              </button>
-            ) : (
-              <Range n={selected.progress} save={(n) => change(selected, { progress: n })} />
-            )}
-          </div>
-        </div>
-      )}
       <div className="legend">
         <span>
           <i />
